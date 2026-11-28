@@ -513,6 +513,12 @@
                 });
                 const j = await r.json();
                 if (!j.success) throw new Error(j.message);
+                // Meta pixel: every request that reaches the shop is a Lead, so ads can optimize for real enquiries
+                if (window.labTrack) {
+                    const amt = est ? parseFloat(String(est.total).replace(/[^\d.]/g, '')) : NaN;
+                    window.labTrack('Lead', Object.assign({ content_name: v.service || key, content_category: intent === 'book' ? 'booking' : 'quote' },
+                        isNaN(amt) ? {} : { value: amt, currency: 'CAD' }));
+                }
                 sendToCrm({
                     form: key, intent, name, first: v.first, last: v.last,
                     email: v.email, phone: v.phone,
@@ -574,6 +580,18 @@
         el.scrollIntoView({ block: 'start', behavior: 'smooth' });
         const d = el.querySelector('.lf-done'); if (d) d.focus({ preventScroll: true });
     }
+
+    // Meta pixel: the embedded Cal.com page (embed=true) tells the parent window when a booking is made.
+    // A booking includes the $50 deposit step, so it is sent as Schedule (once per page).
+    let scheduled = false;
+    window.addEventListener('message', (e) => {
+        if (scheduled || !/(^|\.)cal\.com$/.test((() => { try { return new URL(e.origin).hostname; } catch (err) { return ''; } })())) return;
+        let s = '';
+        try { s = typeof e.data === 'string' ? e.data : JSON.stringify(e.data); } catch (err) { return; }
+        if (!/bookingSuccessful/.test(s)) return;
+        scheduled = true;
+        if (window.labTrack) window.labTrack('Schedule', { content_name: /detailing-drop-off/.test(s) ? 'Detailing drop-off' : 'Eric services' });
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-intake]').forEach((el) => mount(el, el.dataset.intake));
