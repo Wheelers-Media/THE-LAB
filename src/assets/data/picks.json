@@ -37,5 +37,18 @@
    "label": "Top pick",
    "why": "Our pick for a truck that tows and drives every day."
   }
+ },
+ "new_note": "New badges, keyed by Shopify handle. released is the date the brand announced it (Tier 1 source). The New tag shows for 60 days after released, then drops off by itself. Editorial picks win over New. Added by the weekly market watch; Eric approves.",
+ "new": {
+  "amdp-2020-2022-6-7l-powerstroke-ez-lynk-custom-tuning-support-package": {
+   "released": "2026-11-26",
+   "what": "Steering-wheel shift-on-the-fly now available for 2020-2022",
+   "source": "https://www.instagram.com/reel/DgOSy1YRmyg/"
+  },
+  "amdp-2023-2024-6-7l-powerstroke-ez-lynk-custom-tuning-support-package": {
+   "released": "2026-11-24",
+   "what": "Now covers F250 through F600",
+   "source": "https://www.instagram.com/p/DgJJvmnn1OR/"
+  }
  }
 }
