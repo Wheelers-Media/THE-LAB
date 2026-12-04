@@ -1410,7 +1410,7 @@ function initPDP() {
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Select size">
                             ${product.variants.filter(v => v.available !== false).map(variant => `
                             <button type="button"
-                                class="pdp-size-card min-h-[48px] rounded-lg border border-[#1E1E28] text-sm font-bold text-white transition-all hover:border-labCyan hover:bg-labCyan/10 focus:outline-none focus:ring-2 focus:ring-labCyan"
+                                class="pdp-size-card min-h-[48px] rounded-lg border border-[#1E1E28] text-sm font-bold text-white transition-all hover:border-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white"
                                 data-variant-id="${variant.id}"
                                 data-variant-price="${variant.price}"
                                 data-variant-title="${variant.title.replace(/"/g, '&quot;')}"
@@ -1450,7 +1450,7 @@ function initPDP() {
                                     >
                                     <div class="flex items-center gap-3">
                                         <div class="w-5 h-5 rounded-full border-2 border-[#1E1E28] bg-[#000000] flex items-center justify-center flex-shrink-0 tune-radio-indicator">
-                                            <div class="w-2.5 h-2.5 rounded-full bg-labCyan opacity-0 tune-radio-dot transition-opacity"></div>
+                                            <div class="w-2.5 h-2.5 rounded-full bg-white opacity-0 tune-radio-dot transition-opacity"></div>
                                         </div>
                                         <div>
                                             <p class="text-sm font-bold text-white leading-tight">${variant.title}</p>
@@ -1504,9 +1504,9 @@ function initPDP() {
                                         <div class="relative flex-shrink-0 mt-0.5">
                                             <input type="radio" id="hw-need" name="pdp-hardware" value="need_device"
                                                 class="sr-only peer" aria-describedby="hw-need-desc">
-                                            <div class="w-5 h-5 rounded-full border-2 border-[#1E1E28] bg-[#000000] flex items-center justify-center transition-all peer-checked:border-labCyan group-hover:border-zinc-500"
+                                            <div class="w-5 h-5 rounded-full border-2 border-[#1E1E28] bg-[#000000] flex items-center justify-center transition-all peer-checked:border-white group-hover:border-zinc-500"
                                                 id="hw-need-indicator">
-                                                <div class="w-2.5 h-2.5 rounded-full bg-labCyan opacity-0 transition-opacity peer-checked:opacity-100" id="hw-need-dot"></div>
+                                                <div class="w-2.5 h-2.5 rounded-full bg-white opacity-0 transition-opacity peer-checked:opacity-100" id="hw-need-dot"></div>
                                             </div>
                                         </div>
                                         <div>
@@ -1821,7 +1821,7 @@ function initPDP() {
 
                         <!-- Main Add to Cart -->
                         <button id="pdp-add-btn"
-                            class="w-full bg-labBlue hover:bg-labCyan text-white font-extrabold uppercase tracking-widest py-4 rounded-xl transition-all shadow-oled-blue hover:shadow-oled-cyan min-h-[56px] focus:outline-none">
+                            class="w-full bg-labBlue text-white font-extrabold uppercase tracking-widest py-4 rounded-xl transition-all min-h-[56px] focus:outline-none">
                             Add to Cart
                         </button>
 
@@ -1838,11 +1838,11 @@ function initPDP() {
                     </div>
 
                     <!-- Pickup Information Block -->
-                    <div class="mt-8 flex gap-3 text-sm">
+                    <div class="pdp-pickup mt-8 flex gap-3 text-sm">
                         <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                         <div>
-                            <p class="text-white font-medium mb-1">Pickup available at <span class="font-bold">10219 95th ave</span></p>
-                            <p class="text-zinc-400 text-[13px] mb-2">Usually ready in 5+ days</p>
+                            <p class="text-white font-medium mb-1">Pick up at the shop: <span class="font-bold">10219 95 Ave, Fort St. John</span></p>
+                            <p class="text-zinc-400 text-[13px] mb-2">Choose pickup at checkout.</p>
                             <a href="/contact/" class="text-[12px] text-zinc-400 underline hover:text-white transition-colors">View store information</a>
                         </div>
                     </div>
@@ -1892,8 +1892,8 @@ function initPDP() {
                 <!-- Shipping Accordion -->
                 <div class="border-b border-edge">
                     <button class="pdp-accordion-btn w-full flex items-center justify-between py-6 text-left group transition-all" data-target="pdp-shipping">
-                        <span class="text-lg font-heading font-extrabold text-[#FFFFFF] uppercase tracking-wider group-hover:text-[#00E5FF] transition-colors duration-300">Shipping & Returns</span>
-                        <svg class="w-5 h-5 text-[#A0A0AB] group-hover:text-[#00E5FF] transform transition-transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        <span class="text-lg font-heading font-extrabold text-[#FFFFFF] uppercase tracking-wider group-hover:text-white transition-colors duration-300">Shipping & Returns</span>
+                        <svg class="w-5 h-5 text-[#A0A0AB] group-hover:text-white transform transition-transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </button>
                     <div id="pdp-shipping" class="hidden">
                         <div class="pb-6 font-body text-[#A0A0AB] space-y-6 text-sm leading-relaxed">
@@ -2063,7 +2063,7 @@ function initPDP() {
                 const dot = card.querySelector('.tune-radio-dot');
                 const ring = card.querySelector('.tune-radio-indicator');
                 if (dot) dot.classList.remove('opacity-0');
-                if (ring) ring.style.borderColor = '#00E5FF';
+                if (ring) ring.style.borderColor = '#F2F4F7';
 
                 // Update selected variant state
                 selectedVariant = {
@@ -2101,7 +2101,7 @@ function initPDP() {
                 const activeIndicator = activeLabel.querySelector('[id$="-indicator"]');
                 const isNeed = radio.id === 'hw-need';
                 const isOwn = radio.id === 'hw-own';
-                if (activeIndicator) activeIndicator.style.borderColor = isNeed ? '#00E5FF' : '#144FCC';
+                if (activeIndicator) activeIndicator.style.borderColor = isNeed ? '#F2F4F7' : '#144FCC';
                 if (activeDot) activeDot.classList.remove('opacity-0');
                 if (activeLabel) activeLabel.style.borderColor = isNeed ? 'rgba(0,229,255,0.4)' : 'rgba(20,79,204,0.4)';
                 
@@ -2499,7 +2499,7 @@ function initPDP() {
                     c.setAttribute('aria-pressed', 'false');
                 });
 
-                card.style.borderColor = '#00E5FF';
+                card.style.borderColor = '#F2F4F7';
                 card.style.backgroundColor = 'rgba(0,229,255,0.10)';
                 card.setAttribute('aria-pressed', 'true');
                 selectedVariant = {

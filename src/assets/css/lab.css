@@ -677,23 +677,24 @@ body:has(.wz-nav) a[aria-label^="Text us"] span:first-of-type { display:none; }
 .pdp-crumb { padding-top:24px; }
 .pdp-crumb a { color:var(--mute); display:inline-flex; align-items:center; min-height:44px; text-decoration:none; font:700 12px/1 'Barlow',sans-serif; letter-spacing:.1em; text-transform:uppercase; }
 .pdp-crumb a:hover { color:var(--text); }
-#pdp-container [class*="rounded-"]:not(.rounded-full) { border-radius:2px; }
+#pdp-container [class*="rounded-"]:not(.rounded-full) { border-radius:var(--r-btn); }
 #pdp-container h1 { font-family:'Barlow Condensed',sans-serif; font-weight:800; text-transform:uppercase; line-height:.98; letter-spacing:.005em; font-size:clamp(2.1rem,7vw,3.3rem); color:var(--text); text-wrap:balance; }
-#pdp-container .font-mono.text-labBlue.uppercase { color:var(--amber); font-weight:600; font-size:13px; }
+#pdp-container .font-mono.text-labBlue.uppercase { color:var(--amber); font-weight:700; font-size:var(--fs-label); letter-spacing:.12em; }
 #pdp-container .text-2xl.font-extrabold { font-family:'Barlow',sans-serif; font-size:2.2rem; line-height:1; letter-spacing:0; color:var(--text); }
 #pdp-container .border-\[\#1E1E28\] { border-color:var(--line); }
 #pdp-container .border-edge { border-color:var(--line); }
 #pdp-container .bg-\[\#111115\], #pdp-container .bg-\[\#0D0D12\], #pdp-container .bg-\[\#1a1a24\] { background-color:var(--panel); }
 #pdp-container .bg-\[\#000000\] { background-color:var(--ink); }
 #pdp-container .text-\[10px\].uppercase, #pdp-container label.text-\[10px\] { font-size:12px; letter-spacing:.1em; color:var(--mute); }
-#pdp-container .pdp-gallery-thumb { border-radius:0; }
-#pdp-container #pdp-add-btn { background:var(--brand); border-radius:0; font-family:'Barlow',sans-serif; font-weight:700; font-size:14px; letter-spacing:.08em; box-shadow:none; }
-#pdp-container #pdp-add-btn:hover { background:#0F3FA6; }
-#pdp-container #pdp-buy-shop-btn { border-radius:0; }
+#pdp-container .pdp-gallery-thumb { border-radius:var(--r-btn); }
+#pdp-container #pdp-add-btn { background:var(--hot); color:#000; border-radius:var(--r-btn); font-family:'Barlow',sans-serif; font-weight:800; font-size:var(--fs-ui); letter-spacing:.06em; box-shadow:none; }
+#pdp-container #pdp-add-btn:hover { background:#FFA04A; box-shadow:none; }
+#pdp-container #pdp-add-btn:active, #pdp-container #pdp-buy-shop-btn:active { transform:scale(.97); }
+#pdp-container #pdp-buy-shop-btn { border-radius:var(--r-btn); }
 #pdp-container .pdp-accordion-btn span { font-family:'Barlow Condensed',sans-serif; font-size:1.6rem; letter-spacing:.01em; }
-#pdp-container .pdp-tune-card, #pdp-container .pdp-size-card { border-radius:0; }
+#pdp-container .pdp-tune-card, #pdp-container .pdp-size-card { border-radius:var(--r-btn); }
 #pdp-container .pdp-tune-card[aria-pressed="true"], #pdp-container .pdp-size-card[aria-pressed="true"] { border-color:var(--text); }
-#pdp-container input[type="text"], #pdp-container input[type="number"], #pdp-container input[type="email"], #pdp-container select, #pdp-container textarea { border-radius:0; }
+#pdp-container input[type="text"], #pdp-container input[type="email"], #pdp-container select, #pdp-container textarea { border-radius:var(--r-btn); min-height:52px; font-size:var(--fs-body-sm); }
 #pdp-container :focus-visible { outline:2px solid #fff; outline-offset:2px; }
 
 /* ── Store: tuning portal gateway (guided-tuning.js keeps its ids and toggled classes) ── */
@@ -1365,3 +1366,40 @@ html .cfm { margin-top:var(--section-y); }
 html .bay-head { margin-bottom:var(--sp-5); }
 html .lab-page .bay-title + .lede, html .spread-title + p { margin-top:var(--sp-4); }
 html .cfm-card, html .db-card, html .dx-pick { border-radius:var(--r-card); overflow:hidden; }
+
+/* ── Store product page: bring the 1.0 template onto the current system (pass 4) ── */
+/* Layout: photo and buy box side by side on desktop, roomier rhythm */
+#pdp-container > .max-w-6xl { max-width:1200px; padding-top:var(--sp-5); padding-bottom:var(--section-y); }
+#pdp-container .grid.lg\:grid-cols-2 { margin-bottom:var(--section-y); }
+/* Colours: retire the 1.0 cyan, purple-grey and glow */
+#pdp-container .text-zinc-400, #pdp-container .text-zinc-500, #pdp-container .text-\[\#A0A0AB\] { color:var(--mute); }
+#pdp-container .text-zinc-300 { color:#D5D8DD; }
+#pdp-container .bg-\[\#1E1E28\] { background-color:var(--panel); }
+#pdp-container [class*="hover:text-labCyan"]:hover, #pdp-container [class*="hover:text-\[\#00E5FF\]"]:hover, #pdp-container .group:hover [class*="group-hover:text-\[\#00E5FF\]"], #pdp-container .group:hover [class*="group-hover:text-labBlue"] { color:var(--text); }
+#pdp-container [class*="hover:border-labCyan"]:hover { border-color:var(--text); }
+#pdp-container .shadow-oled-blue, #pdp-container .shadow-oled-cyan, #pdp-container [class*="hover:shadow-oled"]:hover { box-shadow:none; }
+#pdp-container .blur-3xl { display:none; }
+/* Cards inside the buy box lift like the rest of the site */
+#pdp-container .bg-\[\#111115\].border, #pdp-container .bg-\[\#0D0D12\].border, #pdp-container .bg-\[\#1a1a24\].border { border-color:rgba(255,255,255,.07); border-radius:var(--r-card); box-shadow:inset 0 1px 0 rgba(255,255,255,.06); }
+/* Type: nothing under the scale */
+#pdp-container .text-xs { font-size:var(--fs-small); line-height:1.45; }
+#pdp-container .text-xs.uppercase, #pdp-container label.text-xs { font-size:var(--fs-label); letter-spacing:.1em; }
+#pdp-container .text-sm { font-size:var(--fs-body-sm); line-height:1.5; }
+#pdp-container .text-\[11px\], #pdp-container .text-\[12px\], #pdp-container .text-\[13px\] { font-size:var(--fs-small); }
+#pdp-container #pdp-qty-input { font-size:var(--fs-body); }
+/* Description reads like the rest of the site: 17px, measured, clear lists and headings */
+#pdp-container #pdp-desc { font-size:var(--fs-body); line-height:1.6; color:#C9CDD3; max-width:var(--measure); }
+#pdp-container #pdp-desc p, #pdp-container #pdp-desc li { font-size:inherit; line-height:inherit; color:inherit; }
+#pdp-container #pdp-desc h2, #pdp-container #pdp-desc h3, #pdp-container #pdp-desc h4, #pdp-container #pdp-desc strong { color:var(--text); }
+#pdp-container #pdp-desc h2, #pdp-container #pdp-desc h3, #pdp-container #pdp-desc h4 { font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; font-size:var(--fs-h3); line-height:1.05; margin:var(--sp-6) 0 var(--sp-3); }
+#pdp-container #pdp-desc ul { padding-left:1.1em; margin:var(--sp-3) 0 var(--sp-5); }
+#pdp-container #pdp-desc li { margin:var(--sp-2) 0; }
+#pdp-container #pdp-desc li::marker { color:var(--mute); }
+#pdp-container #pdp-shipping .text-sm, #pdp-container #pdp-shipping p { font-size:var(--fs-body-sm); line-height:1.55; }
+/* Accordions: calm headings, roomy tap targets */
+#pdp-container .pdp-accordion-btn { min-height:64px; padding-top:var(--sp-5); padding-bottom:var(--sp-5); }
+#pdp-container .pdp-accordion-btn span { font-size:var(--fs-h3); color:var(--text); }
+#pdp-container .border-edge { border-color:rgba(255,255,255,.08); }
+/* Quantity stepper and pickup block */
+#pdp-container #pdp-qty-minus, #pdp-container #pdp-qty-plus { width:52px; }
+#pdp-container .pdp-pickup a { font-size:var(--fs-small); }
