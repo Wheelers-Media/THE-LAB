@@ -102,3 +102,4 @@
 @media (prefers-reduced-motion:reduce) {
     .promo-slide.is-current .promo-body > *, .promo-slide.is-current .promo-big, .promo-slide.is-current .promo-media img { animation:none; }
 }
+.promo-slide--parts .promo-big b { color:var(--hot); }
