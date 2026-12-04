@@ -1,9 +1,10 @@
 // Scroll reveals: blocks below the fold fade and rise once as they enter the screen, and lazy photos fade in when they load.
 // This file only tags elements and flips a class. The animation is CSS (opacity + transform, compositor only; see "Motion" in lab.css).
-// Nothing is hidden if JavaScript or IntersectionObserver is missing, or if the visitor asked for reduced motion.
+// Nothing is hidden if JavaScript or IntersectionObserver is missing. Visitors who asked for reduced motion get a plain fade instead of fade-and-rise.
 (function () {
     'use strict';
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Reduced motion still gets the reveal, as a short fade with no movement (lab.css "Motion"), as Apple's guidance asks.
+    if (!('IntersectionObserver' in window)) return;
 
     // grids whose children should appear one after another instead of as one block
     var GRIDS = '.gx-cards,.gx-trucks,.gx-grid,.gx-ss-shots,.gx-finish,.gi-cards,.gi-trucks,.gi-road-grid,.gi-gallery-grid,.results-grid,.quotes,.addons,.plans,.story,.checks';

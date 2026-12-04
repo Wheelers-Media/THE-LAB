@@ -1088,6 +1088,15 @@ main img { background-color:var(--panel); }
 @media (hover:hover) and (prefers-reduced-motion: no-preference) {
     .gi-card:hover { transform:translateY(-3px); border-color:var(--bay); }
 }
+/* Reduced motion is not "no motion": the same moments arrive as short fades with nothing moving or scaling. */
+@media (prefers-reduced-motion: reduce) {
+    main img { transition:opacity .3s ease; }
+    .js img.img-wait { opacity:0; }
+    .js [data-reveal] { opacity:0; transition:opacity .4s ease var(--d,0ms); }
+    .js [data-reveal].is-in { opacity:1; }
+    .step-in { animation:stepFade .25s ease both; }
+    @keyframes stepFade { from { opacity:0; } to { opacity:1; } }
+}
 @media print { .js [data-reveal] { opacity:1 !important; transform:none !important; } }
 
 /* Quote tool (quote.js) and service tiles */

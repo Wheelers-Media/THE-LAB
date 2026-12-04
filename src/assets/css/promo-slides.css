@@ -100,6 +100,8 @@
     .promo-big span { align-self:flex-end; font-size:13px; }
 }
 @media (prefers-reduced-motion:reduce) {
-    .promo-slide.is-current .promo-body > *, .promo-slide.is-current .promo-big, .promo-slide.is-current .promo-media img { animation:none; }
+    /* No slide-in or zoom: each new slide's content fades up in place */
+    .promo-slide.is-current .promo-body > *, .promo-slide.is-current .promo-big, .promo-slide.is-current .promo-media img { animation:promoFade .4s ease both; }
+    @keyframes promoFade { from { opacity:0; } to { opacity:1; } }
 }
 .promo-slide--parts .promo-big b { color:var(--hot); }
