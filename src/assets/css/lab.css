@@ -7,7 +7,8 @@ html body .font-mono.uppercase { letter-spacing:.12em; }
 html body .font-body { font-family:'Barlow',system-ui,sans-serif; }
 
 /* ═══ Home: Two Bays ═══ */
-:root { --ink:#0A0A0B; --panel:#141517; --line:#26282C; --text:#F2F4F7; --mute:#B4B8BF; --ice:#CFE3FF; --amber:#FF8A1F; --brand:#0066FF; }
+:root { --ink:#0A0A0B; --panel:#091231; --line:#363C4F; --text:#F2F4F7; --mute:#B4B8BF; --ice:#CFE3FF; --amber:#8E9DCF; --brand:#0066FF; }
+/* Palette test (palette-navy): golden-ratio method from base #091231. panel = base, amber slot = complementary #8E9DCF (Parts accent), line = contrast #363C4F. Formula accent #CF3126 not used. */
 .lab-page { font-family:'Barlow',system-ui,sans-serif; background:var(--ink); color:var(--mute); font-size:17px; line-height:1.5; }
 .lab-page .display { font-family:'Barlow Condensed',sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:.005em; line-height:.95; color:var(--text); }
 .lab-page a:focus-visible, .lab-page .btn:focus-visible { outline:2px solid #fff; outline-offset:3px; }
