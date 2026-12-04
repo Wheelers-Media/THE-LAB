@@ -7,8 +7,8 @@ html body .font-mono.uppercase { letter-spacing:.12em; }
 html body .font-body { font-family:'Barlow',system-ui,sans-serif; }
 
 /* ═══ Home: Two Bays ═══ */
-:root { --ink:#0A0A0B; --panel:#091231; --line:#363C4F; --text:#F2F4F7; --mute:#B4B8BF; --ice:#CFE3FF; --amber:#8E9DCF; --brand:#0066FF; }
-/* Palette test (palette-navy): golden-ratio method from base #091231. panel = base, amber slot = complementary #8E9DCF (Parts accent), line = contrast #363C4F. Formula accent #CF3126 not used. */
+:root { --ink:#08090D; --panel:#091231; --line:#363C4F; --text:#EEF1F7; --mute:#A9B1C4; --ice:#CFE3FF; --amber:#F28B36; --brand:#0066FF; }
+/* Palette v2 (test): navy #091231 surfaces on a navy-tinted black, slate #363C4F rules, cool off-white text. Boutique = ice, Parts = burnt orange (blue/orange complement, sat under 80%). Action = Performance Blue. */
 .lab-page { font-family:'Barlow',system-ui,sans-serif; background:var(--ink); color:var(--mute); font-size:17px; line-height:1.5; }
 .lab-page .display { font-family:'Barlow Condensed',sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:.005em; line-height:.95; color:var(--text); }
 .lab-page a:focus-visible, .lab-page .btn:focus-visible { outline:2px solid #fff; outline-offset:3px; }
@@ -900,7 +900,7 @@ textarea.lf-input { min-height:104px; padding:12px 14px; resize:vertical; }
 .lf-input:user-invalid { border-color:#FF8A80; }
 .lf-select { padding-right:44px; cursor:pointer; background-repeat:no-repeat; background-position:right 14px center; background-size:12px auto;
     background-image:url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='292' height='292'%3E%3Cpath fill='%23B4B8BF' d='M287 69a18 18 0 0 0-13-5H18c-5 0-9 2-13 5a18 18 0 0 0-5 13c0 5 2 9 5 13l128 128c4 4 8 5 13 5s9-1 13-5L287 95c4-4 5-8 5-13s-2-9-5-13z'/%3E%3C/svg%3E"); }
-.lf-select option { background:#141517; color:#F2F4F7; }
+.lf-select option { background:var(--panel); color:var(--text); }
 .lf-opts { border-top:1px solid var(--line); }
 .lf-opt { display:flex; align-items:flex-start; gap:12px; min-height:48px; padding:12px 0; border-bottom:1px solid var(--line); color:var(--text); font-size:16px; line-height:1.35; cursor:pointer; }
 .lf-opt input, .lf-consent input { flex-shrink:0; width:20px; height:20px; margin:1px 0 0; accent-color:var(--brand); }
