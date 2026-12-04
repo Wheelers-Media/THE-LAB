@@ -1403,3 +1403,7 @@ html .cfm-card, html .db-card, html .dx-pick { border-radius:var(--r-card); over
 /* Quantity stepper and pickup block */
 #pdp-container #pdp-qty-minus, #pdp-container #pdp-qty-plus { width:52px; }
 #pdp-container .pdp-pickup a { font-size:var(--fs-small); }
+/* Header and its dropdowns: solid black (glass removed at Nathan's request, 2026-12-04) */
+html .site-header { background:var(--ink); -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:1px solid var(--line); }
+html .site-header::after { display:none; }
+html .site-drop { background:var(--ink); -webkit-backdrop-filter:none; backdrop-filter:none; border-color:var(--line); box-shadow:0 24px 60px rgba(0,0,0,.5); }
