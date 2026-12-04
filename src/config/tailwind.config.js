@@ -8,7 +8,7 @@ module.exports = {
         midnight: '#0D0D12',
         edge: '#1E1E28',
         signal: '#FFFFFF',
-        labBlue: '#0066FF',
+        labBlue: '#144FCC',
         labCyan: '#00E5FF'
       },
       fontFamily: {
@@ -16,7 +16,7 @@ module.exports = {
         body: ['Inter', 'sans-serif'],
       },
       boxShadow: {
-        'oled-blue': '0 0 20px rgba(0, 102, 255, 0.4)',
+        'oled-blue': '0 0 20px rgba(20,79,204, 0.4)',
         'oled-cyan': '0 0 20px rgba(0, 229, 255, 0.3)',
       },
       screens: {

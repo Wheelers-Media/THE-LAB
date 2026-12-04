@@ -32,7 +32,7 @@
 .dx-go { grid-area: go; display: grid; place-items: center; width: 48px; height: 48px; background: var(--brand); color: #fff; transition: background .25s var(--ease-out), transform .25s var(--ease-out); }
 .dx-go svg { width: 22px; height: 22px; }
 .dx-row:hover { background: var(--panel); padding-left: var(--sp-3); padding-right: var(--sp-3); }
-.dx-row:hover .dx-go { background: #0052cc; transform: translateX(2px); }
+.dx-row:hover .dx-go { background: #0F3FA6; transform: translateX(2px); }
 .dx-row:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
 /* Ship it or fit it */
