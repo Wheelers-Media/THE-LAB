@@ -1288,3 +1288,36 @@ body:has(.pdp-sticky:not([hidden])) .te-fab { bottom:88px; }
 /* Translucent header: solid when the person asks for less transparency */
 @media (prefers-reduced-transparency: reduce) { .site-header { background:var(--ink); -webkit-backdrop-filter:none; backdrop-filter:none; } }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .site-header { background:var(--ink); } }
+
+/* ── Dark makeover pass 2: visible Apple-style system ── */
+:root { --r-btn:10px; --r-card:14px; --glass:rgba(20,21,23,.72); --glass-edge:rgba(255,255,255,.10); }
+/* Orange, purposeful: the Parts hero's main button, the "grit" word, the Parts door bar */
+.lab-parts .page-hero .btn-primary { background:var(--hot); color:#000; }
+.lab-parts .page-hero .btn-primary:hover { background:#FFA04A; }
+.hero-grit { color:var(--hot); }
+.door--parts::before { background:var(--hot); }
+/* One shape system: soft corners on controls and cards, full-bleed photos stay square */
+.lab-page .btn, .site-book, .pcard-act, .cart-go, .cart-add, .cart-shop, .pdp-next, .pdp-back, .site-search-go, .site-sub-search button, .site-currency button, .seg, .tabs, .vp-chips .chip, .light-add { border-radius:var(--r-btn); }
+.seg button:first-child, .tabs button:first-child { border-radius:var(--r-btn) 0 0 var(--r-btn); }
+.seg button:last-child, .tabs button:last-child { border-radius:0 var(--r-btn) var(--r-btn) 0; }
+.pcard, .tier-price, .pt, .plan, .form-panel, .rv-panel, .rv-card, .est, .light-card, .film, .tile, .site-drop, .sheet, .gx-card, .gx-finish > div { border-radius:var(--r-card); overflow:hidden; }
+.wz-field input, .lf-input, .lf-select, .finput, .cat-select { border-radius:var(--r-btn); }
+/* Depth from light, not lines: cards lift with a soft top highlight instead of a hard border */
+.pcard, .tier-price, .pt, .plan, .form-panel, .rv-card, .est { border-color:rgba(255,255,255,.07); box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 12px 32px rgba(0,0,0,.35); }
+/* Glass on everything that floats over content */
+.site-header { border-bottom-color:transparent; }
+.site-header::after { content:''; position:absolute; left:0; right:0; top:100%; height:18px; pointer-events:none; background:linear-gradient(rgba(10,10,11,.55), rgba(10,10,11,0)); }
+.site-drop, .wz-nav, .te-fab { -webkit-backdrop-filter:blur(20px) saturate(160%); backdrop-filter:blur(20px) saturate(160%); }
+.site-drop { background:var(--glass); border-color:var(--glass-edge); box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 24px 60px rgba(0,0,0,.5); }
+.wz-nav { background:rgba(10,10,11,.7); border-top:1px solid var(--glass-edge); padding-left:12px; padding-right:12px; margin-left:-12px; margin-right:-12px; }
+.te-fab { box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 10px 30px rgba(0,0,0,.45); }
+/* Menus materialize from their trigger instead of popping */
+.site-drop { transform-origin:top left; transform:translateY(6px) scale(.98); }
+@media (prefers-reduced-motion: reduce) { .site-drop { transform:none; } }
+@media (prefers-reduced-transparency: reduce) {
+  .site-drop, .wz-nav, .te-fab { -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .site-drop { background:var(--panel); } .wz-nav { background:var(--ink); }
+}
+/* Type: large headings tighten, small caps labels open up */
+.lab-page .display { letter-spacing:-.01em; }
+.site-truck, .site-cur-mini, .site-icon, .site-sub-search input { border-radius:var(--r-btn); }
