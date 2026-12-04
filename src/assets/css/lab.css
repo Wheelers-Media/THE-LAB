@@ -1321,3 +1321,47 @@ body:has(.pdp-sticky:not([hidden])) .te-fab { bottom:88px; }
 /* Type: large headings tighten, small caps labels open up */
 .lab-page .display { letter-spacing:-.01em; }
 .site-truck, .site-cur-mini, .site-icon, .site-sub-search input { border-radius:var(--r-btn); }
+
+/* ═══ Type and rhythm system (dark makeover pass 3) ═══
+   Seven text sizes, used everywhere:
+   label 12 (caps tags only) · small 14 (captions, fine print, meta) · ui 15 (buttons, nav, form controls)
+   body-sm 16 (card text) · body 17 (paragraphs) · lede 19 · then the --fs-h3 / --fs-h2 / --fs-h1 / --fs-hero display scale.
+   Spacing comes only from --sp-1..8 and --section-y. */
+:root { --fs-label:12px; --fs-small:14px; --fs-ui:15px; --fs-body-sm:16px; --fs-body:17px; --fs-lede:19px; }
+
+/* Buttons and nav: readable, tappable (44px+), one style */
+html .lab-page .btn, html .site-book, html .pcard-act, html .cart-go, html .pdp-next, html .pdp-back, html .site-search-go, html .site-sub-search button, html .light-add, html .lf-next, html .lf-back, html .cart-add, html .cart-shop, html .te-fab { font-size:var(--fs-ui); letter-spacing:.06em; }
+html .lab-page .btn { min-height:52px; padding:0 var(--sp-5); }
+html .site-nav-link { font-size:var(--fs-ui); }
+html .site-util-info, html .site-drop a { font-size:var(--fs-small); }
+html .site-drop a { font-size:var(--fs-ui); }
+html .lab-page .textlink { font-size:var(--fs-ui); }
+
+/* Small text: one size for captions, fine print, notes, meta */
+html .lab-page figcaption, html .results-grid figcaption, html .gi-road-grid figcaption, html .gx-sec figcaption, html .gx-video figcaption, html .gx-strip figcaption,
+html .fine, html .promo-fine, html .page-hero .hero-note, html .legend, html .rv-when, html .rv-attrib, html .cfm-fit, html .dx-pick-s, html .dx-off, html .site-footer p, html .site-footer li, html .site-footer a { font-size:var(--fs-small); line-height:1.45; }
+/* Labels: caps, 12px minimum, never smaller */
+html .film-tag, html .tier-badge, html .lq-tag { font-size:var(--fs-label); }
+html .wz-count { font-size:13px; }
+
+/* Body: two sizes only */
+html .rail-desc, html .spread-body > p, html .dealer p, html .addons p, html .addon-pick small, html .rv-text, html .tier-desc, html .film .tier-desc, html .close p, html .ab-hustle p { font-size:var(--fs-body); line-height:1.55; }
+html .door-line, html .pt-row small, html .pcard p, html .light-card p, html .cfm-body p { font-size:var(--fs-body-sm); line-height:1.5; }
+html .lab-page .lede, html .wz-sub { font-size:var(--fs-lede); line-height:1.5; }
+
+/* Card and item titles: one H3 size */
+html .rail-name, html .addon-name, html .tier-name, html .dealer-title, html .wz-h2, html .addon-pick strong, html .cfm-body h3, html .pt h3, html .plan h3 { font-size:var(--fs-h3); line-height:1.05; }
+
+/* Line length: never wider than the measure */
+html .dx-brands-h, html .lab-page p { max-width:var(--measure); }
+html .lab-page .lede { max-width:46ch; }
+
+/* Section rhythm: panel sections pad both sides with --section-y, no stacked margins */
+html .bay { margin-top:0; padding:var(--section-y) 0; }
+html .band { margin-top:0; padding:var(--section-y) 0; }
+html .ab-hustle { margin-top:var(--section-y); }
+html .cfm { margin-top:var(--section-y); }
+/* Title to content spacing from the rulebook: 16px to text, 24px to a grid or list */
+html .bay-head { margin-bottom:var(--sp-5); }
+html .lab-page .bay-title + .lede, html .spread-title + p { margin-top:var(--sp-4); }
+html .cfm-card, html .db-card, html .dx-pick { border-radius:var(--r-card); overflow:hidden; }
