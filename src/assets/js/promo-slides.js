@@ -309,6 +309,7 @@
         root.addEventListener('focusout', () => { hold = false; });
         root.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { touched(); go(cur + 1); } if (e.key === 'ArrowLeft') { touched(); go(cur - 1); } });
         new IntersectionObserver((es) => { away = !es[0].isIntersecting; }, { threshold: 0.5 }).observe(root);   // no sliding while scrolled away
+        if (window.labEdgePull) window.labEdgePull(track);
         mark(0);
         if (count < 2) root.querySelector('.promo-nav').hidden = true;
     }

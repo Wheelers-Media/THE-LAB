@@ -98,11 +98,11 @@
             var prev = el('button', 'rv-box-nav rv-box-prev', '‹');
             prev.type = 'button';
             prev.setAttribute('aria-label', 'Previous photo');
-            prev.onclick = function () { show(boxAt - 1); };
+            prev.onclick = function () { show(boxAt - 1, -1); };
             var next = el('button', 'rv-box-nav rv-box-next', '›');
             next.type = 'button';
             next.setAttribute('aria-label', 'Next photo');
-            next.onclick = function () { show(boxAt + 1); };
+            next.onclick = function () { show(boxAt + 1, 1); };
             boxImg = new Image();
             boxImg.alt = '';
             boxImg.referrerPolicy = 'no-referrer';
@@ -114,8 +114,8 @@
             box.appendChild(close);
             box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
             box.addEventListener('keydown', function (e) {
-                if (e.key === 'ArrowLeft') show(boxAt - 1);
-                if (e.key === 'ArrowRight') show(boxAt + 1);
+                if (e.key === 'ArrowLeft') show(boxAt - 1, -1);
+                if (e.key === 'ArrowRight') show(boxAt + 1, 1);
             });
             document.body.appendChild(box);
         }
@@ -124,12 +124,14 @@
         box.classList.toggle('is-single', set.length < 2);
         if (!box.open) box.showModal();
     }
-    function show(i) {
+    // dir: 1 = next, -1 = previous; the new photo slides in from that side (motion rules)
+    function show(i, dir) {
         boxAt = (i + boxSet.length) % boxSet.length;
         var p = boxSet[boxAt];
         boxImg.src = sized(p.src, 1400, 1400);
         boxImg.alt = p.alt;
         boxCap.textContent = p.alt;
+        if (dir && window.labStepIn) window.labStepIn([boxImg, boxCap], dir);
     }
 
     // ── card ──────────────────────────────────────────────

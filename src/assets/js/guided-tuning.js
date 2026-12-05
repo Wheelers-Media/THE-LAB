@@ -284,12 +284,12 @@
         elToggle.addEventListener('click', () => {
             isExpanded = !isExpanded;
             if (isExpanded) {
-                elBody.style.maxHeight = '900px';
+                elBody.style.height = 'auto';   // accordion: height:auto animates (interpolate-size in lab.css)
                 elBody.style.opacity = '1';
                 document.getElementById('byt-toggle-label').textContent = 'Collapse';
                 document.getElementById('byt-toggle-icon').style.transform = '';
             } else {
-                elBody.style.maxHeight = '0';
+                elBody.style.height = '0';
                 elBody.style.opacity = '0';
                 document.getElementById('byt-toggle-label').textContent = 'Build Your Tune';
                 document.getElementById('byt-toggle-icon').style.transform = 'rotate(180deg)';

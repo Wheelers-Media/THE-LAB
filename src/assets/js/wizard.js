@@ -25,7 +25,10 @@
         let i = 0;
 
         function go(k, byUser) {
-            i = Math.max(0, Math.min(steps.length - 1, k));
+            const to = Math.max(0, Math.min(steps.length - 1, k));
+            // the next step slides in from the side you are going (CSS wzIn reads --step-x)
+            root.style.setProperty('--step-x', window.labStepX ? window.labStepX(byUser ? to - i : 0) : '0px');
+            i = to;
             steps.forEach((s, j) => { s.hidden = j !== i; });
             if (bar) bar.style.transform = 'scaleX(' + ((i + 1) / steps.length) + ')';
             if (n) n.textContent = i + 1;

@@ -148,10 +148,71 @@ window.labTrack = function (event, data) { try { window.fbq && window.fbq('track
         n.addEventListener('click', function (e) { if (e.target.closest('button')) n.remove(); });
     }
 
-    // gives a step's content a short fade-and-rise each time it appears (CSS .step-in); skipped for reduced motion
-    window.labStepIn = function (els) {
+    // slides a step's content in from the side you are going (CSS .step-in): dir 1 = forward (from the right),
+    // -1 = back (from the left), 0 = fade only. Skipped for reduced motion.
+    window.labStepX = function (dir) { return dir > 0 ? '28px' : dir < 0 ? '-28px' : '0px'; };
+    window.labStepIn = function (els, dir) {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        [].forEach.call(els, function (e) { e.classList.remove('step-in'); void e.offsetWidth; e.classList.add('step-in'); });
+        [].forEach.call(els, function (e) { e.style.setProperty('--step-x', window.labStepX(dir || 0)); e.classList.remove('step-in'); void e.offsetWidth; e.classList.add('step-in'); });
+    };
+
+    // Spring with no bounce that keeps the release velocity (like Motion's
+    // animate(x, 0, { type: "spring", duration: 0.5, bounce: 0, velocity })). Critically damped.
+    // from: start offset (px), velocity: px/s, set(x) is called every frame. Returns a stop function.
+    window.labSpring = function (from, velocity, set, done) {
+        var w = 2 * Math.PI / 0.5, t0 = 0, id = 0, b = velocity + w * from;
+        function frame(now) {
+            if (!t0) t0 = now;
+            var t = (now - t0) / 1000, e = Math.exp(-w * t), x = (from + b * t) * e, v = (b - w * (from + b * t)) * e;
+            if (Math.abs(x) < 0.3 && Math.abs(v) < 20) { set(0); if (done) done(); return; }
+            set(x); id = requestAnimationFrame(frame);
+        }
+        id = requestAnimationFrame(frame);
+        return function () { cancelAnimationFrame(id); };
+    };
+
+    // Carousels: a swipe past the first or last slide stretches with resistance that grows the further you pull,
+    // then springs back with the release velocity. Native scrolling is untouched in between.
+    window.labEdgePull = function (track) {
+        if (!track || track.labEdgePull || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        track.labEdgePull = true;
+        if (track.parentElement) track.parentElement.style.overflowX = 'clip';
+        var x0 = 0, y0 = 0, axis = null, base = null, edge = 0, off = 0, stop = null, trail = [];
+        var put = function (x) { off = x; track.style.transform = x ? 'translate3d(' + x.toFixed(2) + 'px,0,0)' : ''; };
+        // iOS-style rubber band: 1:1 at first, harder the further you go, never past the track width
+        var C = 0.55, W = function () { return track.clientWidth || 1; };
+        var band = function (d) { var w = W(); return Math.sign(d) * (1 - 1 / (Math.abs(d) * C / w + 1)) * w; };
+        var unband = function (y) { var w = W(), r = Math.min(Math.abs(y) / w, 0.99); return Math.sign(y) * (w / C) * (1 / (1 - r) - 1); };
+        track.addEventListener('touchstart', function (e) {
+            if (e.touches.length !== 1) return;
+            if (stop) { stop(); stop = null; }
+            x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; axis = null; base = null; trail = [];
+        }, { passive: true });
+        track.addEventListener('touchmove', function (e) {
+            if (e.touches.length !== 1) return;
+            var x = e.touches[0].clientX, dx = x - x0, dy = e.touches[0].clientY - y0;
+            if (!axis) { if (Math.abs(dx) + Math.abs(dy) < 6) return; axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }
+            if (axis !== 'x') return;
+            if (base === null) {
+                var max = track.scrollWidth - track.clientWidth;
+                edge = off > 0 || (!off && track.scrollLeft <= 0 && dx > 0) ? 1 : off < 0 || (!off && track.scrollLeft >= max - 1 && dx < 0) ? -1 : 0;
+                if (!edge) return;
+                base = x - unband(off);   // picks up where an interrupted spring-back left off
+            }
+            var pull = x - base;
+            if (pull * edge < 0) { put(0); base = null; trail = []; return; }   // pushed back inside: native scroll takes over
+            put(band(pull));
+            trail.push([e.timeStamp, off]); if (trail.length > 6) trail.shift();
+        }, { passive: true });
+        var release = function () {
+            if (!off) { base = null; return; }
+            var v = 0, a = trail[0], z = trail[trail.length - 1];
+            if (a && z && z[0] - a[0] > 0) v = (z[1] - a[1]) / ((z[0] - a[0]) / 1000);
+            base = null; trail = [];
+            stop = window.labSpring(off, v, put, function () { stop = null; });
+        };
+        track.addEventListener('touchend', release, { passive: true });
+        track.addEventListener('touchcancel', release, { passive: true });
     };
 
     // Header-aware smooth scroll — use this everywhere instead of raw scrollIntoView so step changes

@@ -47,7 +47,7 @@
 .db-included { padding: var(--sp-4); border: 1px solid var(--ice); color: var(--text); }
 
 .db-rail { position: relative; }
-.db-grid { --gap: var(--sp-4); display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 2px; }
+.db-grid { --gap: var(--sp-4); display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: none; padding-bottom: 2px; }
 .db-grid::-webkit-scrollbar { display: none; }
 .db-card { flex: 0 0 calc((100% - var(--gap)) / 2); scroll-snap-align: start; }
 @media (min-width: 960px) { .db-card { flex-basis: calc((100% - 2 * var(--gap)) / 3); } }

@@ -11,7 +11,7 @@
 .dx-pick-n { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 1.15rem; line-height: 1.05; }
 .dx-pick-s { font-size: 13.5px; color: var(--mute); }
 .dx-pick:hover { background: #1c1e22; }
-.dx-pick:active { transform: scale(.98); }
+
 .dx-pick:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .dx-off { font-size: 13.5px; line-height: 1.45; color: var(--mute); max-width: 70ch; margin: 0; }
 
@@ -23,7 +23,8 @@
 .dx-brand-h { font-size: var(--fs-h2); margin: 0 0 var(--sp-2); }
 .dx-brand-p { margin: 0 0 var(--sp-4); max-width: 40ch; }
 .dx-rows { border-top: 1px solid var(--line); }
-.dx-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "yr go" "mid mid"; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; transition: background .25s var(--ease-out), padding .25s var(--ease-out); }
+.dx-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "yr go" "mid mid"; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; overflow-x: clip; transition: background .25s var(--ease-out); }
+.dx-yr, .dx-mid { transition: transform .25s var(--ease-out); }
 .dx-yr { grid-area: yr; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(2.4rem, 10vw, 3rem); line-height: 1; letter-spacing: .005em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .dx-mid { grid-area: mid; display: grid; gap: 2px; min-width: 0; }
 .dx-t { font-weight: 700; font-size: 1.05rem; color: var(--text); }
@@ -31,8 +32,9 @@
 .dx-p { font-size: 14.5px; line-height: 1.4; color: var(--mute); }
 .dx-go { grid-area: go; display: grid; place-items: center; width: 48px; height: 48px; background: var(--brand); color: #fff; transition: background .25s var(--ease-out), transform .25s var(--ease-out); }
 .dx-go svg { width: 22px; height: 22px; }
-.dx-row:hover { background: var(--panel); padding-left: var(--sp-3); padding-right: var(--sp-3); }
-.dx-row:hover .dx-go { background: #0F3FA6; transform: translateX(2px); }
+.dx-row:hover { background: var(--panel); }
+.dx-row:hover .dx-yr, .dx-row:hover .dx-mid { transform: translateX(var(--sp-3)); }
+.dx-row:hover .dx-go { background: #0F3FA6; transform: translateX(calc(2px - var(--sp-3))); }
 .dx-row:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
 /* Ship it or fit it */
@@ -64,8 +66,8 @@
     .dx-steps li::before { font-size: 4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .dx-pick, .dx-row, .dx-go { transition: none; }
-    .dx-pick:active { transform: none; }
+    .dx-pick, .dx-row, .dx-go, .dx-yr, .dx-mid { transition: none; }
+    .dx-row:hover .dx-yr, .dx-row:hover .dx-mid { transform: none; }
     .dx-row:hover .dx-go { transform: none; }
 }
 
