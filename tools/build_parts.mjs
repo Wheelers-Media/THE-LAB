@@ -45,7 +45,7 @@ export const CATEGORIES = [
     slug: "exhaust",
     filter: "Exhaust",
     name: "Exhaust Systems",
-    title: "Diesel Exhaust Systems | THE LAB Performance Shop",
+    title: "Diesel Exhaust Systems & Downpipes Canada | THE LAB",
     h1: "EXHAUST SYSTEMS.",
     intro:
       "Diesel exhaust systems, downpipes, tips and mufflers for Duramax, Cummins and Powerstroke trucks, shipped from Fort St. John, BC across Canada.",
@@ -65,7 +65,7 @@ export const CATEGORIES = [
     slug: "accessories",
     filter: "Accessories",
     name: "Bumpers & Accessories",
-    title: "Truck Bumpers & Accessories | THE LAB Performance Shop",
+    title: "Truck Bumpers, Light Bars & Accessories Canada | THE LAB",
     h1: "BUMPERS & ACCESSORIES.",
     intro:
       "Steel bumpers, lighting and truck accessories, installed at THE LAB in Fort St. John, BC or shipped across Canada.",

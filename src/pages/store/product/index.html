@@ -372,6 +372,15 @@
     <script src="/assets/js/vehicle-selector.js?v=a58765ee"></script>
     <script src="/assets/js/products.js?v=38803761"></script>
     <script src="/assets/js/parts-index.js?v=6e65fbf0"></script>
+    <script>
+    // Each part has its own page at /store/parts/<slug>/. Send old ?id= links there so
+    // Google and shoppers land on one address per product.
+    (function () {
+        var id = new URLSearchParams(location.search).get("id");
+        var slug = id && window.LAB_PART_PAGES && window.LAB_PART_PAGES[id];
+        if (slug) location.replace("/store/parts/" + slug + "/");
+    })();
+    </script>
     <script src="/assets/js/store.js?v=0703c87d"></script>
     <script src="/assets/js/pdp-steps.js?v=9f5aa0da"></script>
     <script src="/assets/js/global-banner.js?v=2d424d44"></script>
