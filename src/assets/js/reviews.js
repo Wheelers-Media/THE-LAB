@@ -1,16 +1,37 @@
-// Google reviews section. tools/build_reviews.mjs writes /assets/data/reviews.json on each deploy
-// (real rating, count and reviews from Google). This renders it into any [data-reviews] section.
-// If the file is missing or malformed, the static fallback markup inside the section stays as it is.
-// Review text is set with textContent, exactly as Google returned it.
+// Customer reviews from Google and Facebook.
+//
+// /assets/data/reviews-all.json (committed) holds every Google review and Facebook recommendation,
+// with the customer photos Google has for them. /assets/data/reviews.json is written on each deploy by
+// tools/build_reviews.mjs from Google's Places API: when it is there, its live rating and count win, and
+// any Google review in it that the archive does not have yet is added at the top.
+//
+// [data-reviews]        home page block: both scores, six reviews (photo reviews first), link to /reviews/.
+// [data-reviews="all"]  the /reviews/ page: every review, source filters, photo lightbox.
+// If the archive cannot be loaded, the static fallback markup inside the section stays as it is.
+// Review text is set with textContent, exactly as the customer wrote it.
 (function () {
     var roots = document.querySelectorAll('[data-reviews]');
     if (!roots.length) return;
+
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
     function el(tag, cls, text) {
         var n = document.createElement(tag);
         if (cls) n.className = cls;
         if (text != null) n.textContent = text;
         return n;
+    }
+
+    function safeUrl(u) {
+        return typeof u === 'string' && /^https:\/\//.test(u) ? u : '';
+    }
+
+    function link(href, cls, text, label) {
+        var a = el('a', cls, text);
+        a.href = href;
+        if (/^https:/.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        if (label) a.setAttribute('aria-label', label);
+        return a;
     }
 
     function stars(rating, cls) {
@@ -25,23 +46,97 @@
         return wrap;
     }
 
-    function link(href, cls, text, label) {
-        var a = el('a', cls, text);
-        a.href = href;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        if (label) a.setAttribute('aria-label', label);
-        return a;
+    function monthYear(iso) {
+        var m = /^(\d{4})-(\d{2})/.exec(iso || '');
+        return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : '';
     }
 
-    function safeUrl(u) {
-        return typeof u === 'string' && /^https:\/\//.test(u) ? u : '';
+    // Google photo URLs take a size suffix; ask for what the slot needs instead of the full upload.
+    function sized(u, w, h) {
+        u = safeUrl(u);
+        if (!u || u.indexOf('googleusercontent.com/') < 0) return u;
+        return u.replace(/=[^=\/]*$/, '') + '=w' + w + '-h' + h + '-k-no';
     }
 
-    function card(r) {
-        var c = el('article', 'rv-card');
+    function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+    // ── data ──────────────────────────────────────────────
+    function merge(all, live) {
+        var d = { google: all.google, facebook: all.facebook, reviews: all.reviews.slice() };
+        if (live && live.rating > 0 && live.count > 0) {
+            d.google = {
+                rating: live.rating,
+                count: Math.max(live.count, all.google.count),
+                reviewsUrl: safeUrl(live.reviewsUrl) || all.google.reviewsUrl,
+                writeUrl: safeUrl(live.writeUrl) || all.google.writeUrl
+            };
+            var known = {};
+            all.reviews.forEach(function (r) { if (r.source === 'google') known[norm(r.author)] = 1; });
+            var fresh = (live.reviews || []).filter(function (r) { return r.author && r.text && !known[norm(r.author)]; })
+                .map(function (r) {
+                    return { source: 'google', author: r.author, photo: r.photo, rating: r.rating, date: (r.published || '').slice(0, 10), text: r.text, images: [], reply: '', url: r.url };
+                });
+            d.reviews = fresh.concat(d.reviews);
+        }
+        d.reviews.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+        d.total = d.google.count + d.facebook.count;
+        return d;
+    }
+
+    // ── lightbox (one shared native dialog) ───────────────
+    var box, boxImg, boxCap, boxSet = [], boxAt = 0;
+    function openBox(set, at) {
+        if (!box) {
+            box = el('dialog', 'rv-box');
+            box.setAttribute('aria-label', 'Customer photo');
+            var close = el('button', 'rv-box-close', '×');
+            close.type = 'button';
+            close.setAttribute('aria-label', 'Close photo');
+            close.onclick = function () { box.close(); };
+            var prev = el('button', 'rv-box-nav rv-box-prev', '‹');
+            prev.type = 'button';
+            prev.setAttribute('aria-label', 'Previous photo');
+            prev.onclick = function () { show(boxAt - 1); };
+            var next = el('button', 'rv-box-nav rv-box-next', '›');
+            next.type = 'button';
+            next.setAttribute('aria-label', 'Next photo');
+            next.onclick = function () { show(boxAt + 1); };
+            boxImg = new Image();
+            boxImg.alt = '';
+            boxImg.referrerPolicy = 'no-referrer';
+            boxCap = el('p', 'rv-box-cap');
+            box.appendChild(boxImg);
+            box.appendChild(boxCap);
+            box.appendChild(prev);
+            box.appendChild(next);
+            box.appendChild(close);
+            box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+            box.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') show(boxAt - 1);
+                if (e.key === 'ArrowRight') show(boxAt + 1);
+            });
+            document.body.appendChild(box);
+        }
+        boxSet = set;
+        show(at);
+        box.classList.toggle('is-single', set.length < 2);
+        if (!box.open) box.showModal();
+    }
+    function show(i) {
+        boxAt = (i + boxSet.length) % boxSet.length;
+        var p = boxSet[boxAt];
+        boxImg.src = sized(p.src, 1400, 1400);
+        boxImg.alt = p.alt;
+        boxCap.textContent = p.alt;
+    }
+
+    // ── card ──────────────────────────────────────────────
+    function card(r, full) {
+        var isFb = r.source === 'facebook';
+        var c = el('article', 'rv-card' + (full ? ' rv-card--full' : ''));
+        c.dataset.source = r.source;
+
         var head = el('div', 'rv-who');
-
         var avatar = el('span', 'rv-avatar', (r.author || '?').charAt(0).toUpperCase());
         avatar.setAttribute('aria-hidden', 'true');
         var photo = safeUrl(r.photo);
@@ -56,65 +151,183 @@
             img.src = photo;
         }
         head.appendChild(avatar);
-
         var meta = el('div', 'rv-meta');
-        var name = el('p', 'rv-name');
-        var authorUrl = safeUrl(r.authorUrl);
-        if (authorUrl) name.appendChild(link(authorUrl, 'rv-name-link', r.author));
-        else name.textContent = r.author;
-        meta.appendChild(name);
-        if (r.when) meta.appendChild(el('p', 'rv-when', r.when));
+        meta.appendChild(el('p', 'rv-name', r.author));
+        var when = monthYear(r.date);
+        if (when) meta.appendChild(el('p', 'rv-when', when));
         head.appendChild(meta);
+        var badge = el('span', 'rv-badge rv-badge--' + r.source, isFb ? 'Facebook' : 'Google');
+        head.appendChild(badge);
         c.appendChild(head);
 
-        c.appendChild(stars(r.rating));
+        if (isFb) c.appendChild(el('p', 'rv-rec', 'Recommends THE LAB'));
+        else c.appendChild(stars(r.rating || 5));
+
         c.appendChild(el('blockquote', 'rv-text', r.text));
 
+        var imgs = (r.images || []).map(safeUrl).filter(Boolean);
+        if (imgs.length) {
+            var set = imgs.map(function (u, i) { return { src: u, alt: 'Photo from ' + r.author + "'s review" + (imgs.length > 1 ? ', ' + (i + 1) + ' of ' + imgs.length : '') }; });
+            var strip = el('div', 'rv-photos');
+            set.forEach(function (p, i) {
+                var b = el('button', 'rv-photo');
+                b.type = 'button';
+                b.setAttribute('aria-label', 'Open ' + p.alt.charAt(0).toLowerCase() + p.alt.slice(1));
+                var t = new Image();
+                t.alt = '';
+                t.width = 120;
+                t.height = 120;
+                t.loading = 'lazy';
+                t.decoding = 'async';
+                t.referrerPolicy = 'no-referrer';
+                t.onerror = function () { b.remove(); if (!strip.children.length) strip.remove(); };
+                t.src = sized(p.src, 240, 240);
+                b.appendChild(t);
+                b.onclick = function () { openBox(set, i); };
+                strip.appendChild(b);
+            });
+            c.appendChild(strip);
+        }
+
+        if (full && r.reply) {
+            var rep = el('div', 'rv-reply');
+            rep.appendChild(el('p', 'rv-reply-h', 'Reply from THE LAB'));
+            rep.appendChild(el('p', 'rv-reply-text', r.reply));
+            c.appendChild(rep);
+        }
+
         var src = el('p', 'rv-src');
-        var reviewUrl = safeUrl(r.url);
-        if (reviewUrl) src.appendChild(link(reviewUrl, 'rv-src-link', 'Read on Google', 'Read ' + r.author + "'s review on Google"));
-        else src.textContent = 'Google review';
+        var u = safeUrl(r.url);
+        var where = isFb ? 'Facebook' : 'Google';
+        if (u) src.appendChild(link(u, 'rv-src-link', 'Read on ' + where, 'Read ' + r.author + "'s review on " + where));
+        else src.textContent = where + ' review';
         c.appendChild(src);
         return c;
     }
 
-    function render(root, d) {
-        var heading = root.querySelector('h2');
-        var reviewsUrl = safeUrl(d.reviewsUrl);
-        var writeUrl = safeUrl(d.writeUrl);
-
+    // ── score panel ───────────────────────────────────────
+    function scores(d, homeCta) {
         var panel = el('div', 'rv-panel');
-        var score = el('div', 'rv-score');
-        score.appendChild(el('p', 'rv-num display', d.rating.toFixed(1)));
-        score.appendChild(stars(d.rating, 'rv-stars--lg'));
-        score.appendChild(el('p', 'rv-count', d.count + (d.count === 1 ? ' Google review' : ' Google reviews')));
-        panel.appendChild(score);
+        var g = el('div', 'rv-score');
+        g.appendChild(el('p', 'rv-src-h', 'Google'));
+        var gRow = el('div', 'rv-score-row');
+        gRow.appendChild(el('p', 'rv-num display', Number(d.google.rating).toFixed(1)));
+        gRow.appendChild(stars(d.google.rating, 'rv-stars--lg'));
+        g.appendChild(gRow);
+        g.appendChild(el('p', 'rv-count', d.google.count + ' reviews'));
+        panel.appendChild(g);
+
+        var f = el('div', 'rv-score');
+        f.appendChild(el('p', 'rv-src-h', 'Facebook'));
+        var fRow = el('div', 'rv-score-row');
+        fRow.appendChild(el('p', 'rv-num display', d.facebook.recommendPercent + '%'));
+        fRow.appendChild(el('p', 'rv-rec-lg', 'recommend'));
+        f.appendChild(fRow);
+        f.appendChild(el('p', 'rv-count', d.facebook.count + ' reviews'));
+        panel.appendChild(f);
 
         var cta = el('div', 'rv-cta btns');
-        if (reviewsUrl) cta.appendChild(link(reviewsUrl, 'btn btn-primary', 'Read all reviews on Google'));
-        if (writeUrl) cta.appendChild(link(writeUrl, 'btn btn-ghost', 'Leave a review'));
+        if (homeCta) cta.appendChild(link('/reviews/', 'btn btn-primary', 'Read all ' + d.total + ' reviews'));
+        var w = safeUrl(d.google.writeUrl);
+        if (w) cta.appendChild(link(w, 'btn btn-ghost', 'Leave a Google review'));
         panel.appendChild(cta);
+        return panel;
+    }
 
+    // ── home block ────────────────────────────────────────
+    function pick(d, n) {
+        var withPhotos = d.reviews.filter(function (r) { return (r.images || []).length; });
+        var out = withPhotos.slice(0, 4);
+        var rest = d.reviews.filter(function (r) { return out.indexOf(r) < 0 && r.text.length >= 70; });
+        // alternate sources so both show
+        var lastFb = out.length && out[out.length - 1].source === 'facebook';
+        while (out.length < n && rest.length) {
+            var want = lastFb ? 'google' : 'facebook';
+            var i = rest.findIndex(function (r) { return r.source === want; });
+            if (i < 0) i = 0;
+            var r = rest.splice(i, 1)[0];
+            out.push(r);
+            lastFb = r.source === 'facebook';
+        }
+        return out;
+    }
+
+    function renderHome(root, d) {
+        var heading = root.querySelector('h2');
         var list = el('div', 'rv-list');
-        d.reviews.forEach(function (r) { list.appendChild(card(r)); });
-
-        var attrib = el('p', 'rv-attrib', 'Ratings and reviews from Google.');
-
+        pick(d, 6).forEach(function (r) { list.appendChild(card(r, false)); });
+        var grid = el('div', 'rv-grid');
+        grid.appendChild(scores(d, true));
+        grid.appendChild(list);
         root.textContent = '';
         if (heading) root.appendChild(heading);
-        var grid = el('div', 'rv-grid');
-        grid.appendChild(panel);
-        grid.appendChild(list);
         root.appendChild(grid);
-        root.appendChild(attrib);
+        root.appendChild(el('p', 'rv-attrib', 'Reviews and photos from customers on Google and Facebook, shown as they were written.'));
         root.classList.add('is-live');
     }
 
-    fetch('/assets/data/reviews.json', { cache: 'no-cache' })
-        .then(function (res) { return res.ok ? res.json() : null; })
-        .then(function (d) {
-            if (!d || !(d.rating > 0) || !(d.count > 0) || !Array.isArray(d.reviews) || !d.reviews.length) return;
-            roots.forEach(function (root) { render(root, d); });
-        })
-        .catch(function () { /* keep the static fallback */ });
+    // ── /reviews/ page ────────────────────────────────────
+    function renderAll(root, d) {
+        var mount = root.querySelector('[data-reviews-mount]') || root;
+        var photoCount = d.reviews.filter(function (r) { return (r.images || []).length; }).length;
+        var filters = [
+            { key: 'all', label: 'All', n: d.reviews.length },
+            { key: 'google', label: 'Google', n: d.reviews.filter(function (r) { return r.source === 'google'; }).length },
+            { key: 'facebook', label: 'Facebook', n: d.reviews.filter(function (r) { return r.source === 'facebook'; }).length },
+            { key: 'photos', label: 'With photos', n: photoCount }
+        ];
+
+        var bar = el('div', 'rv-filters');
+        bar.setAttribute('role', 'group');
+        bar.setAttribute('aria-label', 'Show reviews from');
+        var list = el('div', 'rv-wall');
+        var status = el('p', 'rv-status sr-only');
+        status.setAttribute('aria-live', 'polite');
+
+        function apply(key) {
+            bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.key === key)); });
+            var shown = d.reviews.filter(function (r) {
+                return key === 'all' || (key === 'photos' ? (r.images || []).length : r.source === key);
+            });
+            list.textContent = '';
+            shown.forEach(function (r) { list.appendChild(card(r, true)); });
+            status.textContent = 'Showing ' + shown.length + ' reviews';
+        }
+        filters.forEach(function (f) {
+            var b = el('button', 'rv-chip');
+            b.type = 'button';
+            b.dataset.key = f.key;
+            b.appendChild(document.createTextNode(f.label + ' '));
+            b.appendChild(el('span', 'rv-chip-n', String(f.n)));
+            b.onclick = function () { apply(f.key); };
+            bar.appendChild(b);
+        });
+
+        var layout = el('div', 'rv-grid rv-grid--all');
+        layout.appendChild(scores(d, false));
+        var col = el('div', 'rv-col');
+        col.appendChild(bar);
+        col.appendChild(status);
+        col.appendChild(list);
+        layout.appendChild(col);
+        mount.textContent = '';
+        mount.appendChild(layout);
+        root.classList.add('is-live');
+        var start = (location.hash || '').replace('#', '');
+        apply(filters.some(function (f) { return f.key === start; }) ? start : 'all');
+    }
+
+    function get(url) {
+        return fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }
+
+    Promise.all([get('/assets/data/reviews-all.json'), get('/assets/data/reviews.json')]).then(function (res) {
+        var all = res[0];
+        if (!all || !Array.isArray(all.reviews) || !all.reviews.length || !all.google || !all.facebook) return;
+        var d = merge(all, res[1]);
+        roots.forEach(function (root) {
+            if (root.getAttribute('data-reviews') === 'all') renderAll(root, d);
+            else renderHome(root, d);
+        });
+    });
 })();

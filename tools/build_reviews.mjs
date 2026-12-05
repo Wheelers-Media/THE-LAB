@@ -1,5 +1,8 @@
-// Fetches THE LAB's real Google rating, review count and reviews and writes
-// src/assets/data/reviews.json, which src/assets/js/reviews.js renders.
+// 1. Regenerates the no-script review list on /reviews/ from src/assets/data/reviews-all.json
+//    (the committed archive of every Google review and Facebook recommendation). Always runs.
+// 2. Fetches THE LAB's live Google rating, review count and newest reviews and writes
+//    src/assets/data/reviews.json. reviews.js uses it to keep the Google count current and to add
+//    any new Google review the archive does not have yet.
 //
 // Source: Places API (New), Place Details, with a field mask so only the
 // rating, review count, Google links and reviews come back. Reviews are written
@@ -25,6 +28,42 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT = path.join(ROOT, "src", "assets", "data", "reviews.json");
 const PLACE_ID = process.env.GOOGLE_PLACE_ID || "ChIJLb7O7iG4sAAR0VMOjg6nIPM";
 const FIELDS = "rating,userRatingCount,googleMapsUri,googleMapsLinks,reviews";
+
+const ARCHIVE = path.join(ROOT, "src", "assets", "data", "reviews-all.json");
+const REVIEWS_PAGE = path.join(ROOT, "src", "pages", "reviews", "index.html");
+
+const escHtml = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+// Plain list of every review between the markers, so the text is on the page without JavaScript.
+function writeStaticList() {
+  try {
+    const all = JSON.parse(fs.readFileSync(ARCHIVE, "utf8"));
+    const page = fs.readFileSync(REVIEWS_PAGE, "utf8");
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const when = (iso) => { const m = /^(\d{4})-(\d{2})/.exec(iso || ""); return m ? months[+m[2] - 1] + " " + m[1] : ""; };
+    const items = all.reviews
+      .map((r) => {
+        const src = r.source === "facebook" ? "Facebook recommendation" : "Google review, " + (r.rating || 5) + " out of 5 stars";
+        return (
+          "                <li><blockquote><p>" + escHtml(r.text).replace(/\n/g, "<br>") + "</p></blockquote>" +
+          "<p class=\"rv-static-by\">" + escHtml(r.author) + " &middot; " + src + (when(r.date) ? " &middot; " + when(r.date) : "") + "</p></li>"
+        );
+      })
+      .join("\n");
+    const block =
+      "<!-- reviews:start -->\n" +
+      "            <p class=\"rv-static-sum\">Google: " + all.google.rating.toFixed(1) + " out of 5 from " + all.google.count +
+      " reviews. Facebook: " + all.facebook.recommendPercent + "% recommend from " + all.facebook.count + " reviews.</p>\n" +
+      "            <ul class=\"rv-static\">\n" + items + "\n            </ul>\n<!-- reviews:end -->";
+    const next = page.replace(/<!-- reviews:start -->[\s\S]*?<!-- reviews:end -->/, block);
+    if (next !== page) fs.writeFileSync(REVIEWS_PAGE, next);
+    console.log("build_reviews: /reviews/ lists " + all.reviews.length + " reviews.");
+  } catch (err) {
+    console.log("build_reviews: static review list not updated (" + (err && err.message) + ").");
+  }
+}
+writeStaticList();
 
 const fixtureAt = process.argv.indexOf("--fixture");
 const fixture = fixtureAt > -1 ? process.argv[fixtureAt + 1] : null;
