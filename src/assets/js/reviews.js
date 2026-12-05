@@ -145,7 +145,6 @@
             img.alt = '';
             img.width = 44;
             img.height = 44;
-            img.loading = 'lazy';
             img.referrerPolicy = 'no-referrer';
             img.onload = function () { avatar.textContent = ''; avatar.appendChild(img); };
             img.src = photo;
