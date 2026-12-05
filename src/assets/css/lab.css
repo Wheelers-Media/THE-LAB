@@ -409,7 +409,7 @@ body:has(.wz-nav) a[aria-label^="Text us"] span:first-of-type { display:none; }
 @media (min-width:768px) { .wz-nav { bottom:0; justify-content:flex-start; } .wz-nav .btn { flex:0 0 auto; min-width:150px; } body:has(.wz-nav) a[aria-label^="Text us"] { bottom:24px; width:auto; padding:0 20px; } body:has(.wz-nav) a[aria-label^="Text us"] span:first-of-type { display:inline; } .wz { padding-top:72px; } .wz-head { flex-direction:row; justify-content:space-between; align-items:flex-end; } }
 @media (prefers-reduced-motion: no-preference) {
     .wz-step:not([hidden]) { animation:wzIn .45s cubic-bezier(.16,1,.3,1) both; }
-    @keyframes wzIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+    @keyframes wzIn { from { opacity:0; transform:translate3d(var(--step-x,0),0,0); } to { opacity:1; transform:none; } }
 }
 .info-btn { display:inline-flex; align-items:center; gap:10px; min-height:48px; margin-top:16px; padding:0 16px; background:transparent; border:1px solid var(--line); color:var(--text); font:700 14px 'Barlow',sans-serif; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
 .info-btn:hover { border-color:#fff; }
@@ -689,7 +689,7 @@ body:has(.wz-nav) a[aria-label^="Text us"] span:first-of-type { display:none; }
 #pdp-container .pdp-gallery-thumb { border-radius:var(--r-btn); }
 #pdp-container #pdp-add-btn { background:var(--hot); color:#000; border-radius:var(--r-btn); font-family:'Barlow',sans-serif; font-weight:800; font-size:var(--fs-ui); letter-spacing:.06em; box-shadow:none; }
 #pdp-container #pdp-add-btn:hover { background:#FFA04A; box-shadow:none; }
-#pdp-container #pdp-add-btn:active, #pdp-container #pdp-buy-shop-btn:active { transform:scale(.97); }
+
 #pdp-container #pdp-buy-shop-btn { border-radius:var(--r-btn); }
 #pdp-container .pdp-accordion-btn span { font-family:'Barlow Condensed',sans-serif; font-size:1.6rem; letter-spacing:.01em; }
 #pdp-container .pdp-tune-card, #pdp-container .pdp-size-card { border-radius:var(--r-btn); }
@@ -1072,17 +1072,15 @@ main img { background-color:var(--panel); }
     main img { transition:opacity .5s var(--ease-out); }
     .js img.img-wait { opacity:0; }
 
-    .js [data-reveal] { opacity:0; transform:translate3d(0,18px,0); transition:opacity .6s var(--ease-out) var(--d,0ms), transform .6s var(--ease-out) var(--d,0ms); }
+    .js [data-reveal] { opacity:0; transform:translate3d(0,12px,0) scale(.97); transition:opacity .6s var(--ease-out) var(--d,0ms), transform .6s var(--ease-out) var(--d,0ms); }
     .js [data-reveal]:not(.is-in) { will-change:opacity,transform; }
     .js [data-reveal].is-in { opacity:1; transform:none; }
     .js figure[data-reveal] img { transform:scale(1.04); }
     .js figure[data-reveal].is-in img { transform:none; transition:transform 1.1s var(--ease-out) var(--d,0ms), opacity .5s var(--ease-out); }
 
     .step-in { animation:stepIn .38s var(--ease-out) both; }
-    @keyframes stepIn { from { opacity:0; transform:translate3d(0,12px,0); } to { opacity:1; transform:none; } }
+    @keyframes stepIn { from { opacity:0; transform:translate3d(var(--step-x,0),0,0); } to { opacity:1; transform:none; } }
 
-    .lab-page .btn { transition:transform .15s var(--ease-out), background-color .2s, border-color .2s, color .2s; }
-    .lab-page .btn:active { transform:translateY(1px); }
     .gi-card, .gi-truck { transition:transform .35s var(--ease-out), border-color .25s; }
 }
 @media (hover:hover) and (prefers-reduced-motion: no-preference) {
@@ -1280,9 +1278,8 @@ body:has(.pdp-sticky:not([hidden])) .te-fab { bottom:88px; }
 @media (min-width:700px) { .cfm-grid { grid-template-columns:1fr 1fr; gap:var(--sp-4); } }
 
 /* ── Dark makeover: Apple-style details ── */
-/* Instant press feedback on every button (respond on press, not on release) */
-.btn, .site-book, .pcard-act, .cart-go, .pdp-next, .site-search-go, .site-sub-search button, .te-fab, .cart-add, .cart-shop { transition:background-color .2s, border-color .2s, transform .1s ease-out; }
-.btn:active, .site-book:active, .pcard-act:active, .cart-go:active, .pdp-next:active, .site-search-go:active, .site-sub-search button:active, .te-fab:active, .cart-add:active, .cart-shop:active { transform:scale(.97); }
+/* Press feedback: see "Motion rules" at the end of this file */
+.btn, .site-book, .pcard-act, .cart-go, .pdp-next, .site-search-go, .site-sub-search button, .te-fab, .cart-add, .cart-shop { transition:background-color .2s, border-color .2s, color .2s, scale 150ms ease-out; }
 /* The one big orange CTA: primary button on a Parts promo slide */
 .promo-slide--parts .btn-primary { background:var(--hot); color:#000; }
 .promo-slide--parts .btn-primary:hover { background:#FFA04A; }
@@ -1407,3 +1404,19 @@ html .cfm-card, html .db-card, html .dx-pick { border-radius:var(--r-card); over
 html .site-header { background:var(--ink); -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:1px solid var(--line); }
 html .site-header::after { display:none; }
 html .site-drop { background:var(--ink); -webkit-backdrop-filter:none; backdrop-filter:none; border-color:var(--line); box-shadow:0 24px 60px rgba(0,0,0,.5); }
+
+/* ── Motion rules (every THE LAB UI; see DESIGN-RULES.md "Motion") ──
+   Entrances start at scale(.97) and opacity 0, never scale(0).
+   Moving things animate transform/scale only, never top/left/width/padding.
+   Steppers slide in from the side you are going (--step-x, set by labStepIn and wizard.js).
+   Drags and carousel overscroll hand off to a velocity-keeping spring (labSpring, labEdgePull in chrome.js). */
+:root { interpolate-size:allow-keywords; }
+:where(button, .btn, [role="button"], input[type="submit"], input[type="button"]) { transition:scale 150ms ease-out; }
+:where(button, .btn, [role="button"], input[type="submit"], input[type="button"]):active:not(:disabled, [aria-disabled="true"]) { scale:.97; }
+/* Accordions: <details> opens and closes with height:auto */
+@media (prefers-reduced-motion: no-preference) {
+    details::details-content { block-size:0; overflow:clip; transition:block-size .3s var(--ease-out), content-visibility .3s allow-discrete; }
+    details[open]::details-content { block-size:auto; }
+}
+/* Theme switches: no transitions while the theme changes */
+.theme-switching * { transition:none !important; }

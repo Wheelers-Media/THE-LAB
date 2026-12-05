@@ -749,6 +749,7 @@
         S.seen.add(s.id);
         const prev = refs.main.querySelector('.db-grid');
         const keep = prev && lastStep === S.i ? prev.scrollLeft : 0;
+        const dir = lastStep < 0 || lastStep === S.i ? 0 : Math.sign(S.i - lastStep);
         lastStep = S.i;
         refs.main.textContent = '';
         refs.main.append(s.kind === 'truck' ? truckStep(s) : s.kind === 'review' ? reviewStep(s) : optionStep(s));
@@ -757,6 +758,8 @@
         renderSide();
         renderNav();
         const g = refs.main.querySelector('.db-grid');
+        if (g && window.labEdgePull) window.labEdgePull(g);
+        if (dir && window.labStepIn) window.labStepIn(refs.main.children, dir);
         if (g && keep) { g.style.scrollBehavior = 'auto'; g.scrollLeft = keep; g.dispatchEvent(new Event('scroll')); }
         if (scroll) {
             // Phones land on the step title so the first parts are in view; larger screens land on the step bar.

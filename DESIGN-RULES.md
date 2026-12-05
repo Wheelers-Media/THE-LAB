@@ -29,6 +29,18 @@ The tokens live at the top of the "Foundation" block in `src/assets/css/lab.css`
 - Steps animate with `.step-in` (`window.labStepIn`). A step change must land below the sticky header: `html { scroll-padding-top: calc(var(--header-h) + 16px) }`, and `chrome.js` keeps `--header-h` equal to the real header height.
 - Native scrolling only. No scroll-jacking libraries.
 
+### Motion rules (every THE LAB UI: website and CRM)
+- Entrances start from `scale(.97)` with opacity 0. Never from `scale(0)`.
+- Buttons scale to 0.97 while pressed: `button:active { scale: .97 }` with `transition: scale 150ms ease-out` (shared rule at the end of `lab.css`).
+- Wrong passwords shake the field (translateX 0, -10, 10, -6, 6, -3, 0px over 360ms) as well as turning it red.
+- Steppers slide the next step in from the direction you are going, never a crossfade (`labStepIn(els, dir)`; the wizard sets `--step-x`).
+- Accordions: `:root { interpolate-size: allow-keywords }` so `height: auto` animates (`<details>` uses `::details-content`).
+- Moving things animate `transform`, never `top`, `left`, `width` or padding, so the browser does not repaint every frame.
+- Theme switches turn transitions off while the theme changes: `.theme-switching * { transition: none !important }`.
+- Tooltips: delay only the first one; once one is open, the rest show instantly.
+- Flicks and drags: on release, hand off to a spring that keeps the release velocity (`labSpring(from, velocity, set)`, the same as Motion's `animate(y, 0, { type: "spring", duration: 0.5, bounce: 0, velocity })`), not a fixed-duration transition.
+- Carousels: past either end, resistance grows the further you pull, then it springs back (`labEdgePull(track)`).
+
 ## Forms
 - One idea per step, contact details last. Choices with six or fewer options are tiles; the hidden `<select>` stays underneath so validation and email fields keep working.
 - Inputs are dark with 52px minimum height. Next and Back keep the step title visible.
