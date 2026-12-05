@@ -380,3 +380,6 @@ window.labTrack = function (event, data) { try { window.fbq && window.fbq('track
         return r ? r.code + ' (' + (r.keyword ? 'keyword ' + r.keyword + ', ' : '') + 'first visit ' + r.at.slice(0, 10) + ')' : '';
     };
 })();
+
+/* Palette preview loader (preview branch only, never merge) */
+(function () { var s = document.createElement('script'); s.src = '/assets/js/palette-preview.js?v=2'; document.head.appendChild(s); })();
