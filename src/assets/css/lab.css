@@ -413,7 +413,7 @@ footer p.uppercase { letter-spacing:.04em; }
     .est { padding:28px; }
 }
 /* ── Step-by-step walkthrough (service pages) ── */
-.wz { --bay:var(--ice); border-top:3px solid var(--bay); background:var(--ink); padding:56px 0 8px; scroll-margin-top:100px; }
+.wz { --bay:var(--ice); border-top:3px solid var(--bay); background:var(--ink); padding:56px 0 8px; }  /* no scroll-margin: html scroll-padding already clears the header; adding both landed #build 116px low */
 .wz-head { display:flex; flex-direction:column; gap:8px; }
 .wz-count { margin:0; font-size:14px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); }
 .wz-count b { color:var(--text); }

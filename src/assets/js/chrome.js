@@ -379,4 +379,72 @@ window.labTrack = function (event, data) { try { window.fbq && window.fbq('track
         var r = window.labReferral();
         return r ? r.code + ' (' + (r.keyword ? 'keyword ' + r.keyword + ', ' : '') + 'first visit ' + r.at.slice(0, 10) + ')' : '';
     };
+
+    // ── Section links land on their section ──────────────────────────────────
+    // A link like /boutique/detailing/#maintenance must put the top of that section just under the sticky header.
+    // The browser jumps once, early, and then reviews, photos and price blocks fill in above and push the section
+    // away (or the page is still too short to jump at all, as on /contact/). So we hold the section in place until
+    // the page stops moving, and let go the moment the visitor scrolls, taps, clicks or types.
+    // A hash with no element of its own can point at a block with data-land-for="name other": /contact/#build
+    // lands on the form, /reviews/#detailing on the review wall.
+    (function () {
+        var events = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+        var job = null;
+        function target(hash) {
+            var el = document.getElementById(hash);
+            if (!el) { try { el = document.querySelector('[data-land-for~="' + CSS.escape(hash) + '"]'); } catch (e) { el = null; } }
+            return el;
+        }
+        function land(hash) {
+            if (job) job.stop();
+            var me = { done: false };
+            var since = Date.now(), began = since, last = '';
+            var stop = me.stop = function () {
+                if (me.done) return;
+                me.done = true; clearInterval(timer);
+                events.forEach(function (t) { removeEventListener(t, stop, true); });
+                if (job === me) job = null;
+            };
+            function place() {
+                var el = target(hash);
+                if (!el || !el.getClientRects().length) return '';
+                var pad = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 0) + 16;
+                var off = el.getBoundingClientRect().top - pad;
+                if (Math.abs(off) > 1) {
+                    try { window.scrollTo({ top: window.scrollY + off, behavior: 'instant' }); }
+                    catch (e) { window.scrollTo(0, window.scrollY + off); }
+                }
+                return Math.round(el.getBoundingClientRect().top) + ':' + document.documentElement.scrollHeight;
+            }
+            function tick() {
+                if (me.done) return;
+                var now = Date.now(), state = place();
+                if (state !== last) { last = state; since = now; }
+                // done once the page has loaded and nothing has moved for 1.5 s; never hold on for more than 10 s
+                if ((document.readyState === 'complete' && state && now - since > 1500) || now - began > 10000) stop();
+            }
+            events.forEach(function (t) { addEventListener(t, stop, { capture: true, passive: true }); });
+            var timer = setInterval(tick, 100);
+            job = me;
+            tick();
+        }
+        function hashNow() {
+            var h = (location.hash || '').slice(1);
+            try { h = decodeURIComponent(h); } catch (e) { /* keep raw */ }
+            return h && h !== 'main' && h.charAt(0) !== '!' ? h : '';
+        }
+        var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+        var first = hashNow();
+        // back and forward return people to where they were, so only a fresh visit or a reload lands on the section
+        if (first && !(nav && nav.type === 'back_forward')) {
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { land(first); });
+            else land(first);
+        }
+        // same-page links: the browser handles ids itself; we step in for names that point at a data-land-for block
+        addEventListener('hashchange', function () {
+            var h = hashNow();
+            if (h && !document.getElementById(h) && target(h)) land(h);
+        });
+        window.labLandOnHash = function () { var h = hashNow(); if (h) land(h); };
+    })();
 })();

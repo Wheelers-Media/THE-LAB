@@ -324,6 +324,8 @@
         mount.textContent = '';
         mount.appendChild(layout);
         root.classList.add('is-live');
+        // /reviews/#detailing and the other filter links land on the wall (chrome.js reads data-land-for)
+        root.setAttribute('data-land-for', filters.map(function (f) { return f.key; }).join(' '));
         var start = (location.hash || '').replace('#', '');
         apply(filters.some(function (f) { return f.key === start; }) ? start : 'all');
     }
