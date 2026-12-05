@@ -6,7 +6,9 @@
 // any Google review in it that the archive does not have yet is added at the top.
 //
 // [data-reviews]        home page block: both scores, six reviews (photo reviews first), link to /reviews/.
-// [data-reviews="all"]  the /reviews/ page: every review, source filters, photo lightbox.
+// [data-reviews="all"]  the /reviews/ page: every review, source and service filters, photo lightbox.
+// [data-reviews="detailing|tint|lighting|performance"]  a service page: only reviews that name that work
+//                       (services[] in the archive), photo reviews first, link to /reviews/#<service>.
 // If the archive cannot be loaded, the static fallback markup inside the section stays as it is.
 // Review text is set with textContent, exactly as the customer wrote it.
 (function () {
@@ -62,7 +64,7 @@
 
     // ── data ──────────────────────────────────────────────
     function merge(all, live) {
-        var d = { google: all.google, facebook: all.facebook, reviews: all.reviews.slice() };
+        var d = { google: all.google, facebook: all.facebook, services: all.services || {}, reviews: all.reviews.slice() };
         if (live && live.rating > 0 && live.count > 0) {
             d.google = {
                 rating: live.rating,
@@ -74,7 +76,7 @@
             all.reviews.forEach(function (r) { if (r.source === 'google') known[norm(r.author)] = 1; });
             var fresh = (live.reviews || []).filter(function (r) { return r.author && r.text && !known[norm(r.author)]; })
                 .map(function (r) {
-                    return { source: 'google', author: r.author, photo: r.photo, rating: r.rating, date: (r.published || '').slice(0, 10), text: r.text, images: [], reply: '', url: r.url };
+                    return { source: 'google', author: r.author, photo: r.photo, rating: r.rating, date: (r.published || '').slice(0, 10), text: r.text, images: [], reply: '', url: r.url, services: [] };
                 });
             d.reviews = fresh.concat(d.reviews);
         }
@@ -275,6 +277,10 @@
             { key: 'facebook', label: 'Facebook', n: d.reviews.filter(function (r) { return r.source === 'facebook'; }).length },
             { key: 'photos', label: 'With photos', n: photoCount }
         ];
+        Object.keys(d.services).forEach(function (k) {
+            var n = d.reviews.filter(function (r) { return (r.services || []).indexOf(k) > -1; }).length;
+            if (n) filters.push({ key: k, label: d.services[k], n: n, service: true });
+        });
 
         var bar = el('div', 'rv-filters');
         bar.setAttribute('role', 'group');
@@ -286,7 +292,10 @@
         function apply(key) {
             bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.key === key)); });
             var shown = d.reviews.filter(function (r) {
-                return key === 'all' || (key === 'photos' ? (r.images || []).length : r.source === key);
+                if (key === 'all') return true;
+                if (key === 'photos') return (r.images || []).length;
+                if (d.services[key]) return (r.services || []).indexOf(key) > -1;
+                return r.source === key;
             });
             list.textContent = '';
             shown.forEach(function (r) { list.appendChild(card(r, true)); });
@@ -298,7 +307,8 @@
             b.dataset.key = f.key;
             b.appendChild(document.createTextNode(f.label + ' '));
             b.appendChild(el('span', 'rv-chip-n', String(f.n)));
-            b.onclick = function () { apply(f.key); };
+            if (f.service) b.classList.add('rv-chip--svc');
+            b.onclick = function () { apply(f.key); history.replaceState(null, '', f.key === 'all' ? location.pathname : '#' + f.key); };
             bar.appendChild(b);
         });
 
@@ -316,6 +326,39 @@
         apply(filters.some(function (f) { return f.key === start; }) ? start : 'all');
     }
 
+    // ── service page block ────────────────────────────────
+    function renderService(root, d, key) {
+        var matched = d.reviews.filter(function (r) { return (r.services || []).indexOf(key) > -1; });
+        if (!matched.length) return;
+        var label = d.services[key];
+        var limit = +root.getAttribute('data-reviews-limit') || 6;
+        var shown = matched.filter(function (r) { return (r.images || []).length; })
+            .concat(matched.filter(function (r) { return !(r.images || []).length; }))
+            .slice(0, limit);
+
+        var heading = root.querySelector('h2');
+        var panel = scores(d, false);
+        var svc = el('div', 'rv-score rv-svc');
+        svc.appendChild(el('p', 'rv-src-h', label));
+        svc.appendChild(el('p', 'rv-svc-n display', String(matched.length)));
+        svc.appendChild(el('p', 'rv-count', matched.length === 1 ? 'review mentions this work' : 'reviews mention this work'));
+        panel.insertBefore(svc, panel.firstChild);
+        var cta = panel.querySelector('.rv-cta');
+        var more = matched.length > shown.length;
+        cta.insertBefore(link(more ? '/reviews/#' + key : '/reviews/', 'btn btn-primary', more ? 'Read all ' + matched.length + ' ' + label.toLowerCase() + ' reviews' : 'Read all ' + d.total + ' reviews'), cta.firstChild);
+
+        var list = el('div', 'rv-list');
+        shown.forEach(function (r) { list.appendChild(card(r, false)); });
+        var grid = el('div', 'rv-grid');
+        grid.appendChild(panel);
+        grid.appendChild(list);
+        root.textContent = '';
+        if (heading) root.appendChild(heading);
+        root.appendChild(grid);
+        root.appendChild(el('p', 'rv-attrib', 'Reviews from customers on Google and Facebook that mention ' + label.toLowerCase() + ', shown as they were written.'));
+        root.classList.add('is-live');
+    }
+
     function get(url) {
         return fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     }
@@ -325,7 +368,9 @@
         if (!all || !Array.isArray(all.reviews) || !all.reviews.length || !all.google || !all.facebook) return;
         var d = merge(all, res[1]);
         roots.forEach(function (root) {
-            if (root.getAttribute('data-reviews') === 'all') renderAll(root, d);
+            var mode = root.getAttribute('data-reviews');
+            if (mode === 'all') renderAll(root, d);
+            else if (mode && d.services[mode]) renderService(root, d, mode);
             else renderHome(root, d);
         });
     });
