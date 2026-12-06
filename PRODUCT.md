@@ -38,7 +38,7 @@ A local shop that does both grit and luxury: hardcore diesel performance and sho
 - Open decision: the customer reviews section was removed with GHL and has not been replaced.
 
 ## Brand Commitments
-Name: THE LAB, "Luxx Automotive Boutique Inc." Existing white outline logo with diamond mark (`src/assets/LAB-LOGO.png`), tagline "Where Grit Meets Luxury", black base with blue (#0066FF) and cyan accent already established. Fonts in use: Manrope (headings) and Inter (body). The user wants the look to feel like a mix of gritty shop and premium boutique, not a generic template.
+Name: THE LAB, "Luxx Automotive Boutique Inc." Existing white outline logo with diamond mark (`src/assets/LAB-LOGO.png`), tagline "Where Grit Meets Luxury", black base with one blue: LAB Blue #2A64F5 for every action and light blue #7FA6FF for sales and important items, no orange (All-blue palette, live 2026-12-05; full kit in the project doc context/brand-kit.md and tokens in the Foundation block of src/assets/css/lab.css). Fonts in use: Barlow Condensed (headings) and Barlow (body). The user wants the look to feel like a mix of gritty shop and premium boutique, not a generic template.
 
 ## Evidence on Hand
 Real photos of the shop, building, trucks and jobs in `src/assets` (hero, service, boutique and OG images). Brand and partner logos. More photos exist but are not available now; keep what is there. No customer testimonials or review quotes are currently on file, so none may be invented.
