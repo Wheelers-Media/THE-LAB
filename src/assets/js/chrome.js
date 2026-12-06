@@ -382,4 +382,4 @@ window.labTrack = function (event, data) { try { window.fbq && window.fbq('track
 })();
 
 /* Palette preview loader (preview branch only, never merge) */
-(function () { var s = document.createElement('script'); s.src = '/assets/js/palette-preview.js?v=2'; document.head.appendChild(s); })();
+(function () { var s = document.createElement('script'); s.src = '/assets/js/palette-preview.js?v=3'; document.head.appendChild(s); })();
