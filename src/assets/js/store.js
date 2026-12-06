@@ -1366,7 +1366,7 @@ function initPDP() {
                                 <button type="button" aria-label="Show photo ${idx + 1} of ${product.images.length}" class="pdp-gallery-thumb flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-labBlue" 
                                     data-img-src="${img}"
                                     data-img-index="${idx}"
-                                    style="border-color: ${idx === 0 ? '#144FCC' : '#1E1E28'};">
+                                    style="border-color: ${idx === 0 ? '#2A64F5' : '#1E1E28'};">
                                     <img src="${img}" alt="" class="w-full h-full object-cover" loading="lazy">
                                 </button>
                             `).join('')}
@@ -1476,7 +1476,7 @@ function initPDP() {
                                     aria-label="Select transmission strategy"
                                     class="w-full appearance-none bg-[#000000] border border-[#1E1E28] text-white rounded-lg p-4 pr-10 text-sm font-semibold min-h-[48px] outline-none cursor-pointer transition-all duration-200"
                                     style="box-shadow:none;"
-                                    onfocus="this.style.borderColor='#144FCC';this.style.boxShadow='0 0 0 2px rgba(20,79,204,0.2), 0 0 16px rgba(20,79,204,0.12)'"
+                                    onfocus="this.style.borderColor='#2A64F5';this.style.boxShadow='0 0 0 2px rgba(42,100,245,0.2), 0 0 16px rgba(42,100,245,0.12)'"
                                     onblur="this.style.borderColor='#1E1E28';this.style.boxShadow='none'">
                                     <option value="">Select Shift Strategy</option>
                                     <option value="Standard">Standard Shift Points - Factory Timing</option>
@@ -1499,7 +1499,7 @@ function initPDP() {
                                 <div class="space-y-3">
 
                                     <!-- Option 1: Need the Device -->
-                                    <label for="hw-need" class="flex items-start gap-4 p-4 rounded-lg border border-[#1E1E28] cursor-pointer transition-all duration-200 hover:border-[#144FCC]/50 hover:bg-labBlue/5 group"
+                                    <label for="hw-need" class="flex items-start gap-4 p-4 rounded-lg border border-[#1E1E28] cursor-pointer transition-all duration-200 hover:border-[#2A64F5]/50 hover:bg-labBlue/5 group"
                                         id="hw-need-label">
                                         <div class="relative flex-shrink-0 mt-0.5">
                                             <input type="radio" id="hw-need" name="pdp-hardware" value="need_device"
@@ -1520,7 +1520,7 @@ function initPDP() {
                                     </label>
 
                                     <!-- Option 2: Already Own -->
-                                    <label for="hw-own" class="flex items-start gap-4 p-4 rounded-lg border border-[#1E1E28] cursor-pointer transition-all duration-200 hover:border-[#144FCC]/50 hover:bg-labBlue/5 group"
+                                    <label for="hw-own" class="flex items-start gap-4 p-4 rounded-lg border border-[#1E1E28] cursor-pointer transition-all duration-200 hover:border-[#2A64F5]/50 hover:bg-labBlue/5 group"
                                         id="hw-own-label">
                                         <div class="relative flex-shrink-0 mt-0.5">
                                             <input type="radio" id="hw-own" name="pdp-hardware" value="own_device"
@@ -1714,16 +1714,16 @@ function initPDP() {
                     ${isSOTF ? `
                     <div class="mb-5 bg-[#111115] border border-[#1E1E28] rounded-xl p-4">
                         <p class="text-sm font-bold text-white mb-0.5">Needs a SOTF switch</p>
-                        <p class="text-xs text-zinc-400">Switching power levels on the fly takes a switch made for your truck. <a href="/store/parts/amdp-shift-on-the-fly-switch/" class="text-[#144FCC] underline">Pick yours here</a>, or call or text <a href="tel:+12502619502" class="text-[#144FCC] underline">(250) 261-9502</a>.</p>
+                        <p class="text-xs text-zinc-400">Switching power levels on the fly takes a switch made for your truck. <a href="/store/parts/amdp-shift-on-the-fly-switch/" class="text-[#2A64F5] underline">Pick yours here</a>, or call or text <a href="tel:+12502619502" class="text-[#2A64F5] underline">(250) 261-9502</a>.</p>
                     </div>
                     ` : ''}
 
                     ${patchCable ? `
-                    <div class="mb-5 bg-[#111115] border border-[#1E1E28] rounded-xl p-4 flex items-center justify-between hover:border-[#144FCC]/50 transition-colors">
+                    <div class="mb-5 bg-[#111115] border border-[#1E1E28] rounded-xl p-4 flex items-center justify-between hover:border-[#2A64F5]/50 transition-colors">
                         <label for="upsell-sgm" class="flex items-center gap-3 cursor-pointer flex-1">
                             <div class="relative flex-shrink-0">
                                 <input type="checkbox" id="upsell-sgm" class="sr-only peer upsell-checkbox" ${product.years[0] >= 2018 ? 'checked' : ''} data-price="${patchCable.price}" data-product-id="${patchCable.id}" data-name="${patchCable.name}">
-                                <div class="w-5 h-5 rounded border-2 border-[#1E1E28] bg-[#000000] peer-checked:border-[#144FCC] peer-checked:bg-[#144FCC] flex items-center justify-center transition-all">
+                                <div class="w-5 h-5 rounded border-2 border-[#1E1E28] bg-[#000000] peer-checked:border-[#2A64F5] peer-checked:bg-[#2A64F5] flex items-center justify-center transition-all">
                                     <svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                                 </div>
                             </div>
@@ -1732,12 +1732,12 @@ function initPDP() {
                                 <p class="text-xs text-zinc-400 uppercase tracking-wider">Needed to flash 2018+ Cummins. Plug and play.</p>
                             </div>
                         </label>
-                        <span class="text-sm font-bold text-[#144FCC]" data-price-cad="${patchCable.price}">+$${Number(patchCable.price).toFixed(2)}</span>
+                        <span class="text-sm font-bold text-[#2A64F5]" data-price-cad="${patchCable.price}">+$${Number(patchCable.price).toFixed(2)}</span>
                     </div>
                     ` : needsGatewayCable ? `
                     <div class="mb-5 bg-[#111115] border border-[#1E1E28] rounded-xl p-4">
                         <p class="text-sm font-bold text-white mb-0.5">2018+ Cummins need a Security Gateway cable</p>
-                        <p class="text-xs text-zinc-400">The truck won't take the tune without one. Call or text <a href="tel:+12502619502" class="text-[#144FCC] underline">(250) 261-9502</a> and we'll match the right cable to your tune.</p>
+                        <p class="text-xs text-zinc-400">The truck won't take the tune without one. Call or text <a href="tel:+12502619502" class="text-[#2A64F5] underline">(250) 261-9502</a> and we'll match the right cable to your tune.</p>
                     </div>
                     ` : ''}
 
@@ -1764,7 +1764,7 @@ function initPDP() {
                                     <select id="gridiron-finish"
                                         class="w-full appearance-none bg-[#0D0D12] border border-[#1E1E28] text-white rounded-lg p-3 text-sm font-semibold min-h-[48px] outline-none cursor-pointer transition-all duration-200"
                                         style="box-shadow:none;"
-                                        onfocus="this.style.borderColor='#144FCC';this.style.boxShadow='0 0 0 2px rgba(20,79,204,0.2), 0 0 16px rgba(20,79,204,0.12)'"
+                                        onfocus="this.style.borderColor='#2A64F5';this.style.boxShadow='0 0 0 2px rgba(42,100,245,0.2), 0 0 16px rgba(42,100,245,0.12)'"
                                         onblur="this.style.borderColor='#1E1E28';this.style.boxShadow='none'">
                                         <option value="">Select Finish Type</option>
                                         <option value="Gloss Black">Gloss Black</option>
@@ -1944,7 +1944,7 @@ function initPDP() {
                                 html += `</div>
                                     <div class="bg-[#1E1E28] p-4 rounded-lg border border-[#1E1E28]/50 mt-6">
                                         <p class="text-[#FFFFFF] text-xs leading-relaxed">
-                                            <span class="font-bold text-[#144FCC] uppercase tracking-wider block mb-1">International Duties</span>
+                                            <span class="font-bold text-[#2A64F5] uppercase tracking-wider block mb-1">International Duties</span>
                                             Shipments outside of Canada may incur <span class="text-[#FFFFFF] font-bold">TARIFFS</span> and <span class="text-[#FFFFFF] font-bold">TAXES</span>. THE LAB does not collect these prior to shipping. All cross-border import duties are strictly the responsibility of the consumer.
                                         </p>
                                     </div>
@@ -2101,9 +2101,9 @@ function initPDP() {
                 const activeIndicator = activeLabel.querySelector('[id$="-indicator"]');
                 const isNeed = radio.id === 'hw-need';
                 const isOwn = radio.id === 'hw-own';
-                if (activeIndicator) activeIndicator.style.borderColor = isNeed ? '#F2F4F7' : '#144FCC';
+                if (activeIndicator) activeIndicator.style.borderColor = isNeed ? '#F2F4F7' : '#2A64F5';
                 if (activeDot) activeDot.classList.remove('opacity-0');
-                if (activeLabel) activeLabel.style.borderColor = isNeed ? 'rgba(0,229,255,0.4)' : 'rgba(20,79,204,0.4)';
+                if (activeLabel) activeLabel.style.borderColor = isNeed ? 'rgba(0,229,255,0.4)' : 'rgba(42,100,245,0.4)';
                 
                 // Toggle Serial Number input visibility
                 const serialWrap = document.getElementById('pdp-serial-wrap');
@@ -2131,10 +2131,10 @@ function initPDP() {
     if (complianceCheck && complianceBox) {
         complianceCheck.addEventListener('change', () => {
             if (complianceCheck.checked) {
-                complianceBox.style.backgroundColor = '#144FCC';
-                complianceBox.style.borderColor = '#144FCC';
+                complianceBox.style.backgroundColor = '#2A64F5';
+                complianceBox.style.borderColor = '#2A64F5';
                 complianceIcon.classList.remove('hidden');
-                complianceGate.style.borderColor = 'rgba(20,79,204,0.3)';
+                complianceGate.style.borderColor = 'rgba(42,100,245,0.3)';
             } else {
                 complianceBox.style.backgroundColor = '#000000';
                 complianceBox.style.borderColor = 'rgba(239,68,68,0.6)';
@@ -2620,7 +2620,7 @@ function initPDP() {
                 // Update border colors
                 galleryThumbs.forEach((t, i) => {
                     if (i === currentImageIndex) {
-                        t.style.borderColor = '#144FCC';
+                        t.style.borderColor = '#2A64F5';
                     } else {
                         t.style.borderColor = '#1E1E28';
                     }

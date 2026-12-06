@@ -25,13 +25,13 @@
         body { -webkit-overflow-scrolling: touch; background-color:#000000; font-family:'Inter',sans-serif; }
         .glass-panel { background:rgba(13,13,18,0.75); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
         .grid-bg {
-            background-image:linear-gradient(rgba(20,79,204,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,79,204,0.05) 1px,transparent 1px);
+            background-image:linear-gradient(rgba(42,100,245,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(42,100,245,0.05) 1px,transparent 1px);
             background-size:40px 40px;
         }
-        ::selection { background:#144FCC; color:#fff; }
+        ::selection { background:#2A64F5; color:#fff; }
     </style>
-    <link rel="stylesheet" href="/assets/css/lab.css?v=6f0db87a">
-    <link rel="stylesheet" href="/assets/css/tailwind.css?v=aa06cf53">
+    <link rel="stylesheet" href="/assets/css/lab.css?v=d795feeb">
+    <link rel="stylesheet" href="/assets/css/tailwind.css?v=a495163a">
     <script src="/assets/js/chrome.js?v=c2a867e2"></script>
     <script src="/assets/js/reveal.js?v=912fb70a" defer></script>
     <script src="/assets/js/reviews.js?v=2e603467" defer></script>
@@ -196,7 +196,7 @@
                     <p class="fine upsell">Keep it that way: see the <a href="#maintenance">monthly maintenance programs</a>.</p>
                     <details class="fulllist">
                         <summary>See every package and price</summary>
-                        <div id="detail-board"><div class="tabs" role="tablist" aria-label="Detailing package categories"><button type="button" id="tab-interior" role="tab" aria-selected="true" aria-controls="panel-interior" onclick="switchTab('interior')" style="background:#144FCC;color:#fff">Interior Focus</button><button type="button" id="tab-exterior" role="tab" aria-selected="false" aria-controls="panel-exterior" onclick="switchTab('exterior')" style="color:#B4B8BF">Exterior Focus</button><button type="button" id="tab-complete" role="tab" aria-selected="false" aria-controls="panel-complete" onclick="switchTab('complete')" style="color:#B4B8BF">Complete</button><button type="button" id="tab-refresh" role="tab" aria-selected="false" aria-controls="panel-refresh" onclick="switchTab('refresh')" style="color:#B4B8BF">Quick Refresh</button></div>
+                        <div id="detail-board"><div class="tabs" role="tablist" aria-label="Detailing package categories"><button type="button" id="tab-interior" role="tab" aria-selected="true" aria-controls="panel-interior" onclick="switchTab('interior')" style="background:#2A64F5;color:#fff">Interior Focus</button><button type="button" id="tab-exterior" role="tab" aria-selected="false" aria-controls="panel-exterior" onclick="switchTab('exterior')" style="color:#B4B8BF">Exterior Focus</button><button type="button" id="tab-complete" role="tab" aria-selected="false" aria-controls="panel-complete" onclick="switchTab('complete')" style="color:#B4B8BF">Complete</button><button type="button" id="tab-refresh" role="tab" aria-selected="false" aria-controls="panel-refresh" onclick="switchTab('refresh')" style="color:#B4B8BF">Quick Refresh</button></div>
             <p class="legend">Small = 5 &amp; 6 seat vehicles &nbsp;&middot;&nbsp; Large = 7 &amp; 8 seat vehicles / vans</p>
             <div id="panel-interior" role="tabpanel" aria-labelledby="tab-interior" class="tier-list">
 <article class="tier">
@@ -294,7 +294,7 @@
                         var btn = document.getElementById('tab-' + t);
                         var panel = document.getElementById('panel-' + t);
                         if (t === tab) {
-                            btn.style.background = '#144FCC';
+                            btn.style.background = '#2A64F5';
                             btn.style.color = '#fff';
                             btn.setAttribute('aria-selected','true');
                             panel.classList.remove('hidden');
@@ -470,7 +470,7 @@
 <script src="/assets/js/global-search.js?v=a23aa2c3"></script>
 
 
-<script src="/assets/js/text-eric.js?v=5d5a52cb"></script>
+<script src="/assets/js/text-eric.js?v=1fb3510f"></script>
 <script src="/assets/js/wizard.js?v=7e550d02"></script>
 <script src="/assets/js/detail-builder.js?v=0742d931"></script>
 </body>

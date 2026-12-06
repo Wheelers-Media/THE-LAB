@@ -34,7 +34,7 @@
 .dx-go svg { width: 22px; height: 22px; }
 .dx-row:hover { background: var(--panel); }
 .dx-row:hover .dx-yr, .dx-row:hover .dx-mid { transform: translateX(var(--sp-3)); }
-.dx-row:hover .dx-go { background: #0F3FA6; transform: translateX(calc(2px - var(--sp-3))); }
+.dx-row:hover .dx-go { background: #1F55DB; transform: translateX(calc(2px - var(--sp-3))); }
 .dx-row:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
 /* Ship it or fit it */
