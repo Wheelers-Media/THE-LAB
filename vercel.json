@@ -10,7 +10,17 @@
       "permanent": true
     },
     {
+      "source": "/gift-cards/",
+      "destination": "/store/gift-cards/",
+      "permanent": true
+    },
+    {
       "source": "/giftcards",
+      "destination": "/store/gift-cards/",
+      "permanent": true
+    },
+    {
+      "source": "/giftcards/",
       "destination": "/store/gift-cards/",
       "permanent": true
     },
