@@ -69,7 +69,7 @@
                         title: 'The gift every truck owner wants.',
                         text: 'Good for detailing, tint, lighting and installs. {gift}',
                         more: 'Buy online and we send it by email, or pick up a printed receipt in person at the shop.',
-                        ctas: [['Buy a gift card', 'https://xr6pmx-y0.myshopify.com/products/the-lab-gift-card'], ['See Boutique services', '/boutique/']],
+                        ctas: [['Buy a gift card', '/store/gift-cards/'], ['See Boutique services', '/boutique/']],
                         fine: ''
                     }
                 ]
