@@ -1509,3 +1509,4 @@ html .site-drop { background:var(--ink); -webkit-backdrop-filter:none; backdrop-
 .gc-opt input:focus-visible + span { outline:2px solid var(--brand); outline-offset:2px; }
 .gc-add { width:100%; min-height:52px; }
 .gc-how { margin-top:var(--sp-5,24px); }
+@media (max-width:600px) { .gc-options { grid-template-columns:repeat(2,minmax(0,1fr)); } }
