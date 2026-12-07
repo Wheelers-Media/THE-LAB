@@ -61,7 +61,8 @@
         const data = await shopifyGraphQL(productQuery(handles));
         Object.values(data).forEach((p) => { if (p) S.products[p.handle] = p; });
         // What the shop has sold and our editorial picks (src/assets/data/*.json). Missing files just mean no badges.
-        const [sales, picks] = await Promise.all(['sales', 'picks'].map((n) => fetch('/assets/data/' + n + '.json').then((r) => r.json()).catch(() => ({}))));
+        const [sales, picks, est] = await Promise.all(['sales', 'picks', 'install-estimates'].map((n) => fetch('/assets/data/' + n + '.json').then((r) => r.json()).catch(() => ({}))));
+        S.est = est;
         S.sold = sales.sold || {};
         S.picks = picks.picks || {};
         S.fresh = picks.new || {};
@@ -519,6 +520,26 @@
         return wrap;
     }
 
+    // Install estimate from past installs of the same build at our shop (src/assets/data/install-estimates.json,
+    // refreshed weekly from the CRM). Only builds with 3+ past installs are listed; anything else is quoted by Eric.
+    // Returns { low, high, jobs, truck } in CAD, or null.
+    function installEst() {
+        const E = S.est || {};
+        const grp = E.platforms && E.groups && E.groups[E.platforms[S.pkg.id]];
+        if (!grp) return null;
+        const has = (id) => !!S.pick[id] && Object.keys(S.pick[id]).length > 0;
+        const pipe = S.pick.downpipe && Object.keys(S.pick.downpipe).some((h) => /delete-pipe/.test(h));
+        if (!has('tune') || !(has('exhaust') || pipe)) return null;
+        const pkg = grp[has('egr') ? 'full' : 'tune_exhaust'];
+        if (!pkg) return null;
+        const variant = has('heater') && pkg.heater ? 'heater' : has('fuel') && pkg.cp4 ? 'cp4' : 'base';
+        if (has('heater') && !pkg.heater) return null;
+        const v = pkg[variant];
+        return v && v.jobs >= 3 ? { low: v.low, high: v.high, jobs: v.jobs, truck: grp.truck } : null;
+    }
+    const cad0 = (n) => new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(Math.round(n / 10) * 10);
+    const estText = (e) => e.high - e.low < 20 ? 'about ' + cad0(e.high) : cad0(e.low) + ' to ' + cad0(e.high);
+
     function summaryText() {
         const lines = [];
         S.steps.forEach((s) => {
@@ -528,7 +549,9 @@
         });
         const t = S.truck;
         const truck = [S.pkg.title, t.vin && 'VIN ' + t.vin, t.drive, t.tires && 'Tires ' + t.tires, t.tank, t.axle && 'Axle ' + t.axle, t.mods && 'Mods: ' + t.mods].filter(Boolean);
-        return 'Diesel power package build. Truck: ' + truck.join(' | ') + '. ' + lines.join('. ') + '. Parts total in the store when built: ' + new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(total()) + ' CAD' + (usdOn() ? ' (customer saw ' + shownTotal() + ' USD)' : '') + '.';
+        const e = installEst();
+        const shown = S.ship === 'shop' ? (e ? ' Install estimate shown: ' + estText(e) + ' CAD (from ' + e.jobs + ' past installs).' : ' No install estimate shown (Eric quotes this build).') : '';
+        return 'Diesel power package build. Truck: ' + truck.join(' | ') + '. ' + lines.join('. ') + '. Parts total in the store when built: ' + new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(total()) + ' CAD' + (usdOn() ? ' (customer saw ' + shownTotal() + ' USD)' : '') + '.' + shown;
     }
 
     function reviewStep(step) {
@@ -620,12 +643,30 @@
             const ol = el('ol', 'db-ship-ol');
             ['Pay for the parts now. They ship to our shop, so the address at checkout is already filled in.',
              'We contact you when the parts arrive. You pick your install day then, so you never hold a slot for parts that are still on the way.',
-             'Plan for one to two days in the shop, depending on the build. Labour is billed at the shop rate after the install. No deposit is needed, because the parts are already paid for.'
+             'Plan for one to two days in the shop, depending on the build. You pay for the install when you pick up your truck. No deposit is needed, because the parts are already paid for.'
             ].forEach((t) => ol.append(el('li', null, t)));
+            n.append(ol);
+            // What the customer pays and when, so a $5,000 parts order is not followed by a surprise install bill.
+            const e = installEst();
+            const pay = el('div', 'db-pay');
+            pay.append(el('p', 'db-ship-h', 'What you pay, and when'));
+            const ul = el('ul', 'db-rev db-pay-l');
+            const line = (a, b, cls) => { const li = el('li', cls); li.append(el('span', null, a), el('span', null, b)); ul.append(li); };
+            line('Parts, paid now (' + code() + ')', shownTotal());
+            if (e) {
+                line('Install, paid at pickup (CAD)', estText(e));
+                const lo = total() + e.low, hi = total() + e.high;
+                if (!usdOn()) line('Estimated total before tax', e.high - e.low < 20 ? 'about ' + cad0(hi) : cad0(lo) + ' to ' + cad0(hi), 'db-rev-tot');
+                pay.append(ul, el('p', 'db-hint', 'The install estimate covers labour, shop supplies and coolant. It comes from ' + e.jobs + ' installs of this build on ' + e.truck + ' trucks at our shop. Anything added on the day, or extra work your truck needs, is billed at the shop rate.'));
+            } else {
+                line('Install, paid at pickup', 'Quoted by Eric');
+                pay.append(ul, el('p', 'db-hint', 'We have not installed this exact build on your truck enough times to show an estimate. Eric sends you the install price before you book. Call or text ' + SHOP_TXT + ' if you want it now.'));
+            }
+            n.append(pay);
             // Eric and Christine, 2026-12-07: free engine bay detail with a full delete package installed here (BAYFREE)
             const perk = el('p', 'db-perk');
             perk.append(el('strong', null, 'Free engine bay detail. '), document.createTextNode('Installing a full delete package here? We detail the engine bay before your truck goes home. No code needed. ' + OFFROAD));
-            n.append(ol, perk, el('p', 'db-hint', 'Shipping and taxes are worked out at checkout.'));
+            n.append(perk, el('p', 'db-hint', 'Shipping and taxes are worked out at checkout.'));
         } else {
             n.append(el('p', 'db-hint', 'Shipping and taxes are worked out at checkout. Parts ship across Canada and to the US. Duties and taxes outside Canada are the buyer\u2019s.'));
         }
@@ -714,8 +755,14 @@
             box.append(g);
         });
         const tot = el('div', 'db-side-tot');
-        tot.append(el('span', null, 'Total (' + code() + ')'), el('strong', null, shownTotal()));
+        tot.append(el('span', null, (S.ship === 'shop' ? 'Parts (' : 'Total (') + code() + ')'), el('strong', null, shownTotal()));
         box.append(tot);
+        const e = S.ship === 'shop' && items.length ? installEst() : null;
+        if (e) {
+            const r = el('div', 'db-side-i db-side-est');
+            r.append(el('span', null, 'Install, est. (CAD, at pickup)'), el('span', null, estText(e)));
+            box.append(r);
+        }
         // Desktop: Back / Next also live here, next to the total, so they are always in view.
         const sn = el('div', 'db-side-nav');
         box.append(sn, el('p', 'db-off', OFFROAD));
