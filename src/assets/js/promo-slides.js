@@ -61,7 +61,7 @@
                 ]
             },
             {
-                id: 'gift', bay: 'boutique', focus: '100% 50%', ghost: 'Gift', img: '/assets/promo-gift-cards.jpg', alt: 'Two black THE LAB gift cards with the silver Luxx Automotive Boutique logo',
+                id: 'gift', bay: 'boutique', focus: '75% 50%', ghost: 'Gift', img: '/assets/promo-gift-cards.jpg', alt: 'Front and back of the black THE LAB gift card, $50 to $400, with the silver Luxx Automotive Boutique logo',
                 versions: [
                     {   // Eric, 2026-12-07: run gift cards first now, through Christmas Eve
                         to: '2026-12-24T23:59:59-07:00', rank: 0.5,
