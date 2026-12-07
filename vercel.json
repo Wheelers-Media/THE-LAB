@@ -5,6 +5,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/gift-cards",
+      "destination": "/store/gift-cards/",
+      "permanent": true
+    },
+    {
+      "source": "/giftcards",
+      "destination": "/store/gift-cards/",
+      "permanent": true
+    },
+    {
       "source": "/nw",
       "destination": "/diesel?ref=nw",
       "permanent": false

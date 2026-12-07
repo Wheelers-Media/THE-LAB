@@ -1241,6 +1241,15 @@ function initPDP() {
     // Set page title
     document.title = `${product.name} | THE LAB Performance Shop`;
 
+    // The shared product page points search engines at the part's own page, when it has one
+    const ownSlug = !container.dataset.productId && window.LAB_PART_PAGES && window.LAB_PART_PAGES[product.id];
+    if (ownSlug && !document.querySelector('link[rel="canonical"]')) {
+        const canon = document.createElement('link');
+        canon.rel = 'canonical';
+        canon.href = `https://thelabfsj.ca/store/parts/${ownSlug}/`;
+        document.head.appendChild(canon);
+    }
+
     let fitmentBadge = "";
     if (vmake && vengine && vyear) {
         // Normalize GMC to Chevy where compatible

@@ -1484,3 +1484,30 @@ html .site-drop { background:var(--ink); -webkit-backdrop-filter:none; backdrop-
 }
 /* Theme switches: no transitions while the theme changes */
 .theme-switching * { transition:none !important; }
+
+.offer-line { margin:0 0 var(--sp-3,12px); padding:12px 14px; border-left:3px solid var(--brand); background:var(--panel); }
+.bills { display:grid; gap:var(--sp-4,16px); margin-top:var(--sp-5,24px); }
+@media (min-width:768px) { .bills { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); } }
+.bill { background:var(--panel); border:1px solid var(--line); padding:var(--sp-5,24px); display:grid; gap:var(--sp-2,8px); align-content:start; }
+.bill p { margin:0; }
+.bill-total { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:2.4rem; line-height:1; color:var(--text); }
+.bill-what { color:var(--mute); }
+.bills-sec { margin-top:var(--section-y,80px); }
+.offer-fine { display:block; margin-top:6px; font-size:13px; color:var(--mute); }
+/* Gift card page (/store/gift-cards/) */
+.gc { display:grid; gap:var(--sp-6,32px); padding-top:var(--sp-5,24px); padding-bottom:var(--section-y,80px); }
+@media (min-width:900px) { .gc { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); align-items:start; } }
+.gc-photo { margin:0; border:1px solid var(--line); overflow:hidden; }
+.gc-photo img { display:block; width:100%; height:auto; }
+.gc-h1 { font-size:var(--fs-h1,3rem); margin:0 0 var(--sp-3,12px); }
+.gc-amounts { border:0; margin:var(--sp-5,24px) 0 var(--sp-4,16px); padding:0; }
+.gc-l { font-size:var(--fs-label,12px); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin-bottom:var(--sp-3,12px); }
+.gc-options { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.gc-opt { position:relative; }
+.gc-opt input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+.gc-opt > span { display:flex; align-items:center; justify-content:center; min-height:52px; border:1px solid var(--line); background:var(--panel); color:var(--text); font:800 1.1rem/1 'Barlow Condensed',sans-serif; letter-spacing:.02em; }
+.gc-opt input:checked + span { border-color:var(--brand); box-shadow:inset 0 0 0 1px var(--brand); }
+.gc-opt input:focus-visible + span { outline:2px solid var(--brand); outline-offset:2px; }
+.gc-add { width:100%; min-height:52px; }
+.gc-how { margin-top:var(--sp-5,24px); }
+@media (max-width:600px) { .gc-options { grid-template-columns:repeat(2,minmax(0,1fr)); } }

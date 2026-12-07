@@ -34,40 +34,6 @@
         // rank orders the slides (lowest first). A slide with no version for "now" is left out.
         slides: [
             {
-                id: 'polar', bay: 'parts', focus: '40% 50%', ghost: 'Black Friday', big: '15%', bigLabel: 'off Polar online', img: '/assets/promo-polar.jpg', alt: 'Polished stainless diesel exhaust pipes laid out under white hex lights at THE LAB',
-                versions: [
-                    {   // teaser: from now until the sale opens
-                        to: 'polar.start', rank: 1,
-                        eyebrow: 'Polar Diesel Black Friday &middot; Nov 23 to Dec 4',
-                        title: 'Polar&rsquo;s biggest sale of the year starts November 23.',
-                        text: '{pct}% off Polar exhaust, tips and elbows online. Plan your build now, then check out when the prices drop.',
-                        clock: { to: 'polar.start', label: 'Starts in' },
-                        chips: 'teaser',
-                        ctas: [['Plan my build', '/diesel/'], ['See Polar parts', '/store/catalog/?brand=Polar+Diesel']],
-                        fine: 'In the shop: {shopPct}% off Polar from Nov 23. Polar billet parts are 5% off, online and in the shop. ' + OFFROAD
-                    },
-                    {   // last 48 hours
-                        from: '2026-12-03T00:00:00-07:00', to: 'polar.end', rank: 1,
-                        eyebrow: 'Polar Diesel Black Friday &middot; Last 2 days',
-                        title: 'Last call: {pct}% off Polar Diesel online ends Friday night.',
-                        text: 'Exhaust, tips and elbows at the lowest Polar pricing of the year. Ships across Canada and to the US, or installed here.',
-                        clock: { to: 'polar.end', label: 'Ends in' },
-                        chips: 'sale',
-                        ctas: [['Shop the sale', '/store/catalog/?brand=Polar+Diesel'], ['Build a power package', '/diesel/']],
-                        fine: 'Online price applies at checkout; {shopPct}% off in the shop. Polar billet parts are 5% off. Ends December 4 at 11:59 p.m. MT. ' + OFFROAD
-                    },
-                    {   // sale is on
-                        from: 'polar.start', to: 'polar.end', rank: 1,
-                        eyebrow: 'Polar Diesel Black Friday &middot; On now',
-                        title: '{pct}% off Polar Diesel online. Now through December 4.',
-                        text: 'Exhaust, tips and elbows at the lowest Polar pricing of the year. Ships across Canada and to the US, or installed here.',
-                        chips: 'sale',
-                        ctas: [['Shop the sale', '/store/catalog/?brand=Polar+Diesel'], ['Build a power package', '/diesel/']],
-                        fine: 'Online price applies at checkout; {shopPct}% off in the shop. Polar billet parts are 5% off. Ends December 4 at 11:59 p.m. MT. ' + OFFROAD
-                    }
-                ]
-            },
-            {
                 id: 'power', bay: 'parts', focus: '81% 40%', ghost: 'Tuned', img: '/assets/promo-power.jpg', alt: 'THE LAB tuner working on a laptop calibration inside a Ford Super Duty',
                 versions: [
                     {   // the $100 bonus was dropped (Eric and Christine, 2026-11-19)
@@ -83,16 +49,6 @@
             {
                 id: 'winter', bay: 'boutique', focus: '100% 50%', ghost: 'Detailed', img: '/assets/promo-winter.jpg', alt: 'Black Chevrolet Silverado being washed under white hex lights in THE LAB detailing bay',
                 versions: [
-                    {   // Eric, 2026-11-19: Bio Bomb for $50 with a De-Luxx Interior booked by Dec 4
-                        to: 'polar.end', rank: 3,
-                        eyebrow: 'The Boutique &middot; Winter reset',
-                        title: 'Salt, slush and sand. Out.',
-                        text: 'De-Luxx Interior: carpet shampoo, steam clean, leather conditioning and pet hair removal. {deluxx}',
-                        bonus: '<strong>Book by December 4:</strong> add Bio Bomb odour elimination for $50{bioBomb}.',
-                        more: 'Then keep it that way: The Monthly Signature, {monthly}.',
-                        ctas: [['Book a detail', '/contact/?service=Premium%20Detailing#form'], ['See memberships', '/boutique/detailing/#maintenance']],
-                        fine: 'Two drop-offs a day, Monday to Friday, 8 to 9 a.m. Memberships need a Signature Detail in the last 30 days.'
-                    },
                     {
                         rank: 1,
                         eyebrow: 'The Boutique &middot; Winter reset',
@@ -105,28 +61,15 @@
                 ]
             },
             {
-                // Eric, 2026-11-23: code FULLDELETE10 at the till, 10% off a detail or tint for full-delete customers. No end date.
-                id: 'fulldelete', bay: 'boutique', focus: '18% 45%', ghost: 'Thank you', big: '10%', bigLabel: 'off a detail or tint', img: '/assets/boutique-tinting.jpg', alt: 'THE LAB technician fitting window tint film to a truck door in the hex-lit tint bay',
+                id: 'gift', bay: 'boutique', focus: '75% 50%', ghost: 'Gift', img: '/assets/promo-gift-card-mockup.jpg', alt: 'Front and back of the black THE LAB gift card, $50 to $400, with the silver Luxx Automotive Boutique logo',
                 versions: [
-                    {
-                        rank: 3.5,
-                        eyebrow: 'The Boutique &middot; Full-delete customers',
-                        title: 'Full delete with us? 10% off your next detail or tint.',
-                        text: 'Interior, exterior or complete detailing, or carbon and ceramic window tint. Mention your build when you book and we take 10% off at the till.',
-                        ctas: [['Book a detail', '/contact/?service=Premium%20Detailing#form'], ['Get a tint quote', '/contact/?service=Window%20Tinting#form']],
-                        fine: 'For customers who had a full delete done at THE LAB. Applied in the shop. ' + OFFROAD
-                    }
-                ]
-            },
-            {
-                id: 'gift', bay: 'boutique', focus: '0% 50%', ghost: 'Gift', img: '/assets/promo-gift.jpg', alt: 'THE LAB shop at dusk with a lifted GMC, a Ford pickup, an SUV and a side-by-side parked out front',
-                versions: [
-                    {
-                        from: 'polar.start', to: '2026-12-24T23:59:59-07:00', rank: 4,
+                    {   // Eric, 2026-12-07: run gift cards first now, through Christmas Eve
+                        to: '2026-12-24T23:59:59-07:00', rank: 0.5,
                         eyebrow: 'Gift cards &middot; Christmas',
                         title: 'The gift every truck owner wants.',
-                        text: 'THE LAB gift cards, {gift}. Good for detailing, tint, lighting and installs. Bought online, sent by email.',
-                        ctas: [['Buy a gift card', 'https://xr6pmx-y0.myshopify.com/products/the-lab-gift-card'], ['See Boutique services', '/boutique/']],
+                        text: 'Good for detailing, tint, lighting and installs. {gift}',
+                        more: 'Buy online and we send it by email, or pick up a printed receipt in person at the shop.',
+                        ctas: [['Buy a gift card', '/store/gift-cards/'], ['See Boutique services', '/boutique/']],
                         fine: ''
                     }
                 ]
@@ -134,29 +77,13 @@
             {
                 id: 'gridiron', bay: 'parts', focus: '62% 50%', ghost: 'Fitted', img: '/assets/promo-gridiron.jpg', alt: 'White Ford Super Duty with a Gridiron steel front bumper and winch parked outside THE LAB',
                 versions: [
-                    {   // teaser: from now until Gridiron's Black Friday opens
-                        to: 'polar.start', rank: 2.5, ghost: 'Black Friday', big: 'FREE', bigLabel: 'Speed Demon lights',
-                        eyebrow: 'Gridiron Black Friday &middot; Starts Nov 23',
-                        title: 'FREE Speed Demon lights with your Gridiron bumper.',
-                        text: 'Starting November 23: a free light bar with a front bumper, free pods with Street Series, free scene lights with a rear bumper, plus 25% off valances with $1 shipping. You just add the wiring harness. {gridiron}',
-                        ctas: [['See the deals', '/gridiron/#black-friday'], ['See Gridiron', '/gridiron/']],
-                        fine: 'Lights are free; the wiring harness is sold separately. Installs at our $125/hr shop rate.'
-                    },
-                    {   // Black Friday (Gridiron's own promo, Nov 23 to Dec 4)
-                        from: 'polar.start', to: 'polar.end', rank: 2.5, ghost: 'Black Friday', big: 'FREE', bigLabel: 'Speed Demon lights',
-                        eyebrow: 'Gridiron Black Friday &middot; Nov 23 to Dec 4',
-                        title: 'FREE Speed Demon lights with your Gridiron bumper.',
-                        text: 'A free 30&quot; Hi-Lux 2.0 light bar with an OG front bumper, free pods with Street Series, free scene lights with a rear bumper. You just add the wiring harness. Valances are 25% off with code VAL25, and ship for $1. {gridiron}',
-                        ctas: [['See the deals', '/gridiron/#black-friday'], ['Get a bumper quote', '/contact/?form=build&service=Bumpers%20%26%20Accessories#form']],
-                        fine: 'Lights are free; the wiring harness is sold separately. Free lights apply when the matching bumper is in the same order. Installs at our $125/hr shop rate. Ends December 4 at 11:59 p.m. MT.'
-                    },
                     {
                         rank: 5,
                         eyebrow: 'Gridiron bumpers &middot; Made in Canada',
                         title: 'Canadian steel. Fitted in Fort St. John.',
                         text: 'Handcrafted 3/16" steel bumpers, front and rear, with or without a winch. {gridiron}',
                         ctas: [['Get a bumper quote', '/contact/?form=build&service=Bumpers%20%26%20Accessories#form'], ['See Gridiron', '/gridiron/']],
-                        fine: 'Installs at our $125/hr shop rate.'
+                        fine: 'Authorized Gridiron dealer. Sold and installed in Fort St. John.'
                     }
                 ]
             }
@@ -168,7 +95,7 @@
         deluxx: ['/boutique/detailing/', '#panel-interior .tier--feature .price', 'From {x}.'],
         monthly: ['/boutique/detailing/', '#maintenance .plan .price', 'from {x} a month'],
         bioBomb: ['/boutique/detailing/', '[data-addon="Bio Bomb Deodorization"]', ' (regular {x})', 'data-price'],
-        gridiron: ['/gridiron/', '[data-price-cad]', 'From {x}, installed here.']
+        gridiron: ['/gridiron/', '[data-price-cad]', 'From {x}.']
     };
 
     // ── time ────────────────────────────────────────────────────────
@@ -243,15 +170,16 @@
     }
 
     async function shopPrices(root) {
-        const handles = PROMO.polar.parts.map((p) => p.handle);
+        const handles = root.querySelector('[data-chips]') ? PROMO.polar.parts.map((p) => p.handle) : [];
         const needGift = !!root.querySelector('[data-src="gift"]');
+        if (!handles.length && !needGift) return;
         let list = [];
         try { list = await storefront(needGift ? handles.concat('the-lab-gift-card') : handles); } catch (e) { return; }
         list.forEach((p) => {
             const min = parseFloat(p.priceRange.minVariantPrice.amount);
             if (p.handle === 'the-lab-gift-card') {
                 const max = parseFloat(p.priceRange.maxVariantPrice.amount);
-                root.querySelectorAll('[data-src="gift"]').forEach((s) => { s.innerHTML = max > min ? priceSpan(min) + ' to ' + priceSpan(max) : 'from ' + priceSpan(min); });
+                root.querySelectorAll('[data-src="gift"]').forEach((s) => { s.innerHTML = max > min ? 'Cards from ' + priceSpan(min) + ' to ' + priceSpan(max) + '.' : 'Cards from ' + priceSpan(min) + '.'; });
                 return;
             }
             const was = p.compareAtPriceRange ? parseFloat(p.compareAtPriceRange.maxVariantPrice.amount) : 0;

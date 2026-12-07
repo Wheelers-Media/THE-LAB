@@ -157,6 +157,8 @@ body:has(.db-nav) a[aria-label^="Text us"] { display: none; }
 .db-ship-t strong { color: #F2F4F7; font-weight: 600; }
 .db-ship-t span { color: #B9BEC6; font-size: 15px; }
 .db-ship-n { margin: 0 0 var(--sp-4); }
+.db-perk { margin: var(--sp-3) 0 0; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--brand); border-radius: 8px; font-size: 15px; color: var(--text); }
+.db-perk strong { color: #fff; }
 .db-ship-h { margin: 0 0 8px; font: 600 13px/1 'Barlow', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #F2F4F7; }
 .db-ship-ol { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px; color: #B9BEC6; max-width: var(--measure); }
 
