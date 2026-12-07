@@ -244,3 +244,7 @@ body:has(.db-nav) a[aria-label^="Text us"] { display: none; }
 .db-flag.is-pick { background: var(--amber); color: #000; }
 .db-flag.is-new { background: var(--brand); border-color: var(--brand); color: #fff; }
 .db-why { margin: 4px 0 8px; color: var(--mute); font-size: 13.5px; line-height: 1.4; }
+/* Install estimate: what the customer pays now and at pickup */
+.db-pay { margin: var(--sp-4) 0 0; }
+.db-pay-l { margin: 0 0 var(--sp-2); }
+.db-side-est { margin-top: var(--sp-2); color: var(--mute); }

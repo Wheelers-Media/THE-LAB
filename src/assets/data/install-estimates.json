@@ -1,0 +1,25 @@
+{
+  "_about": "Install estimates (labour + shop supplies + coolant, CAD) from real THE LAB shop orders. Built from the CRM view install_quotes.job_costs; refreshed by the weekly install quote run. Only builds with 3 or more past installs are listed. Everything else is quoted by Eric.",
+  "updated": "2026-12-07",
+  "platforms": {
+    "cummins-2019-2021": "cummins-2019-2024",
+    "cummins-2022-2024": "cummins-2019-2024",
+    "l5p-2020-2023": "l5p-2020-2023",
+    "powerstroke-2020-2022": "powerstroke-2020-2022"
+  },
+  "groups": {
+    "cummins-2019-2024": {
+      "truck": "2019-2024 Ram 6.7L Cummins",
+      "full": { "base": { "jobs": 4, "low": 1025, "high": 1400, "hours": [7, 10] }, "heater": { "jobs": 8, "low": 1400, "high": 1400, "hours": [10, 10] } }
+    },
+    "l5p-2020-2023": {
+      "truck": "2020-2023 L5P Duramax",
+      "full": { "base": { "jobs": 9, "low": 1650, "high": 1821, "hours": [12, 13] } }
+    },
+    "powerstroke-2020-2022": {
+      "truck": "2020-2022 6.7L Powerstroke",
+      "full": { "base": { "jobs": 3, "low": 900, "high": 1081, "hours": [6, 7] }, "cp4": { "jobs": 3, "low": 1331, "high": 1456, "hours": [9, 10] } },
+      "tune_exhaust": { "base": { "jobs": 5, "low": 320, "high": 525, "hours": [2, 3] } }
+    }
+  }
+}
