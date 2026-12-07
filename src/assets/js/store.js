@@ -1167,7 +1167,7 @@ function renderProducts() {
         return `
         <article class="pcard">
             <a href="${productUrl}" class="pcard-img" tabindex="-1" aria-hidden="true">
-                ${p.badge ? `<span class="pcard-tag${p.pick ? ' pcard-tag--pick' : ''}">${p.badge}</span>` : ''}
+                ${p.badge ? `<span class="pcard-tag${p.pick ? ' pcard-tag--pick' : (p.badge === 'New' ? ' pcard-tag--new' : '')}">${p.badge}</span>` : ''}
                 <img src="${p.image}" alt="" loading="lazy">
             </a>
             <div class="pcard-body">

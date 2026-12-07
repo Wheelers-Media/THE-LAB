@@ -456,6 +456,8 @@ window.initShopifyCatalog = async function () {
         // What the shop has sold and our editorial picks (src/assets/data/*.json). Failure just means no badges.
         const [sales, picks] = await Promise.all(['sales', 'picks'].map((n) => fetch('/assets/data/' + n + '.json').then((r) => r.json()).catch(() => ({}))));
         const BEST_AT = 5; // units in the window that earn "Best seller"
+        const NEW_DAYS = 60; // how long a "New" tag lasts after the release date (Fort St. John time)
+        const isFresh = (d) => { const t = Date.parse(d + 'T00:00:00-07:00'); return !isNaN(t) && Date.now() >= t && Date.now() < t + NEW_DAYS * 864e5; };
         classified.forEach((p) => {
             const [units, orders] = (sales.sold && sales.sold[p.handle]) || [0, 0];
             p.sold = units;
@@ -463,7 +465,10 @@ window.initShopifyCatalog = async function () {
             const pick = picks.picks && picks.picks[p.handle];
             p.pick = pick ? pick.label : '';
             p.pickWhy = pick ? pick.why : '';
-            p.badge = p.pick || (units >= BEST_AT ? 'Best seller' : (p.isPopular ? 'Popular' : ''));
+            // "New" for 60 days after the brand's release date (picks.json "new"), then it drops off by itself
+            const fresh = picks.new && picks.new[p.handle];
+            p.isNew = !!(fresh && isFresh(fresh.released));
+            p.badge = p.pick || (p.isNew ? 'New' : (units >= BEST_AT ? 'Best seller' : (p.isPopular ? 'Popular' : '')));
         });
 
         window.storeCatalog = classified;
