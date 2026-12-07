@@ -656,6 +656,7 @@ body:has(.wz-nav) a[aria-label^="Text us"] span:first-of-type { display:none; }
 .pcard:hover .pcard-img img { transform:scale(1.04); }
 .pcard-tag { position:absolute; top:0; left:0; z-index:2; padding:6px 10px; background:var(--hot); color:#000; font:800 12px/1 'Barlow',sans-serif; letter-spacing:.08em; text-transform:uppercase; }
 .pcard-tag--pick { background:var(--text); }
+.pcard-tag--new { background:var(--brand); color:#fff; }
 .pdp-pick { margin:0 0 16px; padding:10px 14px; border-left:3px solid var(--amber); background:var(--panel); color:var(--mute); font-size:14px; line-height:1.45; }
 .pdp-pick b { color:var(--text); }
 .pcard-body { display:flex; flex-direction:column; flex:1; padding:14px 14px 16px; }

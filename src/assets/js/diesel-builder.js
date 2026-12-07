@@ -64,6 +64,7 @@
         const [sales, picks] = await Promise.all(['sales', 'picks'].map((n) => fetch('/assets/data/' + n + '.json').then((r) => r.json()).catch(() => ({}))));
         S.sold = sales.sold || {};
         S.picks = picks.picks || {};
+        S.fresh = picks.new || {};
         S.steps = S.pkg.steps
             .map((s) => Object.assign({}, s, { options: s.options.filter((o) => S.products[o.handle]) }))
             .filter((s) => s.options.length);
@@ -307,7 +308,7 @@
         const body = el('div', 'db-card-meta');
         const foot = el('div', 'db-card-foot');
         const flag = flagFor(step, opt);
-        if (flag) body.append(el('p', 'db-flag' + (flag.label === 'Most chosen' ? '' : ' is-pick'), flag.label));
+        if (flag) body.append(el('p', 'db-flag' + (flag.label === 'Most chosen' ? '' : flag.label === 'New' ? ' is-new' : ' is-pick'), flag.label));
         body.append(el('p', 'db-brand', opt.brand || p.vendor), el('h3', 'display db-card-t', opt.name));
         if (flag && flag.why) body.append(el('p', 'db-why', flag.why));
         // A platform with two tuning platforms (EZ LYNK and HP Tuners) lists both as separate cards, each tagged here.
@@ -388,11 +389,15 @@
     function flagFor(step, opt) {
         const pick = S.picks && S.picks[opt.handle];
         if (pick) return pick;
+        // "New" for 60 days after the brand's release date (picks.json "new"), then it drops off by itself
+        const fresh = S.fresh && S.fresh[opt.handle];
+        const t = fresh ? Date.parse(fresh.released + 'T00:00:00-07:00') : NaN;
+        if (!isNaN(t) && Date.now() >= t && Date.now() < t + 60 * 864e5) return { label: 'New', why: fresh.what };
         if (step.options.length < 2 || units(opt.handle) < 3) return null;
         const top = Math.max.apply(null, step.options.map((o) => units(o.handle)));
         return units(opt.handle) === top ? { label: 'Most chosen' } : null;
     }
-    const flagRank = (step, o) => { const f = flagFor(step, o); return f ? (f.label === 'Top pick' ? 3 : f.label === 'We recommend' ? 2 : 1) : 0; };
+    const flagRank = (step, o) => { const f = flagFor(step, o); return f ? (f.label === 'Top pick' ? 3 : f.label === 'We recommend' ? 2 : f.label === 'New' ? 1.5 : 1) : 0; };
 
     function optionStep(step) {
         const wrap = el('section', 'db-step');
