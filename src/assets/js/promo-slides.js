@@ -41,6 +41,7 @@
                         eyebrow: 'Power Packages',
                         title: 'Tune and exhaust in one order.',
                         text: 'Pick your truck, choose your parts, see your total as you go. Shipped across Canada, or installed here in Fort St. John.',
+                        more: 'Installed here? We detail the engine bay for free.',
                         ctas: [['Build my package', '/diesel/'], ['Ask Eric about my truck', '/contact/?service=Custom%20Tuning#form']],
                         fine: OFFROAD
                     }
@@ -68,6 +69,7 @@
                         eyebrow: 'Gift cards &middot; Christmas',
                         title: 'The gift every truck owner wants.',
                         text: 'Good for detailing, tint, lighting and installs. {gift}',
+                        bonus: '<strong>Until December 24:</strong> buy $200 or more and get a $25 bonus card.',
                         more: 'Buy online and we send it by email, or pick up a printed receipt in person at the shop.',
                         ctas: [['Buy a gift card', 'https://xr6pmx-y0.myshopify.com/products/the-lab-gift-card'], ['See Boutique services', '/boutique/']],
                         fine: ''

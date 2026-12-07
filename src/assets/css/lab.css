@@ -1483,3 +1483,21 @@ html .site-drop { background:var(--ink); -webkit-backdrop-filter:none; backdrop-
 }
 /* Theme switches: no transitions while the theme changes */
 .theme-switching * { transition:none !important; }
+
+/* Offers block (service pages). Cards with data-offer-to hide themselves after that date (offers.js). */
+.offers { margin-top:var(--section-y,96px); }
+.offer-grid { display:grid; gap:var(--sp-4,16px); margin-top:var(--sp-5,24px); }
+@media (min-width:768px) { .offer-grid { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); } }
+.offer { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--brand); padding:var(--sp-5,24px); display:grid; gap:var(--sp-3,12px); align-content:start; }
+.offer p { margin:0; }
+.offer-tag { font-size:var(--fs-label,12px); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ice); }
+.offer-name { margin:0; font-size:1.9rem; line-height:1; color:var(--text); }
+.offer-go { color:var(--text); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.offer-line { margin:0 0 var(--sp-3,12px); padding:12px 14px; border-left:3px solid var(--brand); background:var(--panel); }
+.bills { display:grid; gap:var(--sp-4,16px); margin-top:var(--sp-5,24px); }
+@media (min-width:768px) { .bills { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); } }
+.bill { background:var(--panel); border:1px solid var(--line); padding:var(--sp-5,24px); display:grid; gap:var(--sp-2,8px); align-content:start; }
+.bill p { margin:0; }
+.bill-total { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:2.4rem; line-height:1; color:var(--text); }
+.bill-what { color:var(--mute); }
+.bills-sec { margin-top:var(--section-y,80px); }

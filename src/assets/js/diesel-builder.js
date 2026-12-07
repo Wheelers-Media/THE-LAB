@@ -617,7 +617,10 @@
              'We contact you when the parts arrive. You pick your install day then, so you never hold a slot for parts that are still on the way.',
              'Plan for one to two days in the shop, depending on the build. Labour is billed at the shop rate after the install. No deposit is needed, because the parts are already paid for.'
             ].forEach((t) => ol.append(el('li', null, t)));
-            n.append(ol, el('p', 'db-hint', 'Shipping and taxes are worked out at checkout.'));
+            // Eric, 2026-12-07: free engine bay detail with any in-shop power package install (BAYFREE)
+            const perk = el('p', 'db-perk');
+            perk.append(el('strong', null, 'Free engine bay detail. '), document.createTextNode('We install your power package, then detail the engine bay before your truck goes home. No code needed.'));
+            n.append(ol, perk, el('p', 'db-hint', 'Shipping and taxes are worked out at checkout.'));
         } else {
             n.append(el('p', 'db-hint', 'Shipping and taxes are worked out at checkout. Parts ship across Canada and to the US. Duties and taxes outside Canada are the buyer\u2019s.'));
         }
@@ -639,7 +642,7 @@
     function emailBuild(install) {
         const c = S.contact;
         const body = [
-            (install ? 'Parts ship to THE LAB and we install.' : 'Parts ship to the customer.'),
+            (install ? 'Parts ship to THE LAB and we install. Free engine bay detail with the install (BAYFREE).' : 'Parts ship to the customer.'),
             summaryText(),
             'Customer was sent to checkout. Look for the order with this email. Off-road acknowledgement accepted.',
             window.labReferralText && window.labReferralText() && 'REFERRAL: ' + window.labReferralText()
@@ -668,6 +671,7 @@
         attrs['Off-road acknowledgement'] = 'Accepted';
         const install = S.ship === 'shop';
         attrs.Fulfilment = install ? 'Ship to THE LAB, install at THE LAB' : 'Ship to customer';
+        if (install) attrs['Engine bay detail'] = 'Free with install (BAYFREE)';
         const lines = chosen().map((c, k) => ({
             variantId: c.variant.id, quantity: 1,
             customAttributes: k === 0 ? attrs : { Build: S.pkg.title }
