@@ -61,21 +61,14 @@
                 ]
             },
             {
-                id: 'gift', bay: 'boutique', focus: '0% 50%', ghost: 'Gift', img: '/assets/promo-gift.jpg', alt: 'THE LAB shop at dusk with a lifted GMC, a Ford pickup, an SUV and a side-by-side parked out front',
+                id: 'gift', bay: 'boutique', focus: '100% 50%', ghost: 'Gift', img: '/assets/promo-gift-cards.jpg', alt: 'Two black THE LAB gift cards with the silver Luxx Automotive Boutique logo',
                 versions: [
-                    {   // last 10 days before Christmas: first slide
-                        from: '2026-12-14T00:00:00-07:00', to: '2026-12-24T23:59:59-07:00', rank: 0.5,
+                    {   // Eric, 2026-12-07: run gift cards first now, through Christmas Eve
+                        to: '2026-12-24T23:59:59-07:00', rank: 0.5,
                         eyebrow: 'Gift cards &middot; Christmas',
                         title: 'The gift every truck owner wants.',
-                        text: 'THE LAB gift cards, {gift}. Good for detailing, tint, lighting and installs. Bought online, sent by email.',
-                        ctas: [['Buy a gift card', 'https://xr6pmx-y0.myshopify.com/products/the-lab-gift-card'], ['See Boutique services', '/boutique/']],
-                        fine: ''
-                    },
-                    {
-                        to: '2026-12-24T23:59:59-07:00', rank: 4,
-                        eyebrow: 'Gift cards &middot; Christmas',
-                        title: 'The gift every truck owner wants.',
-                        text: 'THE LAB gift cards, {gift}. Good for detailing, tint, lighting and installs. Bought online, sent by email.',
+                        text: 'Good for detailing, tint, lighting and installs. {gift}',
+                        more: 'Buy online and we send it by email, or pick up a printed receipt in person at the shop.',
                         ctas: [['Buy a gift card', 'https://xr6pmx-y0.myshopify.com/products/the-lab-gift-card'], ['See Boutique services', '/boutique/']],
                         fine: ''
                     }
@@ -90,7 +83,7 @@
                         title: 'Canadian steel. Fitted in Fort St. John.',
                         text: 'Handcrafted 3/16" steel bumpers, front and rear, with or without a winch. {gridiron}',
                         ctas: [['Get a bumper quote', '/contact/?form=build&service=Bumpers%20%26%20Accessories#form'], ['See Gridiron', '/gridiron/']],
-                        fine: 'Fitted here at our $125/hr shop rate, billed on top of the bumper.'
+                        fine: 'Authorized Gridiron dealer. Sold and installed in Fort St. John.'
                     }
                 ]
             }
@@ -102,7 +95,7 @@
         deluxx: ['/boutique/detailing/', '#panel-interior .tier--feature .price', 'From {x}.'],
         monthly: ['/boutique/detailing/', '#maintenance .plan .price', 'from {x} a month'],
         bioBomb: ['/boutique/detailing/', '[data-addon="Bio Bomb Deodorization"]', ' (regular {x})', 'data-price'],
-        gridiron: ['/gridiron/', '[data-price-cad]', 'From {x} for the bumper.']
+        gridiron: ['/gridiron/', '[data-price-cad]', 'From {x}.']
     };
 
     // ── time ────────────────────────────────────────────────────────
@@ -186,7 +179,7 @@
             const min = parseFloat(p.priceRange.minVariantPrice.amount);
             if (p.handle === 'the-lab-gift-card') {
                 const max = parseFloat(p.priceRange.maxVariantPrice.amount);
-                root.querySelectorAll('[data-src="gift"]').forEach((s) => { s.innerHTML = max > min ? priceSpan(min) + ' to ' + priceSpan(max) : 'from ' + priceSpan(min); });
+                root.querySelectorAll('[data-src="gift"]').forEach((s) => { s.innerHTML = max > min ? 'Cards from ' + priceSpan(min) + ' to ' + priceSpan(max) + '.' : 'Cards from ' + priceSpan(min) + '.'; });
                 return;
             }
             const was = p.compareAtPriceRange ? parseFloat(p.compareAtPriceRange.maxVariantPrice.amount) : 0;
