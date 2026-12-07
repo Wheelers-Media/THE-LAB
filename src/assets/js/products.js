@@ -501,24 +501,16 @@ function buildFilterOptions(catalog) {
 }
 
 // ── Sale codes the website applies at checkout ─────────────────
-// Black Friday 2026 (Eric, 2026-11-19): 15% off Polar Diesel online. POLARBF15 only discounts products in the
-// Shopify collection "Polar Diesel (15% eligible, no billet)" (billet gets a separate automatic 5%, Eric 2026-11-21), so it is safe to send with every cart. The shop uses POLARSHOP10 at the register.
+// Add { code, from, to } entries for a sale. Each code must only discount the products it is meant for in Shopify.
+// Black Friday 2026 (POLARBF15, Nov 23 to Dec 4) was removed after it ended.
 // Times are Fort St. John (MST). Preview test: add ?checkout-test=1 on a Vercel preview (not thelabfsj.ca) to send LABTEST15.
-const LAB_CHECKOUT_CODES = [
-    { code: 'POLARBF15', from: '2026-11-23T00:00:00-07:00', to: '2026-12-04T23:59:59-07:00' }
-];
+const LAB_CHECKOUT_CODES = [];
 // ── Sale tags on product cards and product pages ────────────────
-// Mirrors the Shopify discounts above so shoppers see the sale before checkout: every Polar Diesel product (vendor)
-// is 15% off, except the billet parts in the Shopify collection "Polar Diesel billet (5% max)", which are 5% off.
-// That collection is not published to the storefront, so its handles are listed here: keep them in step with Shopify.
+// Mirrors a Shopify discount so shoppers see the sale before checkout. null = no sale running.
+// Shape: { vendor, label, pct, billetPct, from, to, billet: [handles at billetPct] }. Times are Fort St. John (MST).
 // Preview another date on a Vercel preview (not thelabfsj.ca) with ?promo-date=2026-11-24T09:00
-const LAB_SALE = {
-    vendor: 'Polar Diesel', label: 'Black Friday', pct: 15, billetPct: 5,
-    from: '2026-11-23T00:00:00-07:00', to: '2026-12-04T23:59:59-07:00',
-    billet: ['2017-2026-duramax-6-6l-intake-resonator-delete-plug', '2023-2026-powerstroke-6-7l-high-output-coolant-caps',
-        'polar-diesel-sotf-switch-bracket-2023-2026-6-7l-powerstroke', 'polar-diesel-1-8th-npt-plug',
-        'polar-diesel-egt-probe-adapter-fitting', 'polar-diesel-venturi', '2000-2025-duramax-6-6l-firewall-coolant-fitting']
-};
+// Black Friday 2026 (Polar Diesel 15%, billet 5%, Nov 23 to Dec 4) was removed after it ended.
+const LAB_SALE = null;
 function labSaleNow() {
     try {
         const d = new URLSearchParams(location.search).get('promo-date');
@@ -528,7 +520,7 @@ function labSaleNow() {
 }
 // Returns { pct, text } for a product on sale now, or null.
 window.labSaleFor = function (p) {
-    if (!p || (p.vendor || '') !== LAB_SALE.vendor) return null;
+    if (!LAB_SALE || !p || (p.vendor || '') !== LAB_SALE.vendor) return null;
     const now = labSaleNow();
     if (now < Date.parse(LAB_SALE.from) || now > Date.parse(LAB_SALE.to)) return null;
     const pct = LAB_SALE.billet.includes(p.handle) ? LAB_SALE.billetPct : LAB_SALE.pct;
