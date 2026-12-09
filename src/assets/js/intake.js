@@ -595,6 +595,12 @@
         if (scheduled || !/(^|\.)cal\.com$/.test((() => { try { return new URL(e.origin).hostname; } catch (err) { return ''; } })())) return;
         let s = '';
         try { s = typeof e.data === 'string' ? e.data : JSON.stringify(e.data); } catch (err) { return; }
+        // Cal.com reports its content height: grow the frame to fit so the times are never hidden inside a short box
+        if (/__dimensionChanged/.test(s)) {
+            const h = Number(e.data && e.data.data && e.data.data.iframeHeight);
+            if (h > 300) document.querySelectorAll('.lf-done .lf-cal').forEach((f) => { f.style.height = `${Math.ceil(h) + 8}px`; });
+            return;
+        }
         if (!/bookingSuccessful/.test(s)) return;
         scheduled = true;
         // the /booked/ page skips its own Schedule event when this is set
