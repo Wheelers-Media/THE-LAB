@@ -218,7 +218,8 @@ window.labTrack = function (event, data) { try { window.fbq && window.fbq('track
     // Header-aware smooth scroll — use this everywhere instead of raw scrollIntoView so step changes
     // always land below the sticky bar, never under it. Reads --header-h so it tracks resize automatically.
     // Only scrolls if the element is obscured by the header or pushed too far down the screen.
-    window.labScrollTo = function (el) {
+    // force (step changes in the booking forms): always bring the step's heading to the top, so the new options are in view
+    window.labScrollTo = function (el, force) {
         if (!el) return;
         var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var hdrH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 0;
@@ -226,7 +227,7 @@ window.labTrack = function (event, data) { try { window.fbq && window.fbq('track
         var rect = el.getBoundingClientRect();
         
         // If it's already comfortably in view, don't force a jump
-        if (rect.top >= pad && rect.top < window.innerHeight * 0.75) {
+        if (force ? Math.abs(rect.top - pad) < 8 : (rect.top >= pad && rect.top < window.innerHeight * 0.75)) {
             return;
         }
 

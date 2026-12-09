@@ -417,7 +417,7 @@
             render();
             enterQuote();
             if (window.labStepIn) window.labStepIn(form.querySelectorAll('[data-step]:not(.lf-step-off):not([hidden])'), dir);
-            if (window.labScrollTo) window.labScrollTo(head);
+            if (window.labScrollTo) window.labScrollTo(head, true);
             else { head.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
             head.focus({ preventScroll: true });
         }
@@ -570,6 +570,7 @@
         </div>`;
         } else {
             const { url, prefilled } = bookingUrl(route, c);
+            calRoute = route;
             const drop = route === 'detailing';
             el.innerHTML = `<div class="lf-done" role="status" tabindex="-1">
             <p class="lf-done-h"><strong>Got it!</strong> Our team has your request.</p>
@@ -589,16 +590,32 @@
     // Meta pixel: the embedded Cal.com page (embed=true) tells the parent window when a booking is made.
     // A finished booking is sent as Schedule (once per page).
     let scheduled = false;
+    let calRoute = ''; // which calendar the confirmation embedded (set in done)
     window.addEventListener('message', (e) => {
         if (scheduled || !/(^|\.)cal\.com$/.test((() => { try { return new URL(e.origin).hostname; } catch (err) { return ''; } })())) return;
         let s = '';
         try { s = typeof e.data === 'string' ? e.data : JSON.stringify(e.data); } catch (err) { return; }
         if (!/bookingSuccessful/.test(s)) return;
         scheduled = true;
-        // the /booked/ page Cal.com redirects to skips its own Schedule event when this is set
+        // the /booked/ page skips its own Schedule event when this is set
         try { sessionStorage.setItem('labScheduled', '1'); } catch (err) { /* storage unavailable */ }
-        if (window.labTrack) window.labTrack('Schedule', { content_name: /detailing-drop-off/.test(s) ? 'Detailing drop-off' : 'Eric services' });
+        const type = calRoute === 'detailing' || /detailing-drop-off/.test(s) ? 'detailing' : 'eric';
+        if (window.labTrack) window.labTrack('Schedule', { content_name: type === 'detailing' ? 'Detailing drop-off' : 'Eric services' });
+        // Cal.com's own "Redirect on booking" needs a paid plan, so the site sends the customer to /booked/ itself.
+        // Only the start time and the department go in the URL (booked.js removes them again); a beat lets the pixel send.
+        const start = findStart(e.data);
+        const q = new URLSearchParams({ type });
+        if (start) q.set('startTime', start);
+        setTimeout(() => { location.assign(`/booked/?${q}`); }, 1200);
     });
+    // the booking's start time, wherever this version of the embed message keeps it (startTime, or date in older ones)
+    function findStart(d, depth = 0) {
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return ''; } }
+        if (!d || typeof d !== 'object' || depth > 4) return '';
+        for (const k of ['startTime', 'date']) if (typeof d[k] === 'string' && !isNaN(Date.parse(d[k]))) return new Date(d[k]).toISOString();
+        for (const v of Object.values(d)) { const hit = findStart(v, depth + 1); if (hit) return hit; }
+        return '';
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-intake]').forEach((el) => mount(el, el.dataset.intake));
