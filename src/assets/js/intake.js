@@ -595,6 +595,8 @@
         try { s = typeof e.data === 'string' ? e.data : JSON.stringify(e.data); } catch (err) { return; }
         if (!/bookingSuccessful/.test(s)) return;
         scheduled = true;
+        // the /booked/ page Cal.com redirects to skips its own Schedule event when this is set
+        try { sessionStorage.setItem('labScheduled', '1'); } catch (err) { /* storage unavailable */ }
         if (window.labTrack) window.labTrack('Schedule', { content_name: /detailing-drop-off/.test(s) ? 'Detailing drop-off' : 'Eric services' });
     });
 
