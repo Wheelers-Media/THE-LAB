@@ -417,7 +417,7 @@
             render();
             enterQuote();
             if (window.labStepIn) window.labStepIn(form.querySelectorAll('[data-step]:not(.lf-step-off):not([hidden])'), dir);
-            if (window.labScrollTo) window.labScrollTo(head);
+            if (window.labScrollTo) window.labScrollTo(head, true);
             else { head.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
             head.focus({ preventScroll: true });
         }
