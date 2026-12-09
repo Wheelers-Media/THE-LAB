@@ -27,6 +27,8 @@
     function bookingUrl(route, c) {
         if (!CAL[route]) return { url: BOOKING[route], prefilled: false };
         const q = new URLSearchParams({ embed: 'true', name: c.name, email: c.email, phone: c.phone, attendeePhoneNumber: c.phone, notes: c.notes.slice(0, 1200) });
+        // fills the Cal.com "Vehicle" booking question (identifier: vehicle) so direct and website bookings carry the same detail
+        if (c.vehicle) q.set('vehicle', c.vehicle);
         // Cal.com hands metadata[...] params to the booking webhook, so the CRM sees the referral on the booking
         const ref = window.labReferral && window.labReferral();
         if (ref) { q.set('metadata[ref]', ref.code); if (ref.keyword) q.set('metadata[kw]', ref.keyword); }
@@ -543,7 +545,10 @@
                 done(el, v.service === 'Premium Detailing' ? 'detailing' : 'eric', {
                     intent, name, email: v.email, phone: v.phone,
                     est: (saved() || {}).est || null,
-                    notes: rows.filter(([l]) => !['Name', 'Phone', 'Email', 'SMS consent'].includes(l)).map(([l, x]) => `${l}: ${x}`).join('\n'),
+                    vehicle,
+                    // the customer sees these notes in the booking form, so only their own request goes in (no internal labels)
+                    notes: rows.filter(([l]) => !['Request type', 'Name', 'Phone', 'Email', 'SMS consent', 'Off-road disclaimer agreed', 'Walkthrough summary'].includes(l))
+                        .map(([l, x]) => `${l === 'Starting price shown to customer' ? 'Estimate (starting price)' : l}: ${x}`).join('\n'),
                 });
             } catch (err) {
                 msg.innerHTML = `We couldn't send that. Please call or text us at <a href="tel:${TEXT_TO}">${textDisplay}</a> or try again.`;
@@ -573,7 +578,7 @@
             ${url && !prefilled ? `<p class="lf-note">Book under <strong>${esc(c.name)}</strong> and <strong>${esc(c.email)}</strong> (same as above) so we can match your time to your request.</p>` : ''}
             ${drop ? '<p class="lf-fine">Drop-off is 8:00 to 9:00 AM, Monday to Friday (Fort St. John time).</p>' : ''}
             ${url ? `<iframe src="${esc(url)}" title="Pick a time" loading="lazy" class="lf-cal"></iframe>
-            <a class="lf-fallback" href="${esc(url)}" target="_blank" rel="noopener">Calendar not loading? Open it in a new tab</a>` : ''}
+            <a class="lf-fallback" href="${esc(url.replace(/([?&])embed=true&?/, '$1').replace(/[?&]$/, ''))}" target="_blank" rel="noopener">Calendar not loading? Open it in a new tab</a>` : ''}
             ${call}
         </div>`;
         }
