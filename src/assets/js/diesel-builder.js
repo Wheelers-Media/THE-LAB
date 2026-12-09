@@ -643,7 +643,7 @@
             const ol = el('ol', 'db-ship-ol');
             ['Pay for the parts now. They ship to our shop, so the address at checkout is already filled in.',
              'We contact you when the parts arrive. You pick your install day then, so you never hold a slot for parts that are still on the way.',
-             'Plan for one to two days in the shop, depending on the build. You pay for the install when you pick up your truck. No deposit is needed, because the parts are already paid for.'
+             'Plan for one to two days in the shop, depending on the build. You pay for the install when you pick up your truck.'
             ].forEach((t) => ol.append(el('li', null, t)));
             n.append(ol);
             // What the customer pays and when, so a $5,000 parts order is not followed by a surprise install bill.

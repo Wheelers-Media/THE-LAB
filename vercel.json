@@ -4,6 +4,10 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
+    { "source": "/boutique-success", "destination": "/contact/", "permanent": true },
+    { "source": "/boutique-success/", "destination": "/contact/", "permanent": true },
+    { "source": "/build-success", "destination": "/contact/", "permanent": true },
+    { "source": "/build-success/", "destination": "/contact/", "permanent": true },
     {
       "source": "/gift-cards",
       "destination": "/store/gift-cards/",

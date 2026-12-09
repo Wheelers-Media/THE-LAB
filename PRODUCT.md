@@ -25,7 +25,7 @@ A local shop that does both grit and luxury: hardcore diesel performance and sho
 ## Operating Context
 - Detailing is by appointment only: drop-off 8:00 to 9:00 AM Monday to Friday, 2 details per day, booked through a Google Calendar appointment schedule.
 - Everything else (tint, lighting, tuning, builds) is Eric's own work, booked through a second Google schedule.
-- Visitors submit an intake form, the shop gets the request by email, and Eric or the team texts back and sends a $50 deposit link.
+- Visitors submit an intake form, the shop gets the request by email, and the customer picks a time on Cal.com. No deposit is taken; they pay at pickup.
 - The shop's public number is (250) 261-9502 and the team sees texts to it. The site has a floating "Text Us" button.
 - Social is a major channel: the shop is large on Instagram and Facebook and wants to grow both.
 

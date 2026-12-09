@@ -48,7 +48,7 @@
     const TUNE = ['Custom Tuning', 'EGR Solutions'];
     const svc = (...v) => ['service', v];
     // priced services let the customer choose; everything else is priced to the vehicle, so it is always a quote first
-    const INTENT = { quote: 'Get a quote by email, no booking yet', book: 'Book now: pick a time and pay the $50 deposit' };
+    const INTENT = { quote: 'Get a quote by email, no booking yet', book: 'Book now: pick a time' };
     const PRICED = ['Premium Detailing', 'Window Tinting'];
 
     const FORMS = {
@@ -311,7 +311,7 @@
         const want = INTENT[new URLSearchParams(location.search).get('intent')];
         const wantBox = want && [...form.querySelectorAll('[name="intent"]')].find((c) => c.value === want);
         if (wantBox) wantBox.checked = true;
-        // quote = the team emails a price first; book = pick a time and pay the deposit now
+        // quote = the team emails a price first; book = pick a time now
         const intentOf = () => (key === 'build' || !box('intent') || box('intent').hidden || val('intent')[0] !== INTENT.book ? 'quote' : 'book');
         const submitLabel = () => (intentOf() === 'book' ? 'Send and pick a time' : 'Request my quote');
 
@@ -459,7 +459,7 @@
             const title = key === 'build' ? 'Parts and Tuning Quote Request' : intent === 'book' ? 'Booking Request' : 'Quote Request';
             const rows = [];
             const add = (l, x) => x && rows.push([l, x]);
-            add('Request type', intent === 'book' ? 'BOOKING: customer is picking a time and paying the $50 deposit now' : 'QUOTE ONLY: customer wants a price before booking. Email them a quote.');
+            add('Request type', intent === 'book' ? 'BOOKING: customer is picking a time now' : 'QUOTE ONLY: customer wants a price before booking. Email them a quote.');
             if (v.first) v.first = cap(v.first);
             if (v.last) v.last = cap(v.last);
             const name = cap(v.name || `${v.first || ''} ${v.last || ''}`);
@@ -484,14 +484,14 @@
             const vehicle = [v.year, v.make, v.model].filter(Boolean).join(' ');
             const calName = v.service === 'Premium Detailing' ? 'Detailing Drop-off' : 'Eric Services';
             const mail = [
-                intent === 'book' ? 'BOOKING: the customer is picking a time and paying the $50 deposit now.' : 'QUOTE ONLY: the customer wants a price before booking. Email them a quote.',
+                intent === 'book' ? 'BOOKING: the customer is picking a time now.' : 'QUOTE ONLY: the customer wants a price before booking. Email them a quote.',
                 `REQUEST: ${v.service}`,
                 vehicle && `VEHICLE: ${vehicle}${v.vin ? ` (VIN ${v.vin})` : ''}`,
                 est && `ESTIMATE: ${est.total} (starting price)\n${est.lines.map((l) => `  ${l.label}: ${l.price}`).join('\n')}`,
                 choices.length && `CHOICES\n${choices.map(([l, x]) => `  ${l}: ${x}`).join('\n')}`,
                 h && `WALKTHROUGH SUMMARY: ${h.summary}`,
                 intent === 'book'
-                    ? `NEXT: the customer is picking a time on the Cal.com "${calName}" page now. A Cal.com booking email means they booked, and the $50 deposit is paid in that step. No booking email yet means they have not booked.`
+                    ? `NEXT: the customer is picking a time on the Cal.com "${calName}" page now. A Cal.com booking email means they booked. No booking email yet means they have not booked. No deposit is taken; they pay at pickup.`
                     : 'NEXT: reply to the customer with a quote. They have not picked a time and will book by replying to your email.',
                 `CAME FROM: ${!h ? 'the form only (no walkthrough or quote tool used)' : h.src === 'quote' ? 'the instant quote tool on the contact page' : `the walkthrough on ${(h.url || '').split('#')[0] || 'a service page'}`}`,
                 window.labReferralText && window.labReferralText() && `REFERRAL: ${window.labReferralText()}`,
@@ -569,7 +569,7 @@
             el.innerHTML = `<div class="lf-done" role="status" tabindex="-1">
             <p class="lf-done-h"><strong>Got it!</strong> Our team has your request.</p>
             ${c.est ? `<p class="lf-est-done">Your estimate: <strong>${esc(c.est.total)}</strong> (starting price).</p>` : ''}
-            <p>${url ? `Pick ${drop ? 'your drop-off' : 'a'} time below. ` : ''}Pay the $50 deposit in the booking form to lock in your spot (100% credited to your final invoice).</p>
+            <p>${url ? `Pick ${drop ? 'your drop-off' : 'a'} time below. ` : ''}No deposit needed. You pay when you pick up your vehicle.</p>
             ${url && !prefilled ? `<p class="lf-note">Book under <strong>${esc(c.name)}</strong> and <strong>${esc(c.email)}</strong> (same as above) so we can match your time to your request.</p>` : ''}
             ${drop ? '<p class="lf-fine">Drop-off is 8:00 to 9:00 AM, Monday to Friday (Fort St. John time).</p>' : ''}
             ${url ? `<iframe src="${esc(url)}" title="Pick a time" loading="lazy" class="lf-cal"></iframe>
@@ -582,7 +582,7 @@
     }
 
     // Meta pixel: the embedded Cal.com page (embed=true) tells the parent window when a booking is made.
-    // A booking includes the $50 deposit step, so it is sent as Schedule (once per page).
+    // A finished booking is sent as Schedule (once per page).
     let scheduled = false;
     window.addEventListener('message', (e) => {
         if (scheduled || !/(^|\.)cal\.com$/.test((() => { try { return new URL(e.origin).hostname; } catch (err) { return ''; } })())) return;
