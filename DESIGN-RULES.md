@@ -41,6 +41,11 @@ The tokens live at the top of the "Foundation" block in `src/assets/css/lab.css`
 - Flicks and drags: on release, hand off to a spring that keeps the release velocity (`labSpring(from, velocity, set)`, the same as Motion's `animate(y, 0, { type: "spring", duration: 0.5, bounce: 0, velocity })`), not a fixed-duration transition.
 - Carousels: past either end, resistance grows the further you pull, then it springs back (`labEdgePull(track)`).
 
+## Drawers (phones and iPads)
+- `src/assets/js/drawers.js` folds secondary detail behind a tap on phones and iPads. Desktop markup is never touched. Build new drawers there, not in the page.
+- Never put a price, a main button, or an off-road / legal notice in a closed drawer.
+- A row you tap is 48px or taller and ends in a + that turns. Links into a closed drawer open it first.
+
 ## Forms
 - One idea per step, contact details last. Choices with six or fewer options are tiles; the hidden `<select>` stays underneath so validation and email fields keep working.
 - Inputs are dark with 52px minimum height. Next and Back keep the step title visible.

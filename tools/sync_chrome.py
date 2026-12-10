@@ -16,6 +16,7 @@ PAGES = os.path.join(ROOT, "src", "pages")
 COMP = os.path.join(ROOT, "src", "components")
 CHROME_JS = '<script src="/assets/js/chrome.js"></script>'
 REVEAL_JS = '<script src="/assets/js/reveal.js" defer></script>'
+DRAWERS_JS = '<script src="/assets/js/drawers.js" defer></script>'
 TAILWIND_LINK = '<link rel="stylesheet" href="/assets/css/tailwind.css">'
 FONTS = "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap"
 
@@ -136,6 +137,9 @@ def sync(path):
         s = s.replace("</head>", "    " + CHROME_JS + "\n</head>", 1)
     if "/assets/js/reveal.js" not in s:
         s = s.replace("</head>", "    " + REVEAL_JS + "\n</head>", 1)
+    # 6b. drawers.js (tap to view on phones and iPads), deferred, ahead of reveal.js so reveals measure the closed page
+    if "/assets/js/drawers.js" not in s:
+        s = s.replace(REVEAL_JS, DRAWERS_JS + "\n    " + REVEAL_JS, 1)
 
     # 7. version every local stylesheet and script by content hash
     s = stamp_assets(s)
