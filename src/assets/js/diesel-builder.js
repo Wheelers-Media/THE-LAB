@@ -821,8 +821,8 @@
             // Phones land on the step title so the first parts are in view; larger screens land on the step bar.
             const head = refs.h && refs.h.closest('.db-step-head');
             const target = ROWS.matches && head ? head : refs.bar;
-            const top = target.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 66) - 12;
-            window.scrollTo({ top: Math.max(0, top), behavior: calm() ? 'auto' : 'smooth' });
+            if (window.labScrollTo) window.labScrollTo(target, true); // knows when the phone header has slid away
+            else window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 78), behavior: calm() ? 'auto' : 'smooth' });
             if (refs.h) refs.h.focus({ preventScroll: true });
         }
     }

@@ -66,8 +66,10 @@
             if (next) { next.hidden = i === steps.length - 1; next.disabled = false; }
             root.dispatchEvent(new CustomEvent('wz:enter', { detail: { index: i, step: steps[i] } }));
             if (byUser) {
-                root.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+                // land with the step's own heading at the top, so its choices and the Back/Next bar fill the screen
                 const h = steps[i].querySelector('.wz-h');
+                if (window.labScrollTo) window.labScrollTo(h || root, true);
+                else (h || root).scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
                 if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
             }
         }
@@ -75,6 +77,13 @@
         if (next) next.addEventListener('click', () => go(i + 1, true));
         if (back) back.addEventListener('click', () => go(i - 1, true));
         root.addEventListener('wz:goto', (e) => go(e.detail, true));
+        // links to the walkthrough ("Build your detail" in the hero) land on its title, not a header's height below it
+        if (root.id) document.querySelectorAll('a[href="#' + root.id + '"]').forEach((l) => l.addEventListener('click', (e) => {
+            if (!window.labScrollTo) return;
+            e.preventDefault();
+            history.replaceState(null, '', '#' + root.id);
+            window.labScrollTo(root.querySelector('.wz-head') || root, true);
+        }));
         root.wz = { go, get index() { return i; }, setNext(on) { if (next) next.disabled = !on; } };
         go(0, false);
     });
