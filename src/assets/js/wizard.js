@@ -14,6 +14,33 @@
         } catch (e) { /* storage unavailable */ }
     };
 
+    // Pick cards with a drawer (<details class="film-incl">): the chosen card opens its drawer and the rest stay closed,
+    // so every option and the Next button fit on a phone screen. On wider screens every drawer starts open.
+    // A drawer the visitor opens or closes by hand stays that way until that card is picked again.
+    // Markup: .film > button.film-pick (the choice) + details.film-incl. onPick(card) runs for a tap anywhere on the card except the drawer's summary.
+    const wide = matchMedia('(min-width:768px)');
+    window.labPickCards = function (wrap, onPick) {
+        wrap.querySelectorAll('.film').forEach((c) => {
+            const d = c.querySelector('.film-incl');
+            c.addEventListener('click', (e) => { if (!e.target.closest('summary')) onPick(c); });
+            if (d) d.querySelector('summary').addEventListener('click', () => { d.dataset.user = d.open ? 'closed' : 'open'; });
+        });
+    };
+    window.labSyncPicks = function (wrap, isOn) {
+        wrap.querySelectorAll('.film').forEach((c) => {
+            const on = isOn(c);
+            const was = c.classList.contains('is-on');
+            c.classList.toggle('is-on', on);
+            const b = c.querySelector('.film-pick');
+            if (b) b.setAttribute('aria-pressed', String(on));
+            const d = c.querySelector('.film-incl');
+            if (!d) return;
+            if (on && !was) delete d.dataset.user;
+            const want = d.dataset.user ? d.dataset.user === 'open' : (on || wide.matches);
+            if (d.open !== want) d.open = want;
+        });
+    };
+
     document.querySelectorAll('[data-wz]').forEach((root) => {
         const steps = [...root.querySelectorAll('.wz-step')];
         const back = root.querySelector('[data-wz-back]');

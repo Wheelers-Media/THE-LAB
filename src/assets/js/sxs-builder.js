@@ -10,11 +10,12 @@
     const money = (n, c) => '$' + (((c || cur()) === 'USD') ? Math.round(n * 0.74) : n).toLocaleString('en-CA') + ' ' + ((c || cur()) === 'USD' ? 'USD' : 'CAD');
     const card = () => $('[data-sxs-film="' + S.film + '"]');
     const browEl = $('#sxs-brow');
+    const filmWrap = card().closest('.films');
     const lo = () => +card().dataset.price;
     const brow = () => ({ lo: +browEl.dataset.lo, hi: +browEl.dataset.hi });
 
     function render() {
-        $$('[data-sxs-film]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.sxsFilm === S.film)));
+        window.labSyncPicks(filmWrap, (c) => c.dataset.sxsFilm === S.film);
         $$('[data-sxs-brow]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.sxsBrow === '1') === S.brow)));
         const name = $('.film-name', card()).textContent.trim();
         $('#rc-film').textContent = name;
@@ -31,11 +32,8 @@
         }, { total: 'from ' + money(total, 'CAD'), lines: estLines });
     }
 
-    $$('[data-sxs-film]').forEach((c) => {
-        const pick = () => { S.film = c.dataset.sxsFilm; render(); };
-        c.addEventListener('click', pick);
-        c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-    });
+    // each card is a real button plus a drawer with the details; wizard.js opens the chosen card's drawer
+    window.labPickCards(filmWrap, (c) => { S.film = c.dataset.sxsFilm; render(); });
     $$('[data-sxs-brow]').forEach((b) => b.addEventListener('click', () => { S.brow = b.dataset.sxsBrow === '1'; render(); }));
     $('#wz-restart').addEventListener('click', () => { S.film = 'ceramic'; S.brow = false; render(); root.dispatchEvent(new CustomEvent('wz:goto', { detail: 0 })); });
     const orig = window.setCurrency;

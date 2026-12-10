@@ -33,17 +33,15 @@
     function renderTiers() {
         const wrap = $('#tier-picks');
         if (!S.focus) { wrap.innerHTML = ''; return; }
+        // each card: the choice (a real button) plus a "What's included" drawer; wizard.js opens the chosen card's drawer
         wrap.innerHTML = DATA[S.focus].map((t, i) =>
-            '<div class="film" role="button" tabindex="0" data-tier="' + i + '" aria-pressed="' + (S.tier === i) + '">' +
+            '<div class="film film--drawer" data-tier="' + i + '">' +
             (t.badge ? '<span class="film-tag">' + t.badge + '</span>' : '') +
-            '<strong class="display film-name">' + t.name + '</strong><em>' + t.kick + '</em>' +
-            '<p class="tier-desc">' + t.desc + '</p><p class="tier-label">' + t.label + '</p>' +
-            '<ul class="checks">' + t.items.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>').join('');
-        $$('[data-tier]', wrap).forEach((c) => {
-            const pick = () => { S.tier = +c.dataset.tier; render(); };
-            c.addEventListener('click', pick);
-            c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-        });
+            '<button type="button" class="film-pick" aria-pressed="false"><strong class="display film-name">' + t.name + '</strong><em>' + t.kick + '</em>' +
+            '<span class="tier-desc">' + t.desc + '</span></button>' +
+            '<details class="more film-incl"><summary>What\'s included <span class="film-n">' + t.items.length + '</span></summary><p class="tier-label">' + t.label + '</p>' +
+            '<ul class="checks">' + t.items.map((x) => '<li>' + x + '</li>').join('') + '</ul></details></div>').join('');
+        window.labPickCards(wrap, (c) => { S.tier = +c.dataset.tier; render(); });
     }
 
     function compute() {
@@ -58,7 +56,7 @@
     function render() {
         $$('[data-focus]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.focus === S.focus)));
         $$('[data-size]').forEach((b, k) => b.setAttribute('aria-pressed', String(k === S.size)));
-        $$('[data-tier]').forEach((c) => c.setAttribute('aria-pressed', String(+c.dataset.tier === S.tier)));
+        window.labSyncPicks($('#tier-picks'), (c) => +c.dataset.tier === S.tier);
         addons.forEach((a) => { a.el.checked = S.add.has(a.name); });
 
         const c = compute();
@@ -68,7 +66,9 @@
         $('#rc-size').textContent = sizeNow;
         $('#est-lines').innerHTML = c.lines.map((l) => '<li><span>' + l.label + '</span><span class="price">' + (l.from ? 'from ' : '') + money(l.price) + '</span></li>').join('');
         $('#est-total').textContent = c.t ? (c.from ? 'from ' : '') + money(c.total) : money(0);
-        $('#rc-incl').innerHTML = c.t ? '<p class="tier-label">' + c.t.label + '</p><ul class="checks">' + c.t.items.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : '';
+        // the recap keeps the list in a drawer too, so the price and Book button stay in view
+        const inclOpen = !!($('#rc-incl details') || {}).open;
+        $('#rc-incl').innerHTML = c.t ? '<details class="more"' + (inclOpen ? ' open' : '') + '><summary>What\'s included <span class="film-n">' + c.t.items.length + '</span></summary><p class="tier-label">' + c.t.label + '</p><ul class="checks">' + c.t.items.map((x) => '<li>' + x + '</li>').join('') + '</ul></details>' : '';
 
         const i = root.wz ? root.wz.index : 0;
         if (i === 0) root.wz && root.wz.setNext(!!S.focus);

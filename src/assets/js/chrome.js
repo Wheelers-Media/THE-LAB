@@ -448,4 +448,22 @@ window.labTrack = function (event, data) { try { window.fbq && window.fbq('track
         });
         window.labLandOnHash = function () { var h = hashNow(); if (h) land(h); };
     })();
+
+    // ── Drawers that open on wide screens ────────────────────────────────────
+    // <details data-open-wide> (and the footer's link groups, .site-fcol) start closed on phones, so the page shows more
+    // at a glance, and open from 768px up where there is room. The footer groups are plain columns on wide screens.
+    (function () {
+        var wide = matchMedia('(min-width:768px)');
+        function drawers() { return document.querySelectorAll('.site-fcol, details[data-open-wide]'); }
+        function sync() { drawers().forEach(function (d) { d.open = wide.matches; }); }
+        function init() {
+            sync();
+            document.querySelectorAll('.site-fcol > summary').forEach(function (s) {
+                s.addEventListener('click', function (e) { if (wide.matches) e.preventDefault(); });
+            });
+            if (wide.addEventListener) wide.addEventListener('change', sync);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+    })();
 })();
