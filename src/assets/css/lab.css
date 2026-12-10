@@ -427,7 +427,7 @@ footer p.uppercase { letter-spacing:.04em; }
 .wz[data-last] .wz-nav { position:static; background:none; }
 .films--3 { }
 .light-img { display:block; width:calc(100% + 36px); max-width:none; height:150px; object-fit:cover; margin:-22px -18px 14px; }
-.light-card .more { margin-bottom:10px; }
+.light-card .more { margin-bottom:4px; }
 .light-add { background:transparent; cursor:pointer; min-height:44px; display:inline-flex; align-items:center; margin-top:8px; padding:8px 16px; border:1px solid var(--line); font:700 13px 'Barlow',sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--text); }
 .light-card[data-on="true"] { border-color:var(--ice); box-shadow:inset 0 0 0 1px var(--ice); }
 .light-card[data-on="true"] .light-add { background:var(--ice); color:#000; border-color:var(--ice); }
@@ -1513,3 +1513,85 @@ html .site-drop { background:var(--ink); -webkit-backdrop-filter:none; backdrop-
 .gc-add { width:100%; min-height:52px; }
 .gc-how { margin-top:var(--sp-5,24px); }
 @media (max-width:600px) { .gc-options { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* ── Drawers: content folds away on phones so the choices, prices and buttons stay in view ── */
+/* Pick cards in the walkthroughs: the card is a real button plus a <details class="film-incl"> drawer (wizard.js opens the chosen one) */
+.film--drawer { padding:0; }
+.film-pick { display:block; width:100%; padding:20px 18px 12px; background:none; border:0; color:inherit; font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.film--drawer:has(.film-tag) .film-pick { padding-top:34px; }
+.film-pick:focus-visible { outline:2px solid #fff; outline-offset:-4px; }
+.film-pick .tier-desc { display:block; margin:0; color:#D5D8DD; }
+.film-pick em { margin-bottom:8px; }
+.film--drawer .film-tag { z-index:1; pointer-events:none; }
+.film-incl { margin:0 18px; }
+.film-incl summary, .rc-incl summary, .light-card .more summary { display:flex; align-items:center; gap:8px; min-height:48px; padding:0; font-size:13px; }
+.film-incl summary::after, .rc-incl summary::after, .light-card .more summary::after { margin-left:auto; transition:transform .2s var(--ease-out, ease-out); }
+.film-incl[open] summary::after, .rc-incl [open] summary::after, .light-card .more[open] summary::after { content:'+'; transform:rotate(45deg); }
+.film-incl .tier-label { margin:0 0 4px; }
+.film-incl .tier-desc { margin:0 0 8px; }
+.film-incl .checks { margin:0 0 16px; }
+.film-n { display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 7px; border-radius:11px; background:var(--line); color:var(--text); font-size:12px; letter-spacing:0; }
+.film.is-on { border-color:var(--ice); box-shadow:inset 0 0 0 1px var(--ice); }
+.rc-incl .more { margin:4px 0 12px; border-bottom:1px solid var(--line); }
+.rc-incl .checks { margin:0 0 14px; }
+.light-card .more .checks { margin:0 0 10px; }
+@media (prefers-reduced-motion:reduce) { .film-incl summary::after, .rc-incl summary::after, .light-card .more summary::after { transition:none; } }
+@media (max-width:767px) {
+    .films { gap:10px; }
+    .film:not(.light-card):not(.film--drawer) { padding:16px; }
+    .film-pick { padding:16px 16px 8px; }
+    .film--drawer:has(.film-tag) .film-pick { padding-top:30px; }
+    .film-incl { margin:0 16px; }
+    .films .film-name { font-size:1.75rem; }
+    .film em { margin:2px 0 6px; }
+    html .film .tier-desc { font-size:15px; line-height:1.45; margin:0; }
+    .light-img { height:120px; }
+}
+
+/* Reviews on the home and service pages: a sideways shelf on phones, so one swipe shows the next review instead of a long scroll */
+@media (max-width:767px) {
+    .rv-list { grid-auto-flow:column; grid-auto-columns:86%; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; margin-inline:-16px; padding:0 16px 4px; scroll-padding-inline:16px; }
+    .rv-list::-webkit-scrollbar { display:none; }
+    .rv-list > .rv-card { scroll-snap-align:start; }
+    .rv-hint { display:block; margin:-8px 0 0; font-size:13px; color:var(--mute); }
+    /* score panel: Google and Facebook side by side */
+    .rv-grid:not(.rv-grid--all) .rv-panel { grid-template-columns:1fr 1fr; gap:16px 12px; padding:20px 16px; }
+    .rv-grid:not(.rv-grid--all) .rv-panel > .rv-svc, .rv-grid:not(.rv-grid--all) .rv-panel > .rv-cta { grid-column:1 / -1; }
+    .rv-grid:not(.rv-grid--all) .rv-score + .rv-score:not(.rv-svc + .rv-score) { padding-top:0; border-top:0; padding-left:12px; border-left:1px solid var(--line); }
+    .rv-grid:not(.rv-grid--all) .rv-svc { padding-bottom:16px; }
+    .rv-grid:not(.rv-grid--all) .rv-num { font-size:2.75rem; }
+    .rv-grid:not(.rv-grid--all) .rv-stars--lg { font-size:15px; }
+    .rv-grid:not(.rv-grid--all) .rv-score-row { gap:6px; }
+    .rv-grid:not(.rv-grid--all) .rv-count { font-size:12px; }
+    .rv-grid:not(.rv-grid--all) .rv-svc-n { font-size:2.75rem; }
+}
+.rv-hint { display:none; }
+
+/* Footer link groups: one row each on phones (chrome.js opens them from 768px up) */
+.site-fcol summary { list-style:none; }
+.site-fcol summary::-webkit-details-marker { display:none; }
+@media (max-width:767px) {
+    .site-footer-grid { grid-template-columns:1fr; gap:0; }
+    .site-footer-brand { margin-bottom:24px; }
+    .site-fcol { border-top:1px solid var(--line); }
+    .site-fcol:last-of-type { border-bottom:1px solid var(--line); }
+    .site-fcol summary { display:flex; align-items:center; justify-content:space-between; min-height:56px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .site-fcol summary .site-footer-h { margin:0; font-size:1.15rem; }
+    .site-fcol summary::after { content:'+'; color:var(--text); font-size:24px; line-height:1; transition:transform .2s var(--ease-out, ease-out); }
+    .site-fcol[open] summary::after { transform:rotate(45deg); }
+    .site-fcol ul { padding-bottom:12px; }
+}
+@media (min-width:768px) { .site-fcol summary { cursor:default; pointer-events:none; } }
+@media (prefers-reduced-motion:reduce) { .site-fcol summary::after { transition:none; } }
+.rv-list:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+/* Boutique service spreads: the feature list folds into "What we do" on phones (open from 768px up) */
+.spread-more { margin:0 0 16px; border-bottom:1px solid var(--line); }
+.spread-more summary { display:flex; align-items:center; min-height:48px; padding:0; font-size:13px; }
+.spread-more summary::after { margin-left:auto; }
+.spread-more .checks { margin:0 0 12px; }
+@media (min-width:768px) { .spread-more { border:0; } .spread-more summary { display:none; } }
+
+/* Text us steps aside while a walkthrough's or form's Back/Next bar is on screen (chrome.js sets body.steps-on) */
+.te-fab { transition:opacity .2s var(--ease-out), translate .2s var(--ease-out), background-color .2s, scale 150ms ease-out; }
+body.steps-on .te-fab { opacity:0; translate:0 12px; pointer-events:none; }
+@media (prefers-reduced-motion:reduce) { body.steps-on .te-fab { translate:none; } }

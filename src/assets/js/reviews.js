@@ -237,6 +237,14 @@
         return panel;
     }
 
+    // On phones the review list is a sideways shelf (lab.css); keyboard users can scroll it once focused.
+    function shelf(list) {
+        list.setAttribute('role', 'region');
+        list.setAttribute('aria-label', 'Customer reviews, scroll sideways for more');
+        list.tabIndex = 0;
+        return list;
+    }
+
     // ── home block ────────────────────────────────────────
     function pick(d, n) {
         var withPhotos = d.reviews.filter(function (r) { return (r.images || []).length; });
@@ -261,7 +269,8 @@
         pick(d, 6).forEach(function (r) { list.appendChild(card(r, false)); });
         var grid = el('div', 'rv-grid');
         grid.appendChild(scores(d, true));
-        grid.appendChild(list);
+        grid.appendChild(shelf(list));
+        if (list.children.length > 1) grid.appendChild(el('p', 'rv-hint', 'Swipe for more reviews'));
         root.textContent = '';
         if (heading) root.appendChild(heading);
         root.appendChild(grid);
@@ -355,7 +364,8 @@
         shown.forEach(function (r) { list.appendChild(card(r, false)); });
         var grid = el('div', 'rv-grid');
         grid.appendChild(panel);
-        grid.appendChild(list);
+        grid.appendChild(shelf(list));
+        if (list.children.length > 1) grid.appendChild(el('p', 'rv-hint', 'Swipe for more reviews'));
         root.textContent = '';
         if (heading) root.appendChild(heading);
         root.appendChild(grid);

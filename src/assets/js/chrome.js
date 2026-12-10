@@ -215,29 +215,31 @@ window.labTrack = function (event, data) { try { window.fbq && window.fbq('track
         track.addEventListener('touchcancel', release, { passive: true });
     };
 
-    // Header-aware smooth scroll — use this everywhere instead of raw scrollIntoView so step changes
-    // always land below the sticky bar, never under it. Reads --header-h so it tracks resize automatically.
-    // Only scrolls if the element is obscured by the header or pushed too far down the screen.
-    // force (step changes in the booking forms): always bring the step's heading to the top, so the new options are in view
+    // Header-aware smooth scroll: use this everywhere instead of raw scrollIntoView so step changes land in the right place.
+    // Phones: the header slides away on the way down, so a step lands with its heading 12px from the top of the screen and the
+    // header is held away while the page moves (going Back would otherwise bring it back over the heading). Near the top of the
+    // page, on wide screens and with reduced motion the header stays, so the heading lands just below it.
+    // Without force it only moves when the element is hidden or far down the screen.
+    // force (step changes in walkthroughs and forms): always bring the step's heading to the top, so the new choices and Next are in view.
+    var headerHoldUntil = 0;
     window.labScrollTo = function (el, force) {
         if (!el) return;
         var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var phone = window.matchMedia('(max-width:767px)').matches;
+        var hdr = document.getElementById('site-header');
         var hdrH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 0;
-        var pad = hdrH + 16; // 16px breathing room (matches scroll-padding-top in CSS)
         var rect = el.getBoundingClientRect();
-        
-        // If it's already comfortably in view, don't force a jump
-        if (force ? Math.abs(rect.top - pad) < 8 : (rect.top >= pad && rect.top < window.innerHeight * 0.75)) {
-            return;
-        }
+        var away = phone && !calm && hdr && (rect.top + window.scrollY - 12) >= 120;
+        var pad = away ? 12 : hdrH + 16;
 
-        var top = rect.top + window.scrollY - pad;
-        if (calm || typeof window.scrollTo !== 'function') {
-            el.scrollIntoView({ block: 'start' });
-        } else {
-            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-        }
+        if (force ? Math.abs(rect.top - pad) < 8 : (rect.top >= pad && rect.top < window.innerHeight * 0.75)) return;
+
+        if (away) { headerHoldUntil = Date.now() + 1000; hdr.classList.add('is-away'); }
+        var top = Math.max(0, rect.top + window.scrollY - pad);
+        try { window.scrollTo({ top: top, behavior: calm ? 'instant' : 'smooth' }); }
+        catch (e) { window.scrollTo(0, top); }
     };
+    function headerHeld() { return Date.now() < headerHoldUntil; }
 
     document.addEventListener('DOMContentLoaded', function () {
         // keep --header-h equal to the sticky header's real height (it changes with screen size) so scrolls land below it
@@ -257,6 +259,7 @@ window.labTrack = function (event, data) { try { window.fbq && window.fbq('track
                 pending = false;
                 var y = window.scrollY, dy = y - lastY;
                 var menuOpen = document.getElementById('mob-menu') && !document.getElementById('mob-menu').hidden;
+                if (headerHeld() && y >= 120) { hdr.classList.add('is-away'); lastY = y; return; } // a step change is moving the page (labScrollTo)
                 var pinned = !phone.matches || calm.matches || y < 120 || menuOpen || hdr.contains(document.activeElement) || document.querySelector('.site-search.is-open');
                 if (pinned) hdr.classList.remove('is-away');
                 else if (dy > 6) hdr.classList.add('is-away');
@@ -447,5 +450,40 @@ window.labTrack = function (event, data) { try { window.fbq && window.fbq('track
             if (h && !document.getElementById(h) && target(h)) land(h);
         });
         window.labLandOnHash = function () { var h = hashNow(); if (h) land(h); };
+    })();
+
+    // ── Chat button steps aside for step buttons ─────────────────────────────
+    // While a walkthrough's or form's Back/Next bar is on screen, the floating Text us button fades out so it never sits on Next.
+    (function () {
+        function init() {
+            var bars = document.querySelectorAll('.wz-nav, .lf-nav, .db-nav-main');
+            if (!bars.length || !window.IntersectionObserver) return;
+            var seen = new Set();
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+                document.body.classList.toggle('steps-on', seen.size > 0);
+            });
+            bars.forEach(function (b) { io.observe(b); });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+    })();
+
+    // ── Drawers that open on wide screens ────────────────────────────────────
+    // <details data-open-wide> (and the footer's link groups, .site-fcol) start closed on phones, so the page shows more
+    // at a glance, and open from 768px up where there is room. The footer groups are plain columns on wide screens.
+    (function () {
+        var wide = matchMedia('(min-width:768px)');
+        function drawers() { return document.querySelectorAll('.site-fcol, details[data-open-wide]'); }
+        function sync() { drawers().forEach(function (d) { d.open = wide.matches; }); }
+        function init() {
+            sync();
+            document.querySelectorAll('.site-fcol > summary').forEach(function (s) {
+                s.addEventListener('click', function (e) { if (wide.matches) e.preventDefault(); });
+            });
+            if (wide.addEventListener) wide.addEventListener('change', sync);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
     })();
 })();

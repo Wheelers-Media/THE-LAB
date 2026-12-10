@@ -14,6 +14,33 @@
         } catch (e) { /* storage unavailable */ }
     };
 
+    // Pick cards with a drawer (<details class="film-incl">): the chosen card opens its drawer and the rest stay closed,
+    // so every option and the Next button fit on a phone screen. On wider screens every drawer starts open.
+    // A drawer the visitor opens or closes by hand stays that way until that card is picked again.
+    // Markup: .film > button.film-pick (the choice) + details.film-incl. onPick(card) runs for a tap anywhere on the card except the drawer's summary.
+    const wide = matchMedia('(min-width:768px)');
+    window.labPickCards = function (wrap, onPick) {
+        wrap.querySelectorAll('.film').forEach((c) => {
+            const d = c.querySelector('.film-incl');
+            c.addEventListener('click', (e) => { if (!e.target.closest('summary')) onPick(c); });
+            if (d) d.querySelector('summary').addEventListener('click', () => { d.dataset.user = d.open ? 'closed' : 'open'; });
+        });
+    };
+    window.labSyncPicks = function (wrap, isOn) {
+        wrap.querySelectorAll('.film').forEach((c) => {
+            const on = isOn(c);
+            const was = c.classList.contains('is-on');
+            c.classList.toggle('is-on', on);
+            const b = c.querySelector('.film-pick');
+            if (b) b.setAttribute('aria-pressed', String(on));
+            const d = c.querySelector('.film-incl');
+            if (!d) return;
+            if (on && !was) delete d.dataset.user;
+            const want = d.dataset.user ? d.dataset.user === 'open' : (on || wide.matches);
+            if (d.open !== want) d.open = want;
+        });
+    };
+
     document.querySelectorAll('[data-wz]').forEach((root) => {
         const steps = [...root.querySelectorAll('.wz-step')];
         const back = root.querySelector('[data-wz-back]');
@@ -39,8 +66,10 @@
             if (next) { next.hidden = i === steps.length - 1; next.disabled = false; }
             root.dispatchEvent(new CustomEvent('wz:enter', { detail: { index: i, step: steps[i] } }));
             if (byUser) {
-                root.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+                // land with the step's own heading at the top, so its choices and the Back/Next bar fill the screen
                 const h = steps[i].querySelector('.wz-h');
+                if (window.labScrollTo) window.labScrollTo(h || root, true);
+                else (h || root).scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
                 if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
             }
         }
@@ -48,6 +77,13 @@
         if (next) next.addEventListener('click', () => go(i + 1, true));
         if (back) back.addEventListener('click', () => go(i - 1, true));
         root.addEventListener('wz:goto', (e) => go(e.detail, true));
+        // links to the walkthrough ("Build your detail" in the hero) land on its title, not a header's height below it
+        if (root.id) document.querySelectorAll('a[href="#' + root.id + '"]').forEach((l) => l.addEventListener('click', (e) => {
+            if (!window.labScrollTo) return;
+            e.preventDefault();
+            history.replaceState(null, '', '#' + root.id);
+            window.labScrollTo(root.querySelector('.wz-head') || root, true);
+        }));
         root.wz = { go, get index() { return i; }, setNext(on) { if (next) next.disabled = !on; } };
         go(0, false);
     });
