@@ -979,7 +979,8 @@ function renderProducts() {
         let searchMatch = true;
         if (activeFilters.searchQuery) {
             const query = activeFilters.searchQuery.toLowerCase().trim();
-            const queryTokens = query.split(/\s+/).filter(t => t.length > 0);
+            // Dashes and punctuation on their own (a pasted "6.7L – Polar") say nothing; drop them.
+            const queryTokens = query.split(/\s+/).filter(t => /[a-z0-9]/i.test(t));
 
             // Detect if any query token is a vehicle-make keyword.
             // If so, that token must match the product's MAKE — not just appear anywhere.
