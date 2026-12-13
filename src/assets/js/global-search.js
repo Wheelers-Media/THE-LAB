@@ -17,7 +17,7 @@
         { title: 'SxS Services', desc: 'Side-by-side and ATV detailing, wrapping, and upgrade services.', url: '/boutique/sxs/', tags: ['sxs', 'side by side', 'atv', 'utv', 'polaris', 'can-am', 'boutique'] },
         { title: 'The Boutique', desc: 'All vehicle aesthetics and protection services - tinting, coatings, detailing, PPF, lighting.', url: '/boutique/', tags: ['boutique', 'service', 'booking', 'appointment'] },
         { title: 'EGR Delete Kits', desc: 'EGR delete block-off kits for Powerstroke, Cummins, and Duramax diesels.', url: '/store/catalog/?category=EGR', tags: ['egr', 'delete', 'kit', 'powerstroke', 'cummins', 'duramax', 'diesel', 'parts'] },
-        { title: 'Exhaust Systems', desc: 'Mandrel-bent stainless steel DPF-back and turbo-back exhaust systems.', url: '/store/catalog/?category=Exhaust', tags: ['exhaust', 'dpf', 'turbo', 'back', 'stainless', 'diesel', 'parts', 'polar'] },
+        { title: 'Exhaust Systems', desc: 'Mandrel-bent stainless steel DPF-back and turbo-back exhaust systems.', url: '/store/catalog/?category=Exhaust', tags: ['exhaust', 'dpf', 'turbo', 'back', 'stainless', 'diesel', 'parts'] },
         { title: 'CCV Solutions', desc: 'Crankcase ventilation upgrades and catch can systems for diesel trucks.', url: '/store/catalog/?category=CCV', tags: ['ccv', 'crankcase', 'catch can', 'vent', 'diesel', 'parts'] },
         { title: 'Custom Tuning', desc: 'EZ LYNK, HP Tuners, and AMDP platform-specific diesel tuning packages.', url: '/store/tuning/', tags: ['tuning', 'tune', 'ez lynk', 'hp tuners', 'amdp', 'diesel', 'power', 'efilive'] },
         { title: 'Bumpers & Accessories', desc: 'Gridiron steel bumpers, mud flaps, off-road lighting, and truck accessories.', url: '/store/catalog/?category=Accessories', tags: ['bumper', 'accessories', 'gridiron', 'mud flap', 'off-road', 'truck'] },
@@ -43,66 +43,81 @@
         nissan: 'Nissan', titan: 'Nissan',
     };
 
-    window.globalSearch = function (rawQuery) {
-        if (!rawQuery || !rawQuery.trim()) return;
-        const q = rawQuery.toLowerCase().trim();
-        const tokens = q.split(/\s+/);
+    // Words that say nothing about which page is meant ("diesel", years, "6.7L", dashes).
+    const FILLER = new Set(['diesel', 'kit', 'kits', 'part', 'parts', 'for', 'the', 'and', 'with', 'a', 'an', 'of', 'to', 'in', 'on', 'my', 'new', 'truck', 'trucks']);
+    const tokensOf = (q) => q.toLowerCase().split(/\s+/).map(t => t.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '')).filter(Boolean);
+    const meaningful = (t) => !FILLER.has(t) && !MAKE_KEYWORD_MAP[t] && /[a-z]/.test(t) && !/^\d/.test(t);
 
-        // Score site pages
-        const scored = SITE_PAGES.map(page => {
+    // Parts brands that start like a page word ("polar" / "polaris") must match whole.
+    const WHOLE_ONLY = new Set(['polar']);
+
+    // A token hits a page when it is one of the page's words or tags, a plural of one,
+    // or (while typing) the start of one.
+    function hits(page, token) {
+        const words = (page.title + ' ' + page.tags.join(' ')).toLowerCase().split(/[^a-z0-9-]+/).filter(Boolean);
+        return words.some(w => w === token || w + 's' === token || token + 's' === w ||
+            (token.length >= 3 && !WHOLE_ONLY.has(token) && w.startsWith(token)));
+    }
+
+    // A page is the answer only when every meaningful word of the query fits it.
+    // Anything else (a pasted product title, a part name) searches the parts catalog,
+    // so a product is never hidden behind a category the query only brushed against.
+    function rankPages(q) {
+        const words = tokensOf(q).filter(meaningful);
+        if (!words.length) return [];
+        return SITE_PAGES.map(page => {
+            if (!words.every(t => hits(page, t))) return null;
             let score = 0;
-            tokens.forEach(token => {
-                if (page.title.toLowerCase().includes(token)) score += 10;
-                if (page.desc.toLowerCase().includes(token)) score += 5;
-                if (page.tags.some(t => t.includes(token) || token.includes(t))) score += 8;
+            words.forEach(t => {
+                if (page.title.toLowerCase().includes(t)) score += 10;
+                if (page.desc.toLowerCase().includes(t)) score += 3;
             });
             return { ...page, score };
-        }).filter(p => p.score > 0).sort((a, b) => b.score - a.score);
+        }).filter(Boolean).sort((a, b) => b.score - a.score);
+    }
 
-        // Detect vehicle make keyword in query
-        let detectedMake = null;
-        for (const token of tokens) {
-            if (MAKE_KEYWORD_MAP[token]) { detectedMake = MAKE_KEYWORD_MAP[token]; break; }
-        }
+    function makeOf(q) {
+        for (const t of tokensOf(q)) if (MAKE_KEYWORD_MAP[t]) return MAKE_KEYWORD_MAP[t];
+        return null;
+    }
 
-        if (scored.length > 0) {
-            let bestUrl = scored[0].url;
+    function catalogSearchUrl(raw) {
+        const u = new URL('/store/catalog/', window.location.origin);
+        u.searchParams.set('search', raw.trim());
+        return u.pathname + u.search;
+    }
+
+    window.globalSearch = function (rawQuery) {
+        if (!rawQuery || !rawQuery.trim()) return;
+        const ranked = rankPages(rawQuery);
+        const detectedMake = makeOf(rawQuery);
+
+        if (ranked.length > 0) {
+            let bestUrl = ranked[0].url;
             if (detectedMake && (bestUrl.includes('/store/catalog/') || bestUrl.includes('/store/tuning/'))) {
                 const u = new URL(bestUrl, window.location.origin);
                 if (!u.searchParams.has('make')) u.searchParams.set('make', detectedMake);
-                u.searchParams.set('search', rawQuery.trim());
                 bestUrl = u.pathname + u.search;
             }
             window.location.href = bestUrl;
         } else {
-            const u = new URL('/store/catalog/', window.location.origin);
-            u.searchParams.set('search', rawQuery.trim());
-            if (detectedMake) u.searchParams.set('make', detectedMake);
-            window.location.href = u.pathname + u.search;
+            // The catalog's own search already reads make words ("powerstroke", "duramax").
+            window.location.href = catalogSearchUrl(rawQuery);
         }
     };
+
+    const escHtml = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
     window.renderSearchSuggestions = function (query) {
         const suggestEl = document.getElementById('global-search-suggestions');
         if (!suggestEl) return;
-        if (!query || query.length < 2) { suggestEl.innerHTML = ''; suggestEl.classList.add('hidden'); return; }
-        const q = query.toLowerCase();
-        const tokens = q.split(/\s+/);
-        const matches = SITE_PAGES.map(page => {
-            let score = 0;
-            tokens.forEach(token => {
-                if (page.title.toLowerCase().includes(token)) score += 10;
-                if (page.tags.some(t => t.includes(token) || token.includes(t))) score += 8;
-                if (page.desc.toLowerCase().includes(token)) score += 3;
-            });
-            return { ...page, score };
-        }).filter(p => p.score > 0).sort((a, b) => b.score - a.score).slice(0, 5);
-
-        if (matches.length === 0) { suggestEl.innerHTML = ''; suggestEl.classList.add('hidden'); return; }
+        if (!query || query.trim().length < 2) { suggestEl.innerHTML = ''; suggestEl.classList.add('hidden'); return; }
+        const matches = rankPages(query).slice(0, 4);
+        const parts = `<a href="${catalogSearchUrl(query)}" class="site-search-item" role="option"><b>Search parts for \u201c${escHtml(query.trim())}\u201d</b><span>Every part in the store that matches.</span></a>`;
         suggestEl.classList.remove('hidden');
         suggestEl.innerHTML = matches.map(m => `
             <a href="${m.url}" class="site-search-item" role="option"><b>${m.title}</b><span>${m.desc}</span></a>
-        `).join('');
+        `).join('') + parts;
     };
 
     let opener = null;
