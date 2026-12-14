@@ -1852,7 +1852,7 @@ function initPDP() {
                         <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                         <div>
                             <p class="text-white font-medium mb-1">Pick up at the shop: <span class="font-bold">10219 95 Ave, Fort St. John</span></p>
-                            <p class="text-zinc-400 text-[13px] mb-2">Choose pickup at checkout.</p>
+                            <p class="text-zinc-400 text-[13px] mb-2">Most parts are ordered in for you, so pickup carries the same freight charge as shipping. Choose "Pick up at THE LAB" at checkout and we call or text when it arrives.</p>
                             <a href="/contact/" class="text-[12px] text-zinc-400 underline hover:text-white transition-colors">View store information</a>
                         </div>
                     </div>
