@@ -368,13 +368,14 @@ window.initShopifyCatalog = async function () {
             images(first: 10) {
               edges { node { url altText } }
             }
-            variants(first: 10) {
+            variants(first: 100) {
               edges {
                 node {
                   id
                   title
                   price { amount currencyCode }
                   availableForSale
+                  selectedOptions { name value }
                 }
               }
             }
@@ -442,7 +443,8 @@ window.initShopifyCatalog = async function () {
                     id: v.node.id,
                     title: v.node.title,
                     price: parseFloat(v.node.price?.amount || 0),
-                    available: v.node.availableForSale
+                    available: v.node.availableForSale,
+                    options: v.node.selectedOptions || []
                 })),
                 image: node.images.edges[0]?.node?.url || "https://placehold.co/600x400/0D0D12/1E1E28?text=No+Image",
                 images: node.images.edges.map(e => e.node.url),
@@ -452,6 +454,8 @@ window.initShopifyCatalog = async function () {
                 features: [] // Shopify doesn't have a native features field
             });
         }
+
+        classified.forEach((p) => { Object.assign(p, choiceOf(p)); });
 
         // What the shop has sold and our editorial picks (src/assets/data/*.json). Failure just means no badges.
         const [sales, picks] = await Promise.all(['sales', 'picks'].map((n) => fetch('/assets/data/' + n + '.json').then((r) => r.json()).catch(() => ({}))));
@@ -482,6 +486,18 @@ window.initShopifyCatalog = async function () {
         window.storeCatalog = [];
     }
 };
+
+// ── Parts sold in several sizes or finishes ─────────────────────
+// needsChoice: the customer must pick before it can go in the cart, so cards link to the part page instead of adding
+// the first variant. fromPrice/fromVariantId: the cheapest one that can be bought; priceVaries: say "From".
+// Tunes have their own power level step. Bumpers take the finish in the Gridiron form.
+function choiceOf(p) {
+    const own = p.category === "Tuning & Electronics" || p.category === "Bumpers & Armor";
+    const live = p.variants.filter(v => v.available !== false && v.price > 0);
+    if (own || p.variants.length < 2 || !live.length) return { needsChoice: false };
+    const low = live.reduce((a, b) => (b.price < a.price ? b : a));
+    return { needsChoice: true, priceVaries: live.some(v => v.price !== low.price), fromPrice: low.price, fromVariantId: low.id };
+}
 
 // ── Build unique filter options from actual data ────────────────
 function buildFilterOptions(catalog) {

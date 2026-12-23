@@ -27,6 +27,12 @@ function saveCart() {
     updateCartUI();
 }
 
+// A part with its own page links there (Google can list it); a part added since the last deploy falls back to the shared product page
+function partPageUrl(p) {
+    const slug = window.LAB_PART_PAGES && window.LAB_PART_PAGES[p.id];
+    return slug ? `/store/parts/${slug}/` : `/store/product/?id=${encodeURIComponent(p.id)}`;
+}
+
 function addToCart(productId, quantity = 1, customAttributes = {}, variantOverride = null) {
     const product = window.storeCatalog.find(p => p.id === productId);
     if (!product) return;
@@ -223,9 +229,13 @@ function updateCartUI() {
                             <img src="${u.image}" alt="${u.name}">
                             <div>
                                 <h5>${u.name}</h5>
-                                <div class="cart-price" data-price-cad="${u.price}" data-variant-id="${u.variantId || ''}">$${u.price.toFixed(2)} CAD</div>
+                                ${u.priceVaries
+                                    ? `<div class="cart-price" data-price-from-cad="${u.fromPrice}" data-variant-id="${u.fromVariantId}">From $${u.fromPrice.toFixed(2)} CAD</div>`
+                                    : `<div class="cart-price" data-price-cad="${u.price}" data-variant-id="${u.variantId || ''}">$${u.price.toFixed(2)} CAD</div>`}
                             </div>
-                            <button onclick="addToCart('${u.id}')" class="cart-add">Add</button>
+                            ${u.needsChoice
+                                ? `<a href="${partPageUrl(u)}" class="cart-add cart-add--link" aria-label="Choose options for ${u.name.replace(/"/g, '&quot;')}">Choose</a>`
+                                : `<button onclick="addToCart('${u.id}')" class="cart-add">Add</button>`}
                         </div>
                     `).join('')}
                 </div>
@@ -1147,12 +1157,9 @@ function renderProducts() {
     }
 
     grid.innerHTML = filtered.map(p => {
-        // A part with its own page links there (Google can list it); a part added
-        // since the last deploy falls back to the shared product page
-        const partSlug = window.LAB_PART_PAGES && window.LAB_PART_PAGES[p.id];
-        let productUrl = partSlug ? `/store/parts/${partSlug}/` : `/store/product/?id=${encodeURIComponent(p.id)}`;
+        let productUrl = partPageUrl(p);
         if (activeVehicle) {
-            productUrl += `${partSlug ? '?' : '&'}vmake=${encodeURIComponent(activeVehicle.make)}&vengine=${encodeURIComponent(activeVehicle.engine)}&vyear=${activeVehicle.year}&vmodel=${encodeURIComponent(activeVehicle.model)}`;
+            productUrl += `${productUrl.includes('?') ? '&' : '?'}vmake=${encodeURIComponent(activeVehicle.make)}&vengine=${encodeURIComponent(activeVehicle.engine)}&vyear=${activeVehicle.year}&vmodel=${encodeURIComponent(activeVehicle.model)}`;
         }
         // Fitment badge for cards (compact)
         let cardFitment = '';
@@ -1177,7 +1184,9 @@ function renderProducts() {
                 <p class="pcard-fit">${p.makes.filter(m => m !== 'Universal').join(', ') || 'Universal Fit'}${p.engine !== 'Universal' ? ' • ' + p.engine : ''}</p>
                 <div class="pcard-foot">
                     <div>
-                        <span class="pcard-price" data-price-cad="${p.price}" data-variant-id="${p.variantId || ''}">$${p.price.toFixed(2)} CAD</span>
+                        ${p.priceVaries
+                            ? `<span class="pcard-price" data-price-from-cad="${p.fromPrice}" data-variant-id="${p.fromVariantId}">From $${p.fromPrice.toFixed(2)} CAD</span>`
+                            : `<span class="pcard-price" data-price-cad="${p.price}" data-variant-id="${p.variantId || ''}">$${p.price.toFixed(2)} CAD</span>`}
                         ${(() => { const s = window.labSaleFor && window.labSaleFor(p); return s ? `<p class="pcard-sale">${s.text}</p>` : ''; })()}
                         ${(() => {
                             if (p.price >= 50 && p.price <= 30000) {
@@ -1197,9 +1206,9 @@ function renderProducts() {
                         })()}
                         ${cardFitment ? `<div>${cardFitment}</div>` : ''}
                     </div>
-                    ${p.category === 'Tuning & Electronics'
-                        ? `<a href="${productUrl}" title="Configure Tune" class="pcard-act">
-                               <span class="pcard-act-txt">Configure</span>
+                    ${p.category === 'Tuning & Electronics' || p.needsChoice
+                        ? `<a href="${productUrl}" ${p.needsChoice ? `aria-label="Choose options for ${p.name.replace(/"/g, '&quot;')}"` : 'title="Configure Tune"'} class="pcard-act">
+                               <span class="pcard-act-txt">${p.needsChoice ? 'Choose' : 'Configure'}</span>
                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                            </a>`
                         : `<button onclick="addToCart('${p.id}')" class="pcard-act" aria-label="Add ${p.name.replace(/"/g, '&quot;')} to cart">
@@ -1336,6 +1345,14 @@ function initPDP() {
     const patchCable = needsGatewayCable && /ez[\s-]?lynk/.test(pTitleLower) ? window.storeCatalog.find(p => p.handle === PATCH_HANDLE) : null;
     const isGridiron = pTitleLower.includes('gridiron') || (product.vendor && product.vendor.toLowerCase().includes('gridiron'));
     
+    // Parts sold in several sizes or finishes: one group of buttons per Shopify option (merch keeps its own size picker)
+    const showOptions = product.needsChoice && product.category !== 'Merch';
+    const optionGroups = showOptions ? [...new Set(product.variants.flatMap(v => v.options.map(o => o.name)))].map(name => ({
+        name,
+        values: [...new Set(product.variants.flatMap(v => v.options.filter(o => o.name === name).map(o => o.value)))]
+    })) : [];
+    const escAttr = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
     // Hardware IDs for Auto-AddToCart
     const hwEZ_ID = 'gid://shopify/ProductVariant/42912460537950'; // EZ LYNK AutoAgent 3
     const hwHP_ID = 'gid://shopify/ProductVariant/42912449265758'; // Wait, let me just add MPVI4 logic directly if we have the ID, else we just add standard device
@@ -1404,10 +1421,12 @@ function initPDP() {
                         ${product.pick ? `<p class="pdp-pick"><b>${product.pick}.</b> ${product.pickWhy}</p>` : ''}
                     </div>
                     <div class="mb-6 lg:mb-8">
-                        <p class="text-2xl font-extrabold text-white" data-price-cad="${product.price}" data-variant-id="${product.variantId || ''}">$${product.price.toFixed(2)} CAD</p>
+                        ${showOptions && product.priceVaries
+                            ? `<p class="text-2xl font-extrabold text-white" data-price-from-cad="${product.fromPrice}" data-variant-id="${product.fromVariantId}">From $${product.fromPrice.toFixed(2)} CAD</p>`
+                            : `<p class="text-2xl font-extrabold text-white" data-price-cad="${product.price}" data-variant-id="${product.variantId || ''}">$${product.price.toFixed(2)} CAD</p>`}
                         ${(() => { const s = window.labSaleFor && window.labSaleFor(product); return s ? `<p class="pdp-sale">${s.text}. No code needed.</p>` : ''; })()}
                         <div id="pdp-affirm-container" class="flex items-center gap-2 mt-3 text-[13px] text-zinc-300 bg-[#1a1a24] border border-edge rounded-lg py-2 px-3 inline-flex ${product.price >= 50 && product.price <= 30000 ? '' : 'hidden'}">
-                            <span data-affirm-cad-total="${product.price}">${shopPayMessaging || 'Calculating...'}</span>
+                            <span data-affirm-cad-total="${showOptions ? product.fromPrice : product.price}">${shopPayMessaging || 'Calculating...'}</span>
                             <img src="/assets/affirm-logo.png" alt="Affirm" class="h-4 w-auto object-contain flex-shrink-0">
                         </div>
                     </div>
@@ -1433,6 +1452,30 @@ function initPDP() {
                         <p id="pdp-size-error" class="text-red-500 text-xs font-bold uppercase tracking-wider mt-3 hidden" role="alert">
                             Please select a size before adding to cart.
                         </p>
+                    </div>
+                    ` : ''}
+
+                    ${showOptions ? `
+                    <div class="bg-[#000000] border border-[#1E1E28] rounded-xl p-4 mb-6 pdp-opts" id="pdp-options-wrap">
+                        ${optionGroups.map((g, gi) => `
+                        <div class="pdp-opt-group" role="group" aria-labelledby="pdp-opt-${gi}">
+                            <p id="pdp-opt-${gi}" class="block text-xs font-bold text-zinc-400 uppercase tracking-widest mb-3">
+                                ${escAttr(g.name)} <span class="text-red-500 ml-1" aria-label="required">*</span>
+                            </p>
+                            <div class="grid grid-cols-2 gap-2">
+                                ${g.values.map(value => `
+                                <button type="button"
+                                    class="pdp-size-card pdp-opt-card min-h-[48px] rounded-lg border border-[#1E1E28] text-sm font-bold text-white transition-all hover:border-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white"
+                                    data-option="${escAttr(g.name)}"
+                                    data-value="${escAttr(value)}"
+                                    aria-pressed="false"
+                                    ${product.variants.some(v => v.available !== false && v.options.some(o => o.name === g.name && o.value === value)) ? '' : 'disabled'}
+                                    >${escAttr(value)}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        `).join('')}
+                        <p id="pdp-options-error" class="text-red-500 text-xs font-bold uppercase tracking-wider mt-3 hidden" role="alert"></p>
                     </div>
                     ` : ''}
 
@@ -2020,6 +2063,9 @@ function initPDP() {
         const priceEl = document.querySelector('#pdp-container .text-2xl.font-extrabold');
         if (priceEl) {
             priceEl.dataset.priceCad = total;
+            delete priceEl.dataset.priceFromCad;
+            // the US price is looked up by variant: name the chosen one, or none when add-ons are in the total
+            priceEl.dataset.variantId = total === basePrice ? ((selectedVariant && selectedVariant.id) || product.variantId || '') : '';
             priceEl.textContent = `$${total.toFixed(2)} CAD`;
             
             const affirmContainer = document.getElementById('pdp-affirm-container');
@@ -2486,6 +2532,10 @@ function initPDP() {
                 }
                 return;
             }
+            if (showOptions && !selectedVariant) {
+                showOptionsError();
+                return;
+            }
             const qtyInput = document.getElementById("pdp-qty-input");
             const qty = qtyInput ? (parseInt(qtyInput.value) || 1) : 1;
             addToCart(product.id, qty, customAttributes, selectedVariant);
@@ -2497,6 +2547,42 @@ function initPDP() {
         }
     });
 
+
+    // Size and finish picker for parts
+    const optionPicks = {};
+    const optionsError = document.getElementById('pdp-options-error');
+    const optionsWrap = document.getElementById('pdp-options-wrap');
+    function showOptionsError() {
+        const missing = optionGroups.filter(g => !optionPicks[g.name]);
+        optionsError.textContent = missing.length
+            ? 'Please choose: ' + missing.map(g => g.name.split('?')[0]).join(', ')
+            : 'That combination is not available. Please pick another.';
+        optionsError.classList.remove('hidden');
+        optionsWrap.style.borderColor = 'rgba(239,68,68,0.6)';
+        optionsWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function pickOption(card) {
+        optionsWrap.querySelectorAll('.pdp-opt-card').forEach(c => {
+            if (c.dataset.option === card.dataset.option) c.setAttribute('aria-pressed', String(c === card));
+        });
+        optionPicks[card.dataset.option] = card.dataset.value;
+        optionsError.classList.add('hidden');
+        optionsWrap.style.borderColor = '#1E1E28';
+        if (optionGroups.some(g => !optionPicks[g.name])) return;
+        const match = product.variants.find(v => v.available !== false && v.options.every(o => optionPicks[o.name] === o.value));
+        // "No" to an extra says nothing useful in the cart name
+        const label = match && (match.options.map(o => o.value).filter(v => v !== 'No').join(' / ') || match.title);
+        selectedVariant = match ? { id: match.id, price: match.price, title: label } : null;
+        if (match) updateTotalPrice();
+        else showOptionsError();
+    }
+    if (showOptions) {
+        optionsWrap.querySelectorAll('.pdp-opt-card').forEach(card => card.addEventListener('click', () => pickOption(card)));
+        // nothing to decide when an option has a single value
+        optionGroups.filter(g => g.values.length === 1).forEach(g => {
+            pickOption([...optionsWrap.querySelectorAll('.pdp-opt-card')].find(c => c.dataset.option === g.name));
+        });
+    }
 
     // Merchandise size selector
     if (product.category === 'Merch') {
