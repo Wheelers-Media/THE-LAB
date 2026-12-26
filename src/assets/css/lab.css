@@ -736,6 +736,7 @@ body:has(.wz-nav) a[aria-label^="Text us"] span:first-of-type { display:none; }
 .cart-go:hover { background:#1F55DB; }
 .cart-go:disabled { opacity:.4; cursor:not-allowed; background:var(--brand); }
 .cart-note { margin:12px 0 0; text-align:center; color:var(--mute); font-size:12px; }
+.cart-note a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
 
 /* ── Store: product page skin. Scoped to #pdp-container; the configurator markup and the selectors store.js uses stay as they are ── */
 .pdp-crumb { padding-top:24px; }
@@ -1331,6 +1332,10 @@ body:has(.pdp-sticky:not([hidden])) .te-fab { bottom:88px; }
 
 /* Shared FAQ accordion (service pages) */
 .faq-sec { padding-block:var(--sp-5); }
+.faq-sec > .lede { margin-block:var(--sp-4) var(--sp-5); }
+.faq-sec .two-col { row-gap:0; }
+.faq-sec .two-col p { margin:var(--sp-2) 0 var(--sp-5); max-width:var(--measure); }
+.faq-sec > p a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
 .faq-kick { margin:0 0 var(--sp-3); color:var(--mute); text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; }
 .faq { margin-top:var(--sp-5); border-top:1px solid var(--line); }
 .faq details { border-bottom:1px solid var(--line); }
