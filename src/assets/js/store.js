@@ -105,6 +105,7 @@ function initCart() {
                 <button onclick="handleCheckout()" class="cart-go">
                     Checkout Securely →
                 </button>
+                <p class="cart-note">Shipping and taxes are added at checkout. <a href="/shipping/">See shipping rates</a></p>
                 <p class="cart-note">Secure checkout via Shopify</p>
             </div>
         </div>
