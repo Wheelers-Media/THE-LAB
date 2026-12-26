@@ -596,7 +596,7 @@
             calRoute = route;
             const drop = route === 'detailing';
             el.innerHTML = `<div class="lf-done" role="status" tabindex="-1">
-            <p class="lf-done-h"><strong>Got it!</strong> Our team has your request.</p>
+            <p class="lf-done-h">${c.back ? `<strong>Welcome back${c.first ? `, ${esc(c.first)}` : ''}.</strong> Pick a time to finish booking your ${c.vehicle ? esc(c.vehicle) : 'vehicle'}.` : '<strong>Got it!</strong> Our team has your request.'}</p>
             ${c.est ? `<p class="lf-est-done">Your price: <strong>${esc(c.est.total)}</strong> (starting price).</p>` : ''}
             <p>${url ? `Pick ${drop ? 'your drop-off' : 'a'} time below. ` : ''}No deposit needed. You pay when you pick up your vehicle.</p>
             ${url && !prefilled ? `<p class="lf-note">Book under <strong>${esc(c.name)}</strong> and <strong>${esc(c.email)}</strong> (same as above) so we can match your time to your request.</p>` : ''}
@@ -646,7 +646,43 @@
         return '';
     }
 
+    // The follow-up email links to /contact/#finish=<token>: the customer already filled in the form and saw the price,
+    // so skip to the calendar. The CRM answers only while the booking is unfinished; anything else leaves the normal form.
+    const CRM_RESUME_URL = 'https://mxoqwwdpclfkoydfofug.supabase.co/functions/v1/booking_resume';
+    const finish = window.labFinish; // chrome.js reads it from the link
+    async function resume(el) {
+        const note = document.createElement('p');
+        note.className = 'lf-note';
+        note.setAttribute('role', 'status');
+        note.textContent = 'Opening your booking…';
+        el.before(note);
+        const land = () => { if (window.labScrollTo) window.labScrollTo(note); else note.scrollIntoView({ block: 'start' }); };
+        land();
+        try {
+            const r = await fetch(CRM_RESUME_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: finish }) });
+            if (!r.ok) throw new Error(r.status);
+            const b = await r.json();
+            if (b.state === 'booked') {
+                note.textContent = `You're already booked. Need to change your time? Call or text ${textDisplay}.`;
+                return;
+            }
+            note.remove();
+            done(el, b.route, {
+                intent: 'book', back: true, first: String(b.name).split(' ')[0], name: b.name, email: b.email, phone: b.phone,
+                est: b.price ? { total: b.price } : null, vehicle: b.vehicle,
+                notes: [b.service && `Service: ${b.service}`, b.vehicle && `Vehicle: ${b.vehicle}`, b.price && `Estimate (starting price): ${b.price}`].filter(Boolean).join('\n'),
+            });
+            if (window.labScrollTo) window.labScrollTo(el, true);
+        } catch (err) {
+            el.before(note);
+            note.textContent = `We couldn't open that booking. Fill in the form below, or call or text ${textDisplay}.`;
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('[data-intake]').forEach((el) => mount(el, el.dataset.intake));
+        document.querySelectorAll('[data-intake]').forEach((el) => {
+            mount(el, el.dataset.intake);
+            if (finish && el.dataset.intake === 'boutique') resume(el);
+        });
     });
 })();
