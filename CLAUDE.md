@@ -26,9 +26,12 @@ Luxx Automotive Boutique Inc., Fort St. John BC. Owners Eric and Christine Wheel
 - **Prices** live on the service pages (detailing, tinting, SxS, lighting) and in Shopify. `quote.js` and the walkthrough builders read the service pages. Never copy a price into code or into another page's copy.
 - Exception: the Gridiron page keeps static copies of the Shopify bumper prices (Base $2,549, Prerunner $2,949, Full Tube $3,749, winch $3,899/$4,299/$5,099, rear $2,599, custom colour +$600). Update it when Shopify changes.
 - Form option labels in `intake.js` must match the strings the builders pass to `window.labHandoff` exactly, or the pre-tick breaks.
+- **Vehicle sizes** live in `src/assets/js/vehicle-size.js` (year, make, model, and a seat question when a model came both ways). It decides the detailing size and tint package (vans have no tint package: they are priced per window, and the customer counts the side windows); never ask the customer to pick a size. To fix a vehicle, change its type letter there.
 - Every "Get a quote" or "Estimate" button must lead to something that delivers one: `/contact/?service=<name>#form` opens the quote tool with the service chosen. Do not add a button whose promise nothing fulfills.
 
 ## Booking flow
+Detailing and tint never take quote requests (Eric, 2026-12-26): the customer picks the vehicle, sees the price and books. Only lighting, tuning, bumpers and custom installs go out as quotes.
+
 Form (`intake.js`) -> Web3Forms email to the shop inbox -> confirmation with Cal.com embedded and pre-filled (`cal.com/the-lab/detailing-drop-off` for detailing, `cal.com/the-lab/eric-services` for everything else) -> the customer pays in full at pickup. There is no booking deposit (removed 2026-12 at the owners' request); do not reintroduce one or link the Shopify deposit product. Do not say Eric confirms the final price after seeing the vehicle. Shop number for Text Us and fallbacks: (250) 261-9502. GoHighLevel is fully removed; do not reintroduce it.
 
 ## Claims

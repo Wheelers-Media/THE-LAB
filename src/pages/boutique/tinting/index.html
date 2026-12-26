@@ -30,7 +30,7 @@
         }
         ::selection { background:#2A64F5; color:#fff; }
     </style>
-    <link rel="stylesheet" href="/assets/css/lab.css?v=b1fc574f">
+    <link rel="stylesheet" href="/assets/css/lab.css?v=a8fd45d4">
     <link rel="stylesheet" href="/assets/css/tailwind.css?v=a495163a">
     <script src="/assets/js/reviews.js?v=844ec4a8" defer></script>
     <script src="/assets/js/chrome.js?v=16cd472c"></script>
@@ -140,7 +140,7 @@
                 <p class="display page-h1">TINTED<br>DIFFERENT.</p>
                 <h1 id="svc-h1" class="cred">Window Tinting in Fort St. John, BC</h1>
                 <p class="lede">SunTek Carbon and Ceramic window film with a satisfaction guarantee, installed at our Fort St. John shop. Reduce heat, block UV, protect your interior - and look sharp doing it. We also tint SxS's.</p>
-                <div class="btns"><a class="btn btn-primary" href="#build">Build your tint</a><a class="btn btn-ghost" href="/contact/?service=Window%20Tinting&intent=quote#form">Get a quote</a></div>
+                <div class="btns"><a class="btn btn-primary" href="#build">Build your tint</a><a class="btn btn-ghost" href="/contact/?service=Window%20Tinting#form">See your price and book</a></div>
             </div>
         </section>
 
@@ -149,7 +149,7 @@
             <div class="wrap">
                 <header class="wz-head">
                     <h2 id="wz-h" class="display bay-title">Build your tint.</h2>
-                    <p class="wz-count" aria-live="polite">Step <b data-wz-n>1</b> of <span data-wz-total>4</span> &middot; <span data-wz-title></span></p>
+                    <p class="wz-count" aria-live="polite">Step <b data-wz-n>1</b> of <span data-wz-total>5</span> &middot; <span data-wz-title></span></p>
                 </header>
                 <div class="wz-bar" aria-hidden="true"><i data-wz-bar></i></div>
 
@@ -190,14 +190,15 @@
                     </details>
                 </div>
 
+                <div class="wz-step" data-title="Your vehicle" hidden>
+                    <h3 class="display wz-h">Your vehicle.</h3>
+                    <p class="wz-sub">Tell us what you drive and we set the right price.</p>
+                    <div id="veh-picker"></div>
+                </div>
+
                 <div class="wz-step" data-title="Tap your windows" hidden>
                     <h3 class="display wz-h">Tap your windows.</h3>
                     <p class="wz-sub">Select every window you want tinted. Front windows go as a pair.</p>
-                    <div class="seg seg--3" role="group" aria-label="Vehicle">
-                        <button type="button" data-veh="sedan" aria-pressed="false">Sedan</button>
-                        <button type="button" data-veh="truck" aria-pressed="true">Crew cab truck</button>
-                        <button type="button" data-veh="suv" aria-pressed="false">SUV</button>
-                    </div>
                     <svg class="bd-car" viewBox="0 0 300 580" role="group" aria-label="Vehicle window map. Tap a window to add it to your tint.">
                     <rect class="wheel" x="20" y="118" width="14" height="58" rx="5"/><rect class="wheel" x="266" y="118" width="14" height="58" rx="5"/>
                     <rect class="wheel" x="20" y="410" width="14" height="58" rx="5"/><rect class="wheel" x="266" y="410" width="14" height="58" rx="5"/>
@@ -221,6 +222,7 @@
                     <polygon class="win" data-id="rear" tabindex="0" role="button" aria-pressed="false" aria-label="Rear glass" points="92,456 208,456 226,502 74,502"><title>Rear glass</title></polygon>
                 </svg>
                     <p id="win-count" class="bd-help" aria-live="polite">Nothing selected yet</p>
+                    <div id="opt-van" class="est-opt" hidden><label for="van-glass">Side windows behind the front doors, both sides</label><select id="van-glass" class="lf-input lf-select"></select></div>
                     <div id="opt-brow" class="est-opt" hidden><span>Windshield brow</span><div class="seg seg--2" role="group" aria-label="Brow style"><button type="button" data-brow="1" aria-pressed="true">1-piece</button><button type="button" data-brow="2" aria-pressed="false">2-piece</button></div></div>
                     <div id="opt-roof" class="est-opt" hidden><span>Roof glass</span><div class="seg seg--2" role="group" aria-label="Roof glass type"><button type="button" data-roof="sunroof" aria-pressed="true">Sunroof</button><button type="button" data-roof="pano" aria-pressed="false">Panoramic</button></div></div>
                     <div class="bd-actions">
@@ -233,8 +235,8 @@
                     <h3 class="display wz-h">Here is your tint.</h3>
                     <ul class="recap"><li><span>Shade</span><b id="rc-shade"></b></li><li><span>Film</span><b id="rc-film"></b></li><li><span>Vehicle</span><b id="rc-veh"></b></li></ul>
                     <ul id="est-lines" class="est-lines"></ul>
-                    <p class="est-total"><span>Estimated total</span><strong id="est-total" class="display">$0 CAD</strong></p>
-                    <p class="fine">An estimate only. Prices may vary with vehicle and film condition.</p>
+                    <p class="est-total"><span>Your price</span><strong id="est-total" class="display">$0 CAD</strong></p>
+                    <p class="fine">Starting price. Old tint removal is extra. You pay when you pick up your vehicle.</p>
                     <div class="btns">
                         <a id="bd-book" class="btn btn-primary" href="/contact/?service=Window%20Tinting#form">Book this tint</a>
                         <button type="button" id="wz-restart" class="btn btn-ghost">Start over</button>
@@ -277,9 +279,9 @@
             <div class="wrap two-col">
                 <div>
                     <h2 id="eq-h" class="display bay-title">Equipment deserves<br>the same treatment.</h2>
-                    <p class="lede">We don't just tint trucks. From your Polaris or Can-Am to heavy duty excavators, tractors, and loaders, we'll protect you from glare and UV so you can work and play comfortably. Book your rig today.</p>
+                    <p class="lede">We don't just tint trucks. From your Polaris or Can-Am to heavy duty excavators, tractors, and loaders, we'll protect you from glare and UV so you can work and play comfortably. Tell us what you run and we'll price it.</p>
                     <p class="chips">Side-by-sides &middot; Excavators &middot; Tractors &middot; Loaders</p>
-                    <a class="btn btn-primary" href="/contact/#form">Book now</a>
+                    <a class="btn btn-primary" href="/contact/?service=Other%20%2F%20Custom%20Install#form">Request a price</a>
                 </div>
                 <div class="aside-call">
                     <h3 class="display addon-name">Questions? We're here.</h3>
@@ -312,8 +314,8 @@
             <h2 id="cl-h" class="display close-title">Ready to get<br>tinted?</h2>
             <p>Drop off your vehicle and let us handle the rest. We use SunTek Premium Films with a satisfaction guarantee.</p>
             <div class="btns">
-                <a class="btn btn-primary" href="/contact/?service=Window%20Tinting&amp;intent=book#form">See your price and book</a>
-                <a class="btn btn-ghost" href="/contact/?service=Window%20Tinting#form">Get an estimated price</a>
+                <a class="btn btn-primary" href="/contact/?service=Window%20Tinting#form">See your price and book</a>
+                <a class="btn btn-ghost" href="sms:+12502619502">Not sure? Text us</a>
             </div>
         </section>
     </main>
@@ -408,8 +410,9 @@
 
 
 <script src="/assets/js/text-eric.js?v=1fb3510f"></script>
-<script src="/assets/js/wizard.js?v=ffd1f882"></script>
-<script src="/assets/js/tint-builder.js?v=7bb2e818"></script>
+<script src="/assets/js/wizard.js?v=e88fee02"></script>
+<script src="/assets/js/vehicle-size.js?v=5e45e93b"></script>
+<script src="/assets/js/tint-builder.js?v=0a0aa120"></script>
 </body>
 </html>
 
