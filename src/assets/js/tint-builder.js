@@ -88,11 +88,13 @@
         w.after(t);
     });
 
-    const VEH = { sedan: 'Sedan', truck: 'Crew cab truck', suv: 'SUV' };
+    const VEH = { sedan: 'Sedan', truck: 'Crew cab truck', suv: 'SUV', van: 'Van' };
     // the vehicle sets the package price (vehicle-size.js)
     const veh = () => window.labVeh.get();
     const BASE = ['fl', 'fr', 'rl', 'rr', 'ql', 'qr', 'rear'];
-    const S = { film: 'ceramic', sel: new Set(), brow: '1', roof: 'sunroof' };
+    const S = { film: 'ceramic', sel: new Set(), brow: '1', roof: 'sunroof', vanGlass: '', vanFor: '' };
+    const SIDES = ['rl', 'rr', 'ql', 'qr']; // on a van these stand for every side window behind the front doors
+    const isVan = () => (veh() || {}).tint === 'van';
 
     const cur = () => 'CAD'; // Boutique services are priced and paid in CAD only
     const usd = (c) => (c || cur()) === 'USD';
@@ -104,6 +106,7 @@
 
     function compute() {
         const v = veh(), kind = v && v.tint;
+        if (kind === 'van' && S.vanFor !== v.label) { S.vanFor = v.label; S.vanGlass = v.glass; } // a different van starts the count again
         const P = PR[S.film], items = [];
         if (!v) return { v, items, lo: 0, hi: 0, from: false };
         const add = (key, n, label) => { const p = P[key]; if (p) items.push({ label, n, lo: p.lo * n, hi: p.hi * n, from: p.from }); };
@@ -112,9 +115,10 @@
             items.push({ label: 'Full package: all side + rear glass', n: 1, lo: p.lo, hi: p.hi, from: p.from });
         } else {
             if (S.sel.has('fl') || S.sel.has('fr')) add('front', 1, 'Front windows (pair)');
-            const sides = ['rl', 'rr'].filter((i) => S.sel.has(i)).length; if (sides) add('side', sides, 'Rear side window' + (sides > 1 ? 's' : ''));
-            const qs = ['ql', 'qr'].filter((i) => S.sel.has(i)).length; if (qs) add('quarter', qs, 'Quarter glass');
-            if (S.sel.has('rear')) add(kind === 'suv' ? 'rearLarge' : 'rear', 1, 'Rear glass');
+            if (kind === 'van') { if (S.sel.has('rl') && +S.vanGlass) add('side', +S.vanGlass, 'Side windows behind the front doors'); }
+            const sides = kind === 'van' ? 0 : ['rl', 'rr'].filter((i) => S.sel.has(i)).length; if (sides) add('side', sides, 'Rear side window' + (sides > 1 ? 's' : ''));
+            const qs = kind === 'van' ? 0 : ['ql', 'qr'].filter((i) => S.sel.has(i)).length; if (qs) add('quarter', qs, 'Quarter glass');
+            if (S.sel.has('rear')) add(kind === 'suv' || kind === 'van' ? 'rearLarge' : 'rear', 1, 'Rear glass');
         }
         if (S.sel.has('ws')) add('windshield', 1, 'Full windshield');
         if (S.sel.has('brow')) add(S.brow === '1' ? 'brow1' : 'brow2', 1, 'Windshield brow (' + S.brow + '-piece)');
@@ -127,6 +131,8 @@
     const filmText = () => (S.film === 'ceramic' ? 'Ceramic' : 'Carbon');
 
     function render() {
+        // moving from a car to a van: the four rear side shapes act as one
+        if (isVan() && SIDES.some((i) => S.sel.has(i))) SIDES.forEach((i) => S.sel.add(i));
         $$('.win', car).forEach((w) => w.setAttribute('aria-pressed', String(S.sel.has(w.dataset.id))));
         $$('[data-film]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.film === S.film)));
         $$('[data-brow]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.brow === S.brow)));
@@ -135,10 +141,16 @@
         $('#opt-roof').hidden = !S.sel.has('sun');
 
         const c = compute();
-        const count = c.items.length ? [...S.sel].filter((id) => id !== 'fr').length : 0;
-        $('#win-count').textContent = count ? count + (count === 1 ? ' window selected' : ' windows selected') : 'Nothing selected yet';
+        const askGlass = isVan() && S.sel.has('rl');
+        $('#opt-van').hidden = !askGlass;
+        if (askGlass) $('#van-glass').innerHTML = window.labVeh.glassOptions(S.vanGlass);
+        const counted = !askGlass || S.vanGlass !== '';
+        const count = !counted || !c.items.length ? 0 : isVan()
+            ? (S.sel.has('fl') ? 2 : 0) + (askGlass ? +S.vanGlass : 0) + ['ws', 'brow', 'sun', 'rear'].filter((id) => S.sel.has(id)).length
+            : [...S.sel].filter((id) => id !== 'fr').length;
+        $('#win-count').textContent = count ? count + (count === 1 ? ' window selected' : ' windows selected') : counted ? 'Nothing selected yet' : 'Count the side windows below';
         if (root.wz && root.wz.index === 2) root.wz.setNext(!!c.v);
-        if (root.wz && root.wz.index === 3) root.wz.setNext(c.items.length > 0);
+        if (root.wz && root.wz.index === 3) root.wz.setNext(c.items.length > 0 && counted);
 
         // step 5 recap + price
         $('#rc-shade').textContent = shadeText();
@@ -164,7 +176,7 @@
         if (S.sel.has('ws')) set.tint_addons.push('Full Windshield');
         if (!full) {
             if (S.sel.has('rl') || S.sel.has('rr')) set.tint_addons.push('Rear Side Windows');
-            if (S.sel.has('ql') || S.sel.has('qr')) set.tint_addons.push('Quarter Glass');
+            if (!isVan() && (S.sel.has('ql') || S.sel.has('qr'))) set.tint_addons.push('Quarter Glass');
             if (S.sel.has('rear')) set.tint_addons.push('Rear Glass Standard');
         }
         const est = c.items.length ? { total: rng(c.lo, c.hi, c.from, 'CAD'), lines: c.items.map((i) => ({ label: i.label + (i.n > 1 && i.label.indexOf('package') < 0 ? ' x' + i.n : ''), price: rng(i.lo, i.hi, i.from, 'CAD') })) } : null;
@@ -175,6 +187,9 @@
         if (id === 'fl' || id === 'fr') { // front windows are priced as a pair
             const on = !S.sel.has('fl');
             ['fl', 'fr'].forEach((i) => (on ? S.sel.add(i) : S.sel.delete(i)));
+        } else if (isVan() && SIDES.includes(id)) {
+            const on = !S.sel.has('rl');
+            SIDES.forEach((i) => (on ? S.sel.add(i) : S.sel.delete(i)));
         } else if (S.sel.has(id)) S.sel.delete(id); else S.sel.add(id);
         // the brow is a strip of the windshield: never charge for both
         if (S.sel.has('ws') && S.sel.has('brow')) S.sel.delete(id === 'ws' ? 'brow' : 'ws');
@@ -190,6 +205,7 @@
     });
     $$('[data-brow]').forEach((b) => b.addEventListener('click', () => { S.brow = b.dataset.brow; render(); }));
     $$('[data-roof]').forEach((b) => b.addEventListener('click', () => { S.roof = b.dataset.roof; render(); }));
+    $('#van-glass').addEventListener('change', (e) => { S.vanGlass = e.target.value; render(); });
     $('#bd-all').addEventListener('click', () => { BASE.forEach((i) => S.sel.add(i)); render(); });
     $('#bd-clear').addEventListener('click', () => { S.sel.clear(); render(); });
     $('#wz-restart').addEventListener('click', () => { S.sel.clear(); setShade(3); S.film = 'ceramic'; render(); root.dispatchEvent(new CustomEvent('wz:goto', { detail: 0 })); });

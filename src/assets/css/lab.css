@@ -1168,6 +1168,8 @@ main img { background-color:var(--panel); }
 .lab-page .veh-text { margin:10px 0 0; }
 .lab-page .veh-hint { margin:10px 0 0; }
 .veh-text a, .lf-note a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
+.lf-opts .lf-label[for="lq-van"] { margin-top:12px; }
+#lq-van { margin-bottom:12px; }
 .lf-carry { display:none; }
 .lf-tiles { display:grid; gap:10px; }
 .lf-tile { display:grid; gap:4px; text-align:left; min-height:76px; padding:16px 18px; background:var(--panel); border:1px solid var(--line); border-radius:0; color:var(--text); font:inherit; cursor:pointer; }

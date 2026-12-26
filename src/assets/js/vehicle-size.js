@@ -9,7 +9,9 @@
 //   s  SUV with 5 seats or fewer       -> detailing small, tint SUV
 //   m  SUV that came both ways         -> ask how many seats, tint SUV
 //   l  SUV with 7 or 8 seats           -> detailing large, tint SUV
-//   v  van or minivan                  -> detailing large, tint SUV
+//   v  minivan                         -> detailing large, tint by window (4 side windows behind the front doors)
+//   f  full-size or cargo van          -> detailing large, tint by window (the customer counts the side windows)
+// Vans have no tint package: glass runs from none behind the front doors to ten or more, so they are priced per window (Eric, 2026-12-26).
 //   x  side-by-side                    -> SxS tint pricing
 // Year ranges only trim the list and are read one year wider on each side; a model that is not listed can still be typed in.
 (function () {
@@ -21,13 +23,13 @@
         'BMW': '1 Series:c:2008-2013, 2 Series:c:2014-, 3 Series:c, 4 Series:c:2014-, 5 Series:c, 6 Series:c, 7 Series:c, 8 Series:c, i3:c:2014-2021, i4:c:2022-, i5:c:2024-, i7:c:2023-, i8:c:2014-2020, iX:s:2022-, iX3:s:2026-, M2:c:2016-, M3:c, M4:c:2015-, M5:c, M8:c:2020-, X1:s:2012-, X2:s:2018-, X3:s:2004-, X4:s:2015-2025, X5:m:2000-, X6:s:2008-, X7:l:2019-, XM:s:2023-, Z3:c:1996-2002, Z4:c:2003-',
         'Buick': 'Allure:c:2005-2010, Cascada:c:2016-2019, Century:c:-2005, Enclave:l:2008-, Encore:s:2013-2022, Encore GX:s:2020-, Envision:s:2016-, Envista:s:2024-, LaCrosse:c:2005-2019, LeSabre:c:-2005, Lucerne:c:2006-2011, Rainier:s:2004-2007, Regal:c, Rendezvous:m:2002-2007, Terraza:v:2005-2007, Verano:c:2012-2017',
         'Cadillac': 'ATS:c:2013-2019, CT4:c:2020-, CT5:c:2020-, CT6:c:2016-2020, CTS:c:2003-2019, DeVille:c:-2005, DTS:c:2006-2011, Eldorado:c:-2002, Escalade:l:1999-, Escalade ESV:l:2003-, Escalade EXT:t:2002-2013, Escalade IQ:l:2025-, Lyriq:s:2023-, Optiq:s:2025-, Seville:c:-2004, SRX:m:2004-2016, STS:c:2005-2011, Vistiq:l:2026-, XT4:s:2019-, XT5:s:2017-, XT6:l:2020-, XTS:c:2013-2019',
-        'Chevrolet': 'Astro:v:1985-2005, Avalanche:t:2002-2013, Aveo:c:2004-2011, Blazer:s, Blazer EV:s:2024-, Bolt EUV:s:2022-2023, Bolt EV:c:2017-, Camaro:c:-2024, Captiva Sport:s:2012-2015, Cavalier:c:-2005, City Express:v:2015-2018, Cobalt:c:2005-2010, Colorado:t:2004-, Corvette:c, Cruze:c:2011-2019, El Camino:c:-1987, Epica:c:2004-2006, Equinox:s:2005-, Equinox EV:s:2024-, Express:v:1996-, HHR:c:2006-2011, Impala:c, Lumina:c:1990-2001, Malibu:c, Monte Carlo:c:-2007, Optra:c:2004-2007, Orlando:l:2012-2014, S-10:t:1982-2004, Silverado 1500:t:1999-, Silverado 2500HD:t:1999-, Silverado 3500HD:t:1999-, Silverado 4500HD / 5500HD / 6500HD:t:2019-, Silverado EV:t:2024-, C/K Pickup:t:-2000, Sonic:c:2012-2020, Spark:c:2013-2022, SSR:t:2003-2006, Suburban:l, Tahoe:l:1995-, Tracker:s:1998-2004, TrailBlazer:s:2002-, TrailBlazer EXT:l:2002-2006, Traverse:l:2009-, Trax:s:2013-, Uplander:v:2005-2009, Venture:v:1997-2005, Volt:c:2011-2019',
+        'Chevrolet': 'Astro:f:1985-2005, Avalanche:t:2002-2013, Aveo:c:2004-2011, Blazer:s, Blazer EV:s:2024-, Bolt EUV:s:2022-2023, Bolt EV:c:2017-, Camaro:c:-2024, Captiva Sport:s:2012-2015, Cavalier:c:-2005, City Express:f:2015-2018, Cobalt:c:2005-2010, Colorado:t:2004-, Corvette:c, Cruze:c:2011-2019, El Camino:c:-1987, Epica:c:2004-2006, Equinox:s:2005-, Equinox EV:s:2024-, Express:f:1996-, HHR:c:2006-2011, Impala:c, Lumina:c:1990-2001, Malibu:c, Monte Carlo:c:-2007, Optra:c:2004-2007, Orlando:l:2012-2014, S-10:t:1982-2004, Silverado 1500:t:1999-, Silverado 2500HD:t:1999-, Silverado 3500HD:t:1999-, Silverado 4500HD / 5500HD / 6500HD:t:2019-, Silverado EV:t:2024-, C/K Pickup:t:-2000, Sonic:c:2012-2020, Spark:c:2013-2022, SSR:t:2003-2006, Suburban:l, Tahoe:l:1995-, Tracker:s:1998-2004, TrailBlazer:s:2002-, TrailBlazer EXT:l:2002-2006, Traverse:l:2009-, Trax:s:2013-, Uplander:v:2005-2009, Venture:v:1997-2005, Volt:c:2011-2019',
         'Chrysler': '200:c:2011-2017, 300:c:1999-2023, Aspen:l:2007-2009, Concorde:c:1993-2004, Crossfire:c:2004-2008, Grand Caravan:v:2021-, Intrepid:c:1993-2004, Pacifica:v:2017-, Pacifica (2004 to 2008):m:2004-2008, PT Cruiser:c:2001-2010, Sebring:c:1995-2010, Town & Country:v:1990-2016',
-        'Dodge': 'Avenger:c, Caliber:c:2007-2012, Caravan:v:-2007, Challenger:c:2008-2023, Charger:c:2006-, Dakota:t:1987-2011, Dart:c:2013-2016, Durango:m:1998-, Grand Caravan:v:-2020, Hornet:s:2023-2025, Intrepid:c:1993-2004, Journey:m:2009-2020, Magnum:c:2005-2008, Neon:c:1995-2005, Nitro:s:2007-2012, Power Wagon:t, Ram 1500:t:1994-2012, Ram 2500:t:1994-2012, Ram 3500:t:1994-2012, Ram Van:v:-2003, Ram W150 / D150:t:-1993, Ram W250 / D250:t:-1993, Ram W350 / D350:t:-1993, Sprinter:v:2003-2009, SX 2.0:c:2003-2005, Viper:c:1992-2017',
+        'Dodge': 'Avenger:c, Caliber:c:2007-2012, Caravan:v:-2007, Challenger:c:2008-2023, Charger:c:2006-, Dakota:t:1987-2011, Dart:c:2013-2016, Durango:m:1998-, Grand Caravan:v:-2020, Hornet:s:2023-2025, Intrepid:c:1993-2004, Journey:m:2009-2020, Magnum:c:2005-2008, Neon:c:1995-2005, Nitro:s:2007-2012, Power Wagon:t, Ram 1500:t:1994-2012, Ram 2500:t:1994-2012, Ram 3500:t:1994-2012, Ram Van:f:-2003, Ram W150 / D150:t:-1993, Ram W250 / D250:t:-1993, Ram W350 / D350:t:-1993, Sprinter:f:2003-2009, SX 2.0:c:2003-2005, Viper:c:1992-2017',
         'Fiat': '124 Spider:c:2017-2020, 500:c:2012-, 500L:c:2014-2020, 500X:s:2016-2023',
-        'Ford': 'Aerostar:v:1986-1997, Aspire:c:1994-1997, Bronco:s, Bronco Sport:s:2021-, C-Max:c:2013-2018, Contour:c:1995-2000, Crown Victoria:c:-2011, E-150:v, E-250:v, E-350:v, E-450:v, EcoSport:s:2018-2022, Edge:s:2007-2024, Escape:s:2001-, Escort:c:-2003, Excursion:l:2000-2005, Expedition:l:1997-, Expedition MAX / EL:l:2007-, Explorer:m:1991-, Explorer Sport Trac:t:2001-2010, F-150:t, F-150 Lightning:t:2022-, F-250 Super Duty:t, F-350 Super Duty:t, F-450 Super Duty:t, F-550 Super Duty:t, F-600 Super Duty:t:2020-, Fiesta:c:2011-2019, Five Hundred:c:2005-2007, Flex:m:2009-2019, Focus:c:2000-2018, Freestar:v:2004-2007, Freestyle:m:2005-2007, Fusion:c:2006-2020, GT:c, Maverick:t:2022-, Mustang:c, Mustang Mach-E:s:2021-, Ranger:t, Taurus:c:1986-2019, Taurus X:m:2008-2009, Thunderbird:c:-2005, Transit:v:2015-, Transit Connect:v:2010-2023, Windstar:v:1995-2003',
+        'Ford': 'Aerostar:v:1986-1997, Aspire:c:1994-1997, Bronco:s, Bronco Sport:s:2021-, C-Max:c:2013-2018, Contour:c:1995-2000, Crown Victoria:c:-2011, E-150:f, E-250:f, E-350:f, E-450:f, EcoSport:s:2018-2022, Edge:s:2007-2024, Escape:s:2001-, Escort:c:-2003, Excursion:l:2000-2005, Expedition:l:1997-, Expedition MAX / EL:l:2007-, Explorer:m:1991-, Explorer Sport Trac:t:2001-2010, F-150:t, F-150 Lightning:t:2022-, F-250 Super Duty:t, F-350 Super Duty:t, F-450 Super Duty:t, F-550 Super Duty:t, F-600 Super Duty:t:2020-, Fiesta:c:2011-2019, Five Hundred:c:2005-2007, Flex:m:2009-2019, Focus:c:2000-2018, Freestar:v:2004-2007, Freestyle:m:2005-2007, Fusion:c:2006-2020, GT:c, Maverick:t:2022-, Mustang:c, Mustang Mach-E:s:2021-, Ranger:t, Taurus:c:1986-2019, Taurus X:m:2008-2009, Thunderbird:c:-2005, Transit:f:2015-, Transit Connect:f:2010-2023, Windstar:v:1995-2003',
         'Genesis': 'G70:c:2019-, G80:c:2017-, G90:c:2017-, GV60:s:2023-, GV70:s:2022-, GV80:m:2021-',
-        'GMC': 'Acadia:m:2007-, Canyon:t:2004-, Envoy:s:1998-2009, Envoy XL:l:2002-2006, Hummer EV Pickup:t:2022-, Hummer EV SUV:s:2024-, Jimmy:s:-2005, Safari:v:1985-2005, Savana:v:1996-, Sierra 1500:t, Sierra 2500HD:t, Sierra 3500HD:t, Sierra EV:t:2024-, Sonoma:t:1991-2004, Suburban:l:-1999, Terrain:s:2010-, Yukon:l:1992-, Yukon XL:l:2000-',
+        'GMC': 'Acadia:m:2007-, Canyon:t:2004-, Envoy:s:1998-2009, Envoy XL:l:2002-2006, Hummer EV Pickup:t:2022-, Hummer EV SUV:s:2024-, Jimmy:s:-2005, Safari:f:1985-2005, Savana:f:1996-, Sierra 1500:t, Sierra 2500HD:t, Sierra 3500HD:t, Sierra EV:t:2024-, Sonoma:t:1991-2004, Suburban:l:-1999, Terrain:s:2010-, Yukon:l:1992-, Yukon XL:l:2000-',
         'Honda': 'Accord:c, Accord Crosstour:c:2010-2015, Civic:c, Clarity:c:2017-2021, CR-V:m:1997-, CR-Z:c:2011-2016, Del Sol:c:1993-1997, Element:s:2003-2011, Fit:c:2007-2020, HR-V:s:2016-, Insight:c, Odyssey:v:1995-, Passport:s, Pilot:l:2003-, Prelude:c, Prologue:s:2024-, Ridgeline:t:2006-, S2000:c:2000-2009',
         'Hummer': 'H1:t:-2006, H2:m:2003-2009, H2 SUT:t:2005-2009, H3:s:2006-2010, H3T:t:2009-2010',
         'Hyundai': 'Accent:c:1995-2022, Azera:c:2006-2017, Elantra:c:1992-, Elantra GT:c:2013-2020, Entourage:v:2007-2009, Equus:c:2011-2016, Genesis:c:2009-2016, Genesis Coupe:c:2010-2016, Ioniq:c:2017-2022, Ioniq 5:s:2022-, Ioniq 6:c:2023-, Ioniq 9:l:2026-, Kona:s:2018-, Nexo:s:2019-, Palisade:l:2020-, Santa Cruz:t:2022-, Santa Fe:m:2001-, Santa Fe Sport:s:2013-2018, Santa Fe XL:l:2013-2019, Sonata:c:1989-, Tiburon:c:1997-2008, Tucson:s:2005-, Veloster:c:2012-2022, Venue:s:2020-, Veracruz:l:2007-2012',
@@ -41,17 +43,17 @@
         'Lincoln': 'Aviator:l:2003-, Continental:c, Corsair:s:2020-, LS:c:2000-2006, Mark LT:t:2006-2008, MKC:s:2015-2019, MKS:c:2009-2016, MKT:l:2010-2019, MKX:s:2007-2018, MKZ:c:2006-2020, Nautilus:s:2019-, Navigator:l:1998-, Navigator L:l:2007-, Town Car:c:-2011, Zephyr:c:2006-2006',
         'Maserati': 'Ghibli:c:2014-2024, GranTurismo:c:2008-, Grecale:s:2023-, Levante:s:2017-2024, Quattroporte:c:2004-2024',
         'Mazda': '2:c:2011-2014, 3:c:2004-, 5:m:2006-2017, 6:c:2003-2021, 626:c:-2002, B-Series:t:-2010, CX-3:s:2016-2022, CX-30:s:2020-, CX-5:s:2013-, CX-50:s:2023-, CX-7:s:2007-2012, CX-70:s:2025-, CX-9:l:2007-2023, CX-90:m:2024-, MPV:v:1989-2006, MX-30:s:2022-2023, MX-5 Miata:c:1990-, Protege:c:1990-2003, RX-7:c:-1995, RX-8:c:2004-2011, Tribute:s:2001-2011',
-        'Mercedes-Benz': 'A-Class:c:2019-, AMG GT:c:2016-, B-Class:c:2006-2019, C-Class:c:1994-, CLA:c:2014-, CLE:c:2024-, CLK:c:1998-2009, CLS:c:2006-2023, E-Class:c, EQB:m:2022-, EQE Sedan:c:2023-, EQE SUV:s:2023-, EQS Sedan:c:2022-, EQS SUV:m:2023-, G-Class:s:2002-, GL-Class:l:2007-2016, GLA:s:2015-, GLB:m:2020-, GLC:s:2016-, GLE:m:2016-, GLK:s:2010-2015, GLS:l:2017-, M-Class / ML:m:1998-2015, Metris:v:2016-2023, R-Class:m:2006-2013, S-Class:c, SL:c, SLK / SLC:c:1998-2020, Sprinter:v:2010-',
+        'Mercedes-Benz': 'A-Class:c:2019-, AMG GT:c:2016-, B-Class:c:2006-2019, C-Class:c:1994-, CLA:c:2014-, CLE:c:2024-, CLK:c:1998-2009, CLS:c:2006-2023, E-Class:c, EQB:m:2022-, EQE Sedan:c:2023-, EQE SUV:s:2023-, EQS Sedan:c:2022-, EQS SUV:m:2023-, G-Class:s:2002-, GL-Class:l:2007-2016, GLA:s:2015-, GLB:m:2020-, GLC:s:2016-, GLE:m:2016-, GLK:s:2010-2015, GLS:l:2017-, M-Class / ML:m:1998-2015, Metris:f:2016-2023, R-Class:m:2006-2013, S-Class:c, SL:c, SLK / SLC:c:1998-2020, Sprinter:f:2010-',
         'Mercury': 'Cougar:c:-2002, Grand Marquis:c:-2011, Mariner:s:2005-2011, Milan:c:2006-2011, Mountaineer:m:1997-2010, Sable:c:-2009, Villager:v:1993-2002',
         'MINI': 'Clubman:c:2008-2024, Convertible:c:2005-, Cooper:c:2002-, Countryman:s:2011-, Coupe / Roadster:c:2012-2015, Paceman:s:2013-2016',
         'Mitsubishi': 'Eclipse:c:1990-2012, Eclipse Cross:s:2018-, Endeavor:s:2004-2011, Galant:c:-2012, i-MiEV:c:2012-2017, Lancer:c:2002-2017, Mirage:c, Montero:m:-2006, Outlander:m:2003-, RVR:s:2011-',
-        'Nissan': '350Z:c:2003-2009, 370Z:c:2009-2020, Altima:c:1993-, Ariya:s:2023-, Armada:l:2004-, Cube:c:2009-2014, Frontier:t:1998-, GT-R:c:2009-2024, Hardbody Pickup:t:-1997, Juke:s:2011-2017, Kicks:s:2018-, Leaf:c:2011-, Maxima:c:-2023, Micra:c:2015-2019, Murano:s:2003-, NV200:v:2013-2021, NV1500 / NV2500 / NV3500:v:2012-2021, Pathfinder:m:1987-, Qashqai:s:2017-2023, Quest:v:1993-2017, Rogue:m:2008-, Sentra:c, Titan:t:2004-2024, Titan XD:t:2016-2024, Versa:c:2007-, X-Trail:s:2005-2006, Xterra:s:2000-2015, Z:c:2023-, 240SX / 300ZX:c:-1998',
+        'Nissan': '350Z:c:2003-2009, 370Z:c:2009-2020, Altima:c:1993-, Ariya:s:2023-, Armada:l:2004-, Cube:c:2009-2014, Frontier:t:1998-, GT-R:c:2009-2024, Hardbody Pickup:t:-1997, Juke:s:2011-2017, Kicks:s:2018-, Leaf:c:2011-, Maxima:c:-2023, Micra:c:2015-2019, Murano:s:2003-, NV200:f:2013-2021, NV1500 / NV2500 / NV3500:f:2012-2021, Pathfinder:m:1987-, Qashqai:s:2017-2023, Quest:v:1993-2017, Rogue:m:2008-, Sentra:c, Titan:t:2004-2024, Titan XD:t:2016-2024, Versa:c:2007-, X-Trail:s:2005-2006, Xterra:s:2000-2015, Z:c:2023-, 240SX / 300ZX:c:-1998',
         'Oldsmobile': 'Alero:c:1999-2004, Bravada:s:1991-2004, Cutlass:c:-1999, Intrigue:c:1998-2002, Silhouette:v:1990-2004',
         'Plymouth': 'Breeze:c:1996-2000, Neon:c:1995-2001, Voyager / Grand Voyager:v:-2000',
         'Polestar': '1:c:2020-2021, 2:c:2021-, 3:s:2024-, 4:s:2025-',
         'Pontiac': 'Aztek:s:2001-2005, Bonneville:c:-2005, Firebird / Trans Am:c:-2002, G3 / Wave:c:2005-2010, G5 / Pursuit:c:2005-2010, G6:c:2005-2010, G8:c:2008-2009, Grand Am:c:-2005, Grand Prix:c:-2008, Montana:v:1999-2009, Solstice:c:2006-2009, Sunfire:c:1995-2005, Torrent:s:2006-2009, Vibe:c:2003-2010',
         'Porsche': '718 Boxster / Cayman:c:1997-, 911:c, 944 / 968:c:-1995, Cayenne:s:2003-, Macan:s:2015-, Panamera:c:2010-, Taycan:c:2020-',
-        'Ram': '1500:t:2010-, 1500 Classic:t:2019-2024, 2500:t:2010-, 3500:t:2010-, 4500:t:2010-, 5500:t:2010-, C/V Cargo Van:v:2012-2015, ProMaster:v:2014-, ProMaster City:v:2015-2022',
+        'Ram': '1500:t:2010-, 1500 Classic:t:2019-2024, 2500:t:2010-, 3500:t:2010-, 4500:t:2010-, 5500:t:2010-, C/V Cargo Van:f:2012-2015, ProMaster:f:2014-, ProMaster City:f:2015-2022',
         'Rivian': 'R1S:l:2022-, R1T:t:2022-, R2:s:2026-',
         'Saab': '9-3:c:1999-2011, 9-5:c:1999-2011, 9-7X:s:2005-2009',
         'Saturn': 'Astra:c:2008-2009, Aura:c:2007-2009, Ion:c:2003-2007, L-Series:c:2000-2005, Outlook:l:2007-2010, Relay:v:2005-2007, S-Series:c:1991-2002, Sky:c:2007-2009, Vue:s:2002-2010',
@@ -61,7 +63,7 @@
         'Suzuki': 'Aerio:c:2002-2007, Equator:t:2009-2012, Grand Vitara:s:1999-2013, Kizashi:c:2010-2013, Samurai:s:1985-1995, Sidekick / Vitara:s:1989-2004, Swift:c, SX4:c:2007-2013, XL-7:m:1999-2009',
         'Tesla': 'Cybertruck:t:2024-, Model 3:c:2017-, Model S:c:2012-, Model X:m:2016-, Model Y:m:2020-, Roadster:c:2008-2012',
         'Toyota': '4Runner:m, 86 / GR86:c:2017-, Avalon:c:1995-2022, bZ4X / bZ:s:2023-, C-HR:s:2018-, Camry:c, Camry Solara:c:1999-2008, Celica:c:-2005, Corolla:c, Corolla Cross:s:2022-, Corolla Hatchback / iM:c:2016-, Crown:c:2023-, Crown Signia:s:2025-, Echo:c:2000-2005, FJ Cruiser:s:2007-2014, GR Corolla:c:2023-, Grand Highlander:l:2024-, Highlander:m:2001-, Land Cruiser:s:2024-, Land Cruiser (before 2022):m:-2021, Matrix:c:2003-2014, Mirai:c:2016-, MR2:c:-2005, Pickup:t:-1995, Previa:v:1991-1997, Prius:c:2001-, Prius c:c:2012-2019, Prius v:c:2012-2017, RAV4:m:1996-, Sequoia:l:2001-, Sienna:v:1998-, Supra:c, T100:t:1993-1998, Tacoma:t:1995-, Tercel:c:-1999, Tundra:t:2000-, Venza:s:2009-, Yaris:c:2006-2020',
-        'Volkswagen': 'Arteon:c:2019-2024, Atlas:m:2018-, Atlas Cross Sport:s:2020-, Beetle:c, Cabrio:c:-2002, CC:c:2009-2017, Eos:c:2007-2016, Eurovan:v:1992-2003, Golf:c, Golf Alltrack:c:2017-2019, Golf R:c:2012-, Golf SportWagen:c:2015-2019, GTI:c, ID.4:s:2021-, ID. Buzz:v:2024-, Jetta:c, Passat:c, Phaeton:c:2004-2006, Rabbit:c, Routan:v:2009-2014, Taos:s:2022-, Tiguan:m:2009-, Touareg:s:2004-2017',
+        'Volkswagen': 'Arteon:c:2019-2024, Atlas:m:2018-, Atlas Cross Sport:s:2020-, Beetle:c, Cabrio:c:-2002, CC:c:2009-2017, Eos:c:2007-2016, Eurovan:f:1992-2003, Golf:c, Golf Alltrack:c:2017-2019, Golf R:c:2012-, Golf SportWagen:c:2015-2019, GTI:c, ID.4:s:2021-, ID. Buzz:v:2024-, Jetta:c, Passat:c, Phaeton:c:2004-2006, Rabbit:c, Routan:v:2009-2014, Taos:s:2022-, Tiguan:m:2009-, Touareg:s:2004-2017',
         'Volvo': 'C30:c:2007-2013, C40:s:2022-2025, C70:c:1998-2013, EX30:s:2025-, EX90:m:2025-, S40:c:2000-2011, S60:c:2001-, S70 / 850:c:1993-2000, S80:c:1999-2016, S90:c:2017-, V50:c:2005-2011, V60:c:2015-, V70:c:1998-2010, V90:c:2017-, XC40:s:2019-, XC60:s:2010-, XC70:c:2003-2016, XC90:m:2003-',
     };
     // side-by-sides are priced for tint only
@@ -82,7 +84,7 @@
     const OTHER = 'Not listed';
     const NOW = new Date().getFullYear();
     const FIRST = 1950;
-    const KIND = { c: 'car', t: 'truck', s: 'suv', m: 'suv', l: 'suv', v: 'van', x: 'sxs' };
+    const KIND = { c: 'car', t: 'truck', s: 'suv', m: 'suv', l: 'suv', v: 'van', f: 'van', x: 'sxs' };
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     const key = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -116,13 +118,14 @@
         if (!make || !model || !type) return null;
         if (type === 'x' ? mode === 'no' : mode === 'only') return null;
         if (type === 'm' && !S.seats) return null;
-        const large = type === 'l' || type === 'v' || (type === 'm' && S.seats === '7');
+        const large = type === 'l' || type === 'v' || type === 'f' || (type === 'm' && S.seats === '7');
         const kind = KIND[type];
         return {
             year: S.year, make, model, kind,
             label: [S.year, make, model].join(' '),
             size: large ? 1 : 0, // detailing price column: 0 small, 1 large
-            tint: kind === 'car' ? 'sedan' : kind === 'truck' ? 'truck' : kind === 'sxs' ? 'sxs' : 'suv', // tint package
+            tint: kind === 'car' ? 'sedan' : kind === 'truck' ? 'truck' : kind === 'sxs' ? 'sxs' : kind === 'van' ? 'van' : 'suv', // tint package; a van has none
+            glass: type === 'v' ? '4' : '', // side windows behind the front doors, when every one of these has the same number
             text: kind === 'sxs' ? 'Side-by-side' : kind === 'car' ? 'Car' : kind === 'truck' ? 'Truck' : kind === 'van' ? 'Van' : 'SUV, ' + (large ? '7 or 8 seats' : '5 or 6 seats'),
         };
     }
@@ -155,7 +158,7 @@
             else { out.model = OTHER; out.typedModel = String(v.model).trim(); }
         }
         if (v.seats) out.seats = String(v.seats);
-        if (v.type && 'ctmv'.includes(v.type)) out.type = v.type;
+        if (v.type && 'ctmf'.includes(v.type)) out.type = v.type;
         return out;
     }
 
@@ -196,7 +199,7 @@
                 + pick('make', 'Make', select('make', makes, !S.year), 1)
                 + (S.make === OTHER ? pick('typedMake', 'Type the make', input('typedMake', S.typedMake, 'e.g. Freightliner')) : pick('model', 'Model', select('model', opts(models, S.model, S.make ? 'Model' : 'Pick the make first'), !S.make)))
                 + (typing() ? pick('typedModel', 'Type the model', input('typedModel', S.typedModel, 'e.g. Cascadia')) : '')
-                + (askType ? '<div class="veh-f"><p class="lf-label">What kind of vehicle is it?</p>' + seg('type', mode === 'only' ? [['x', 'Side-by-side']] : [['c', 'Car'], ['t', 'Truck'], ['m', 'SUV'], ['v', 'Van']].concat(mode === 'yes' ? [['x', 'Side-by-side']] : []), ty) + '</div>' : '')
+                + (askType ? '<div class="veh-f"><p class="lf-label">What kind of vehicle is it?</p>' + seg('type', mode === 'only' ? [['x', 'Side-by-side']] : [['c', 'Car'], ['t', 'Truck'], ['m', 'SUV'], ['f', 'Van']].concat(mode === 'yes' ? [['x', 'Side-by-side']] : []), ty) + '</div>' : '')
                 + (asksSeats() ? '<div class="veh-f"><p class="lf-label">How many seats does it have?</p>' + seg('seats', [['5', '5 or 6'], ['7', '7 or 8']], S.seats) + '</div>' : '')
                 + '</div><p class="veh-result" aria-live="polite">' + result(v) + '</p>'
                 + '<p class="veh-hint lf-msg" role="alert" hidden>Finish your vehicle to continue.</p>'
@@ -277,5 +280,8 @@
         if (from) S = resolve(from);
     })();
 
-    window.labVeh = { mount, get, record, resolve, prefilled: !!S.make };
+    // options for "how many side windows behind the front doors", shared by both tint tools
+    const glassOptions = (val) => '<option value="">How many?</option>' + Array.from({ length: 13 }, (_, i) => '<option value="' + i + '"' + (String(i) === val ? ' selected' : '') + '>' + (i || 'None') + '</option>').join('');
+
+    window.labVeh = { mount, get, record, resolve, glassOptions, prefilled: !!S.make };
 })();

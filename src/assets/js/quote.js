@@ -77,8 +77,8 @@
     // the vehicle step comes first and sets the size (vehicle-size.js)
     const veh = () => (window.labVeh ? window.labVeh.get() : null);
     const D = { focus: null, tier: null, add: {} };
-    const T = { film: 'ceramic', shade: '', front: false, side: false, quarter: false, rear: false, ws: false, browOn: false, brow: '1', roofOn: false, roof: 'sunroof', sxsBrow: false };
-    const VEH = { sedan: 'Sedan', truck: 'Crew cab truck', suv: 'SUV' };
+    const T = { film: 'ceramic', shade: '', front: false, side: false, quarter: false, rear: false, vanGlass: '', vanFor: '', ws: false, browOn: false, brow: '1', roofOn: false, roof: 'sunroof', sxsBrow: false };
+    const VEH = { sedan: 'Sedan', truck: 'Crew cab truck', suv: 'SUV', van: 'Van' };
     const SHADES = [['35', '35% Light'], ['25', '25%'], ['18', '18% Popular'], ['5', '5% Limo'], ['?', 'Not sure']];
     const SHADE_FORM = { 35: '35%', 25: '25%', 18: '18%', 5: '5% (Limo)', '?': 'Not sure yet - need a recommendation' };
 
@@ -102,7 +102,12 @@
     }
 
     const hasGlass = () => T.front || T.side || T.quarter || T.rear || T.ws || T.browOn || T.roofOn;
+    const van = () => (veh() || {}).tint === 'van';
+    // a van's side windows are counted, and a different van starts the count again
+    const syncVan = () => { const v = veh(); if (van() && T.vanFor !== v.label) { T.vanFor = v.label; T.vanGlass = v.glass; } };
+    const vanCounted = () => !van() || !T.side || T.vanGlass !== '';
     function computeTint(PR, SX) {
+        syncVan();
         const v = veh(), kind = v && v.tint;
         if (!v) return null;
         const filmName = T.film === 'ceramic' ? 'Ceramic' : 'Carbon';
@@ -113,18 +118,20 @@
             if (T.sxsBrow) { lines.push({ label: 'Windshield sun-strip (visor brow)', price: money(SX.brow.lo) + ' to ' + money(SX.brow.hi) }); total += SX.brow.lo; }
             return { est: { total: 'from ' + money(total), lines }, summary: 'SxS: ' + f.name + ' film' + (T.sxsBrow ? ' + sun-strip' : '') + '. Estimate from ' + money(total), set: { tint_shade: '', tint_pref: 'Off-Road SxS & Equipment Film', tint_addons: [] } };
         }
-        if (!hasGlass()) return null;
+        if (!hasGlass() || !vanCounted()) return null;
         const P = PR[T.film], items = [];
         const add = (key, n, label) => { const p = P[key]; if (p) items.push({ label, n, lo: p.lo * n, hi: p.hi * n, from: p.from }); };
-        const full = T.front && T.side && T.quarter && T.rear;
+        const full = T.front && T.side && (T.quarter || kind === 'van') && T.rear;
         if (full && P['pkg:' + kind]) {
             const p = P['pkg:' + kind];
             items.push({ label: 'Full package: all side + rear glass', n: 1, lo: p.lo, hi: p.hi, from: p.from });
         } else {
             if (T.front) add('front', 1, 'Front windows (pair)');
-            if (T.side) add('side', 2, 'Rear side windows');
-            if (T.quarter) add('quarter', 2, 'Quarter glass');
-            if (T.rear) add(kind === 'suv' ? 'rearLarge' : 'rear', 1, 'Rear glass');
+            const n = +T.vanGlass;
+            if (T.side && kind !== 'van') add('side', 2, 'Rear side windows');
+            if (T.side && kind === 'van' && n) add('side', n, 'Side windows behind the front doors x' + n);
+            if (T.quarter && kind !== 'van') add('quarter', 2, 'Quarter glass');
+            if (T.rear) add(kind === 'suv' || kind === 'van' ? 'rearLarge' : 'rear', 1, 'Rear glass');
         }
         if (T.ws) add('windshield', 1, 'Full windshield');
         if (T.browOn) add(T.brow === '1' ? 'brow1' : 'brow2', 1, 'Windshield brow (' + T.brow + '-piece)');
@@ -141,7 +148,7 @@
         if (T.ws) set.tint_addons.push('Full Windshield');
         if (!full) {
             if (T.side) set.tint_addons.push('Rear Side Windows');
-            if (T.quarter) set.tint_addons.push('Quarter Glass');
+            if (T.quarter && kind !== 'van') set.tint_addons.push('Quarter Glass');
             if (T.rear) set.tint_addons.push('Rear Glass Standard');
         }
         const shadeTxt = T.shade ? (T.shade === '?' ? 'Shade: not sure yet; ' : 'Shade ' + T.shade + '%; ') : '';
@@ -224,24 +231,27 @@
             }
             const p = (k, n) => { const x = P.PR[T.film][k]; return x ? rng(x.lo * n, x.hi * n, x.from) : ''; };
             return {
-                ready: hasGlass(),
+                ready: hasGlass() && vanCounted(),
                 html: group('Which glass?', '<div class="lf-opts">'
                     + row('front', 'Front windows (pair)', p('front', 1), T.front)
-                    + row('side', 'Rear side windows (pair)', p('side', 2), T.side)
-                    + row('quarter', 'Quarter glass (pair)', p('quarter', 2), T.quarter)
-                    + row('rear', 'Rear glass', p((veh() || {}).tint === 'suv' ? 'rearLarge' : 'rear', 1), T.rear)
+                    + (van()
+                        ? row('side', 'Side windows behind the front doors', p('side', 1) + ' each', T.side)
+                            + (T.side ? '<label class="lf-label" for="lq-van">Count both sides</label><select id="lq-van" class="lf-input lf-select" data-g="vanGlass">' + window.labVeh.glassOptions(T.vanGlass) + '</select>' : '')
+                        : row('side', 'Rear side windows (pair)', p('side', 2), T.side) + row('quarter', 'Quarter glass (pair)', p('quarter', 2), T.quarter))
+                    + row('rear', 'Rear glass', p(van() || (veh() || {}).tint === 'suv' ? 'rearLarge' : 'rear', 1), T.rear)
                     + row('ws', 'Full windshield', p('windshield', 1), T.ws)
                     + row('browOn', 'Windshield brow', '', T.browOn)
                     + (T.browOn ? seg('brow', [['1', '1-piece ' + p('brow1', 1)], ['2', '2-piece ' + p('brow2', 1)]], T.brow) : '')
                     + row('roofOn', 'Sunroof or panoramic roof', '', T.roofOn)
                     + (T.roofOn ? seg('roof', [['sunroof', 'Sunroof ' + p('sunroof', 1)], ['pano', 'Panoramic ' + p('pano', 1)]], T.roof) : '')
-                    + '</div><button type="button" class="lq-all" data-g="all">Select all side and rear glass (full package)</button>')
-                    + estCard(c, 'Tick the glass you want tinted to see a price.') + hint('Tick at least one window to see a price.'),
+                    + '</div><button type="button" class="lq-all" data-g="all">Select all side and rear glass' + (van() ? '' : ' (full package)') + '</button>')
+                    + estCard(c, 'Tick the glass you want tinted to see a price.') + hint(van() && T.side && !T.vanGlass ? 'Count the side windows behind the front doors to continue.' : 'Tick at least one window to see a price.'),
                 c,
             };
         },
         pick(g, v, el) {
-            if (g === 'all') { const on = !(T.front && T.side && T.quarter && T.rear); T.front = T.side = T.quarter = T.rear = on; }
+            if (g === 'all') { const on = !(T.front && T.side && (T.quarter || van()) && T.rear); T.front = T.side = T.quarter = T.rear = on; }
+            else if (g === 'vanGlass') T.vanGlass = el.value;
             else if (g === 'film' || g === 'shade' || g === 'brow' || g === 'roof') T[g] = v;
             else T[g] = el.checked;
             // the brow is a strip of the windshield: never charge for both
@@ -285,7 +295,7 @@
             if (box._lq) { box.removeEventListener('click', box._lq); box.removeEventListener('change', box._lq); }
             box._lq = (e) => {
                 const el = e.target.closest('[data-g]');
-                if (!el || (e.type === 'click' && el.type === 'checkbox') || (e.type === 'change' && el.type !== 'checkbox')) return;
+                if (!el || (e.type === 'click' && /checkbox|select/.test(el.type)) || (e.type === 'change' && !/checkbox|select/.test(el.type))) return;
                 tool.pick(el.dataset.g, el.dataset.v, el);
                 const v = draw([el.dataset.g, el.dataset.v]);
                 publish(box, service, v.c);
