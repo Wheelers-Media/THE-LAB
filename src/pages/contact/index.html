@@ -30,7 +30,7 @@
         }
         ::selection { background: #2A64F5; color: #fff; }
     </style>
-    <link rel="stylesheet" href="/assets/css/lab.css?v=b1fc574f">
+    <link rel="stylesheet" href="/assets/css/lab.css?v=3e82cfca">
     <link rel="stylesheet" href="/assets/css/tailwind.css?v=a495163a">
     <script src="/assets/js/chrome.js?v=16cd472c"></script>
     <script src="/assets/js/reveal.js?v=912fb70a" defer></script>
@@ -132,9 +132,9 @@
 
     <main id="main" class="lab-page">
         <section class="wrap pg-head" aria-labelledby="ct-h1">
-            <p class="pg-kick">Quote and booking</p>
-            <h1 id="ct-h1" class="display pg-h1">GET A QUOTE<br>OR BOOK.<span class="h1-place">In Fort St. John, BC</span></h1>
-            <p class="lede" style="margin:0">Tell us what you need. Detailing and tint show starting prices; anything priced to your vehicle gets a quote from our team by email. Ready to go? Book a time. Prefer to talk? Call or text the shop.</p>
+            <p class="pg-kick">Booking and quotes</p>
+            <h1 id="ct-h1" class="display pg-h1">BOOK IT<br>OR GET A QUOTE.<span class="h1-place">In Fort St. John, BC</span></h1>
+            <p class="lede" style="margin:0">Tell us what you need. For detailing and tint, pick your vehicle, see your price and book a time. You pay at pickup. Lighting, tuning, bumpers and custom installs get a quote from our team by email. Prefer to talk? Call or text the shop.</p>
         </section>
 
         <section class="book wrap" aria-label="Contact and booking">
@@ -164,7 +164,7 @@
 
                 <div id="form" class="form-panel" data-land-for="build">
                     <div class="seg form-switch" role="group" aria-label="Request type">
-                        <button type="button" id="btn-boutique" aria-pressed="true" onclick="switchForm('boutique')">Quote &amp; book</button>
+                        <button type="button" id="btn-boutique" aria-pressed="true" onclick="switchForm('boutique')">Book or quote</button>
                         <button type="button" id="btn-build" aria-pressed="false" onclick="switchForm('build')">Parts &amp; tuning</button>
                     </div>
                     <div id="form-boutique"><div data-intake="boutique"></div></div>
@@ -183,8 +183,9 @@
                             switchForm(params.get('form') === 'build' || window.location.hash === '#build' ? 'build' : 'boutique');
                         });
                     </script>
-                    <script src="/assets/js/quote.js?v=797cecd1"></script>
-    <script src="/assets/js/intake.js?v=60fa2d5f"></script>
+                    <script src="/assets/js/vehicle-size.js?v=3ddda627"></script>
+                    <script src="/assets/js/quote.js?v=a071201f"></script>
+    <script src="/assets/js/intake.js?v=c959f767"></script>
                 </div>
             </div>
         </section>

@@ -74,20 +74,23 @@
     });
 
     /* ---------- choices ---------- */
-    const D = { focus: null, tier: null, size: 0, add: {} };
-    const T = { film: 'ceramic', veh: 'truck', shade: '', front: false, side: false, quarter: false, rear: false, ws: false, browOn: false, brow: '1', roofOn: false, roof: 'sunroof', sxsBrow: false };
-    const VEH = { sedan: 'Sedan', truck: 'Crew cab truck', suv: 'SUV', sxs: 'Side-by-side (SxS)' };
+    // the vehicle step comes first and sets the size (vehicle-size.js)
+    const veh = () => (window.labVeh ? window.labVeh.get() : null);
+    const D = { focus: null, tier: null, add: {} };
+    const T = { film: 'ceramic', shade: '', front: false, side: false, quarter: false, rear: false, ws: false, browOn: false, brow: '1', roofOn: false, roof: 'sunroof', sxsBrow: false };
+    const VEH = { sedan: 'Sedan', truck: 'Crew cab truck', suv: 'SUV' };
     const SHADES = [['35', '35% Light'], ['25', '25%'], ['18', '18% Popular'], ['5', '5% Limo'], ['?', 'Not sure']];
     const SHADE_FORM = { 35: '35%', 25: '25%', 18: '18%', 5: '5% (Limo)', '?': 'Not sure yet - need a recommendation' };
 
     /* ---------- compute ---------- */
     function computeDetail(P) {
-        const tier = D.focus && D.tier != null ? P.tiers[D.focus][D.tier] : null;
+        const v = veh();
+        const tier = v && D.focus && D.tier != null ? P.tiers[D.focus][D.tier] : null;
         if (!tier) return null;
-        const lines = [{ label: (D.focus === 'refresh' ? '' : FOCUS[D.focus] + ' focus: ') + tier.name, price: tier.prices[D.size].n }];
-        let total = tier.prices[D.size].n, from = false;
+        const lines = [{ label: (D.focus === 'refresh' ? '' : FOCUS[D.focus] + ' focus: ') + tier.name, price: tier.prices[v.size].n }];
+        let total = tier.prices[v.size].n, from = false;
         P.addons.forEach((a) => { if (D.add[a.name]) { lines.push({ label: a.name, price: a.n, from: a.from }); total += a.n; if (a.from) from = true; } });
-        const size = tier.prices[D.size].label;
+        const size = tier.prices[v.size].label;
         const extras = P.addons.filter((a) => D.add[a.name]);
         const summary = (D.focus === 'refresh' ? 'Quick refresh' : FOCUS[D.focus] + ' Focus') + ', ' + tier.name + ', ' + size + (extras.length ? '. Extras: ' + extras.map((a) => a.name).join(', ') : '') + '. Estimate ' + (from ? 'from ' : '') + money(total);
         const FORM_ADDON = { 'Pet Hair Removal': 'Heavy Pet Hair Extraction Clean', 'Headlight Restoration': 'Headlight Restoration', 'Engine Bay Detail': 'Engine Bay Detail & Component Dressing', 'Bio Bomb Deodorization': 'Bio Bomb Vehicle Deodorization', 'Extra Time (30 min)': 'Extra Detailing Time (30 min)' };
@@ -100,33 +103,36 @@
 
     const hasGlass = () => T.front || T.side || T.quarter || T.rear || T.ws || T.browOn || T.roofOn;
     function computeTint(PR, SX) {
+        const v = veh(), kind = v && v.tint;
+        if (!v) return null;
         const filmName = T.film === 'ceramic' ? 'Ceramic' : 'Carbon';
-        if (T.veh === 'sxs') {
+        if (kind === 'sxs') {
             const f = SX.films.find((x) => x.key === T.film) || SX.films[0];
             const lines = [{ label: f.name, price: 'from ' + money(f.price) }];
             let total = f.price;
             if (T.sxsBrow) { lines.push({ label: 'Windshield sun-strip (visor brow)', price: money(SX.brow.lo) + ' to ' + money(SX.brow.hi) }); total += SX.brow.lo; }
-            return { est: { total: 'from ' + money(total), lines }, summary: 'SxS: ' + f.name + ' film' + (T.sxsBrow ? ' + sun-strip' : '') + '. Estimate from ' + money(total), set: { tint_pref: 'Off-Road SxS & Equipment Film' } };
+            return { est: { total: 'from ' + money(total), lines }, summary: 'SxS: ' + f.name + ' film' + (T.sxsBrow ? ' + sun-strip' : '') + '. Estimate from ' + money(total), set: { tint_shade: '', tint_pref: 'Off-Road SxS & Equipment Film', tint_addons: [] } };
         }
         if (!hasGlass()) return null;
         const P = PR[T.film], items = [];
         const add = (key, n, label) => { const p = P[key]; if (p) items.push({ label, n, lo: p.lo * n, hi: p.hi * n, from: p.from }); };
         const full = T.front && T.side && T.quarter && T.rear;
-        if (full && P['pkg:' + T.veh]) {
-            const p = P['pkg:' + T.veh];
+        if (full && P['pkg:' + kind]) {
+            const p = P['pkg:' + kind];
             items.push({ label: 'Full package: all side + rear glass', n: 1, lo: p.lo, hi: p.hi, from: p.from });
         } else {
             if (T.front) add('front', 1, 'Front windows (pair)');
             if (T.side) add('side', 2, 'Rear side windows');
             if (T.quarter) add('quarter', 2, 'Quarter glass');
-            if (T.rear) add(T.veh === 'suv' ? 'rearLarge' : 'rear', 1, 'Rear glass');
+            if (T.rear) add(kind === 'suv' ? 'rearLarge' : 'rear', 1, 'Rear glass');
         }
         if (T.ws) add('windshield', 1, 'Full windshield');
         if (T.browOn) add(T.brow === '1' ? 'brow1' : 'brow2', 1, 'Windshield brow (' + T.brow + '-piece)');
         if (T.roofOn) add(T.roof === 'pano' ? 'pano' : 'sunroof', 1, T.roof === 'pano' ? 'Panoramic roof' : 'Sunroof');
         if (!items.length) return null;
         const lo = items.reduce((a, i) => a + i.lo, 0), hi = items.reduce((a, i) => a + i.hi, 0), from = items.some((i) => i.from);
-        const set = { tint_addons: [] };
+        // empty values clear an earlier choice, so a full-vehicle tick never stays on a smaller job
+        const set = { tint_shade: '', tint_pref: '', tint_addons: [] };
         if (T.shade) set.tint_shade = SHADE_FORM[T.shade];
         if (full) set.tint_pref = T.film === 'ceramic' ? 'Full Vehicle (Premium Ceramic)' : 'Full Vehicle (Carbon Tint)';
         else if (T.front) set.tint_pref = T.film === 'ceramic' ? 'Premium Ceramic Tint (Front Roll-Ups)' : 'Standard Carbon Tint (Front Roll-Ups)';
@@ -141,7 +147,7 @@
         const shadeTxt = T.shade ? (T.shade === '?' ? 'Shade: not sure yet; ' : 'Shade ' + T.shade + '%; ') : '';
         return {
             est: { total: rng(lo, hi, from), lines: items.map((i) => ({ label: i.label, price: rng(i.lo, i.hi, i.from) })) },
-            summary: shadeTxt + filmName + ' film, ' + VEH[T.veh] + ': ' + items.map((i) => i.label).join('; ') + '. Estimate ' + rng(lo, hi, from),
+            summary: shadeTxt + filmName + ' film, ' + VEH[kind] + ': ' + items.map((i) => i.label).join('; ') + '. Estimate ' + rng(lo, hi, from),
             set,
         };
     }
@@ -150,8 +156,8 @@
     const seg = (g, opts, val) => '<div class="lq-seg" role="group">' + opts.map((o) => '<button type="button" class="lq-opt" data-g="' + g + '" data-v="' + esc(o[0]) + '" aria-pressed="' + (String(o[0]) === String(val)) + '">' + esc(o[1]) + '</button>').join('') + '</div>';
     const group = (label, inner) => '<div class="lq-group"><p class="lf-label">' + esc(label) + '</p>' + inner + '</div>';
     const row = (g, label, price, on) => '<label class="lf-opt lq-row"><input type="checkbox" data-g="' + esc(g) + '"' + (on ? ' checked' : '') + '><span>' + esc(label) + '</span>' + (price ? '<b class="lq-price">' + esc(price) + '</b>' : '') + '</label>';
-    const estCard = (c, ph) => '<div class="lq-est" aria-live="polite"><p class="lf-label">Your estimate</p>' + (c
-        ? '<p class="lf-est-total">' + esc(c.est.total) + '</p><ul class="lf-est-lines">' + c.est.lines.map((l) => '<li><span>' + esc(l.label) + '</span><span>' + esc(l.price) + '</span></li>').join('') + '</ul><p class="lf-fine">Starting prices in CAD.</p>'
+    const estCard = (c, ph) => '<div class="lq-est" aria-live="polite"><p class="lf-label">Your price</p>' + (c
+        ? '<p class="lf-est-total">' + esc(c.est.total) + '</p><ul class="lf-est-lines">' + c.est.lines.map((l) => '<li><span>' + esc(l.label) + '</span><span>' + esc(l.price) + '</span></li>').join('') + '</ul><p class="lf-fine">Starting price in CAD' + (veh() ? ' for your ' + esc(veh().label) : '') + '. You pay when you pick up your vehicle.</p>'
         : '<p class="lq-ph">' + esc(ph) + '</p>') + '</div>';
     const hint = (t) => '<p class="lq-hint lf-msg" role="alert" hidden>' + esc(t) + '</p>';
 
@@ -170,7 +176,7 @@
 
     /* ---------- the two services ---------- */
     const detail = {
-        titles: ['Pick your package', 'Size and extras'],
+        titles: ['Pick your package', 'Anything extra?'],
         data() { return load('detail', '/boutique/detailing/', parseDetail); },
         view(P, part) {
             const c = computeDetail(P);
@@ -180,15 +186,14 @@
                     ready: !!(D.focus && D.tier != null),
                     html: group('What do you want done?', seg('focus', Object.keys(FOCUS).map((k) => [k, FOCUS[k]]), D.focus))
                         + (D.focus ? group('Choose a level', '<div class="lq-cards">' + tiers.map((t, i) => '<button type="button" class="lq-card" data-g="tier" data-v="' + i + '" aria-pressed="' + (D.tier === i) + '">'
-                            + (t.badge ? '<span class="lq-tag">' + esc(t.badge) + '</span>' : '') + '<strong class="display">' + esc(t.name) + '</strong><span>' + esc(t.desc) + '</span><em>' + esc(t.label) + '</em><b>' + money(t.prices[D.size].n) + '</b></button>').join('') + '</div>') : '')
+                            + (t.badge ? '<span class="lq-tag">' + esc(t.badge) + '</span>' : '') + '<strong class="display">' + esc(t.name) + '</strong><span>' + esc(t.desc) + '</span><em>' + esc(t.label) + '</em><b>' + money(t.prices[(veh() || { size: 0 }).size].n) + '</b></button>').join('') + '</div>') : '')
                         + estCard(c, 'Pick what you want done to see a price.') + hint('Pick what you want done and a level to continue.'),
                     c,
                 };
             }
             return {
                 ready: !!c,
-                html: group('Vehicle size', seg('size', P.sizes.map((s, i) => [i, s]), D.size))
-                    + group('Extras (optional)', '<div class="lf-opts">' + P.addons.map((a) => row('add:' + a.name, a.name, (a.from ? 'from ' : '') + money(a.n), D.add[a.name])).join('') + '</div>')
+                html: group('Extras (optional)', '<div class="lf-opts">' + P.addons.map((a) => row('add:' + a.name, a.name, (a.from ? 'from ' : '') + money(a.n), D.add[a.name])).join('') + '</div>')
                     + estCard(c, 'Go back and pick a package.') + hint('Go back and pick a package first.'),
                 c,
             };
@@ -196,13 +201,13 @@
         pick(g, v, el) {
             if (g === 'focus') { D.focus = v; D.tier = null; this.P.tiers[v].forEach((t, i) => { if (D.tier === null && t.badge) D.tier = i; }); if (D.tier === null) D.tier = 0; }
             else if (g === 'tier') D.tier = +v;
-            else if (g === 'size') D.size = +v;
             else if (g.indexOf('add:') === 0) D.add[g.slice(4)] = el.checked;
         },
     };
 
+    const rig = () => (veh() || {}).tint === 'sxs';
     const tint = {
-        titles: ['Film and vehicle', 'Pick your glass'],
+        titles: ['Pick your film', 'Pick your glass'],
         data() { return Promise.all([load('tint', '/boutique/tinting/', parseTint), load('sxs', '/boutique/sxs/', parseSxs)]).then((r) => ({ PR: r[0], SX: r[1] })); },
         view(P, part) {
             const c = computeTint(P.PR, P.SX);
@@ -210,12 +215,11 @@
                 return {
                     ready: true,
                     html: group('Film', seg('film', [['carbon', 'Carbon (entry)'], ['ceramic', 'Ceramic (recommended)']], T.film))
-                        + group('Vehicle', seg('veh', Object.keys(VEH).map((k) => [k, VEH[k]]), T.veh))
-                        + (T.veh === 'sxs' ? '' : group('Shade', seg('shade', SHADES, T.shade))),
+                        + (rig() ? '' : group('Shade', seg('shade', SHADES, T.shade))),
                     c,
                 };
             }
-            if (T.veh === 'sxs') {
+            if (rig()) {
                 return { ready: true, html: group('Windshield sun-strip (optional)', '<div class="lf-opts">' + row('sxsBrow', 'Add the visor brow', money(P.SX.brow.lo) + ' to ' + money(P.SX.brow.hi), T.sxsBrow) + '</div>') + estCard(c, ''), c };
             }
             const p = (k, n) => { const x = P.PR[T.film][k]; return x ? rng(x.lo * n, x.hi * n, x.from) : ''; };
@@ -225,7 +229,7 @@
                     + row('front', 'Front windows (pair)', p('front', 1), T.front)
                     + row('side', 'Rear side windows (pair)', p('side', 2), T.side)
                     + row('quarter', 'Quarter glass (pair)', p('quarter', 2), T.quarter)
-                    + row('rear', 'Rear glass', p(T.veh === 'suv' ? 'rearLarge' : 'rear', 1), T.rear)
+                    + row('rear', 'Rear glass', p((veh() || {}).tint === 'suv' ? 'rearLarge' : 'rear', 1), T.rear)
                     + row('ws', 'Full windshield', p('windshield', 1), T.ws)
                     + row('browOn', 'Windshield brow', '', T.browOn)
                     + (T.browOn ? seg('brow', [['1', '1-piece ' + p('brow1', 1)], ['2', '2-piece ' + p('brow2', 1)]], T.brow) : '')
@@ -238,7 +242,7 @@
         },
         pick(g, v, el) {
             if (g === 'all') { const on = !(T.front && T.side && T.quarter && T.rear); T.front = T.side = T.quarter = T.rear = on; }
-            else if (g === 'film' || g === 'veh' || g === 'shade' || g === 'brow' || g === 'roof') T[g] = v;
+            else if (g === 'film' || g === 'shade' || g === 'brow' || g === 'roof') T[g] = v;
             else T[g] = el.checked;
             // the brow is a strip of the windshield: never charge for both
             if (g === 'ws' && T.ws) T.browOn = false;
@@ -251,7 +255,7 @@
     /* ---------- called by intake.js ---------- */
     window.labQuote = {
         steps: (service) => (TOOLS[service] ? 2 : 0),
-        title: (service, part) => (service === 'Window Tinting' && part === 1 && T.veh === 'sxs' ? 'Add a sun-strip?' : TOOLS[service] ? TOOLS[service].titles[part] : 'Your quote'),
+        title: (service, part) => (service === 'Window Tinting' && part === 1 && rig() ? 'Add a sun-strip?' : TOOLS[service] ? TOOLS[service].titles[part] : 'Your quote'),
         // warm the price cache so the first step opens instantly
         prefetch: (service) => { if (TOOLS[service]) TOOLS[service].data().catch(() => {}); },
         async render(box, service, part) {
@@ -261,7 +265,7 @@
             box.innerHTML = '<p class="lq-ph">Loading prices…</p>';
             let P;
             try { P = await tool.data(); } catch (e) {
-                box.innerHTML = '<p class="lf-note">We could not load prices just now. Tap Next and our team will quote it for you.</p>';
+                box.innerHTML = '<p class="lf-note">We could not load prices just now. Tap Next to pick your time, and we will confirm the price with you before we start.</p>';
                 box.dataset.ready = '1';
                 return;
             }

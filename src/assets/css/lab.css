@@ -1156,6 +1156,19 @@ main img { background-color:var(--panel); }
 
 /* Quote tool (quote.js) and service tiles */
 .lf-sr, .lf-hide { position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+/* vehicle picker (vehicle-size.js): year and make side by side, then model, then the questions only some vehicles need */
+.veh-pick { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:16px 10px; }
+.veh-f { grid-column:1 / -1; min-width:0; }
+.veh-f--half { grid-column:auto; }
+.veh-f .lf-label { margin-bottom:8px; }
+.veh-f .lq-seg { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.veh-f .lf-select:disabled { opacity:.5; cursor:not-allowed; }
+.lab-page .veh-result { min-height:1.5em; margin:16px 0 0; color:var(--mute); }
+.veh-result strong { margin-right:6px; color:#fff; }
+.lab-page .veh-text { margin:10px 0 0; }
+.lab-page .veh-hint { margin:10px 0 0; }
+.veh-text a, .lf-note a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
+.lf-carry { display:none; }
 .lf-tiles { display:grid; gap:10px; }
 .lf-tile { display:grid; gap:4px; text-align:left; min-height:76px; padding:16px 18px; background:var(--panel); border:1px solid var(--line); border-radius:0; color:var(--text); font:inherit; cursor:pointer; }
 .lf-tile strong { font-size:1.6rem; line-height:1; }

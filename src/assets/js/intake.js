@@ -49,32 +49,33 @@
     const f = (id, label, type, o = {}) => ({ id, label, type, ...o });
     const TUNE = ['Custom Tuning', 'EGR Solutions'];
     const svc = (...v) => ['service', v];
-    // priced services let the customer choose; everything else is priced to the vehicle, so it is always a quote first
-    const INTENT = { quote: 'Get a quote by email, no booking yet', book: 'Book now: pick a time' };
+    // Detailing and tint show their price, so they always go straight to booking (Eric, 2026-12-26).
+    // Everything else is priced to the vehicle, so it is always a quote first.
     const PRICED = ['Premium Detailing', 'Window Tinting'];
 
     const FORMS = {
         boutique: {
-            title: 'Boutique Quote and Booking',
+            title: 'Boutique Booking and Quotes',
             submit: 'Request my quote',
             // one group of fields per screen; contact details come last. A step with nothing to show is skipped.
             steps: [
                 { title: 'What do you need?', ids: ['service'] },
-                { title: 'Build your quote', ids: [], quote: 0 },
-                { title: 'Your quote', ids: [], quote: 1 },
+                { title: 'Your vehicle', ids: ['year', 'make', 'model'], vehicle: true },
+                { title: 'Build your price', ids: [], quote: 0 },
+                { title: 'Your price', ids: [], quote: 1 },
                 { title: 'Your options', ids: ['tint_shade', 'tint_pref', 'tint_addons', 'detail_pkg', 'drop_note', 'lighting', 'protection', 'other_notes'], skipWhenHandoff: true },
-                { title: 'Your vehicle', ids: ['year', 'make', 'model'] },
-                { title: 'Your details', ids: ['intent', 'quote_note', 'first', 'last', 'phone', 'email', 'consent'] },
+                { title: 'Your details', ids: ['book_note', 'quote_note', 'first', 'last', 'phone', 'email', 'consent'] },
             ],
             fields: [
-                f('year', 'Vehicle Year', 'text', { req: 1, ph: '2019', half: 1 }),
-                f('make', 'Vehicle Make', 'text', { req: 1, ph: 'Ford', half: 1 }),
-                f('model', 'Vehicle Model', 'text', { req: 1, ph: 'F-350 Super Duty' }),
+                // filled by the vehicle picker (vehicle-size.js), which also sets the price size
+                f('year', 'Vehicle Year', 'carry'),
+                f('make', 'Vehicle Make', 'carry'),
+                f('model', 'Vehicle Model', 'carry'),
                 f('service', 'Primary Service Requested', 'select', { req: 1, opts: ['Premium Detailing', 'Window Tinting', 'Custom Lighting', 'Other / Custom Install'], tiles: [
-                    { v: 'Premium Detailing', t: 'Premium detailing', d: 'Interior, exterior or complete', b: 'Starting prices shown' },
-                    { v: 'Window Tinting', t: 'Window tint', d: 'Carbon or ceramic for cars, trucks and side-by-sides', b: 'Starting prices shown' },
+                    { v: 'Premium Detailing', t: 'Premium detailing', d: 'Interior, exterior or complete', b: 'See your price and book' },
+                    { v: 'Window Tinting', t: 'Window tint', d: 'Carbon or ceramic for cars, trucks and side-by-sides', b: 'See your price and book' },
                     { v: 'Custom Lighting', t: 'Custom lighting', d: 'Morimoto, Baja Designs, BMC, Diode Dynamics, starlight headliners', b: 'Quoted by our team' },
-                    { v: 'Other / Custom Install', t: 'Installs and other', d: 'Mud flaps, bumpers, polishing, decal removal, custom parts', b: 'Quoted by our team' },
+                    { v: 'Other / Custom Install', t: 'Installs and other', d: 'Mud flaps, bumpers, polishing, decal removal, equipment tint, custom parts', b: 'Quoted by our team' },
                     // tuning needs the VIN, goals and off-road acknowledgement, so it opens the parts form instead of a thin copy of it
                     { v: 'Custom Tuning', t: 'Tuning, exhaust and parts', d: 'EZ LYNK, HP Tuners and AMDP tunes, EGR, exhaust, CCV, lift kits', b: 'Opens the parts form', route: 'build' },
                 ] }),
@@ -87,7 +88,7 @@
                 f('lighting', 'Custom Lighting Upgrades', 'multi', { when: ['service', ['Custom Lighting']], opts: ['Morimoto Headlight/Taillight Assemblies', 'Off-Road & Auxiliary (Baja Designs / BMC)', 'Accent & Replacement Bulbs (Diode Dynamics)', 'Starlight Headliner Installation'] }),
                 f('protection', 'Detailing Add-Ons', 'multi', { when: ['service', ['Premium Detailing']], opts: ['Heavy Pet Hair Extraction Clean', 'Engine Bay Detail & Component Dressing', 'Paint Pore Clay Bar Finish Treatment', 'Headlight Restoration', 'Single-Stage Machine Gloss Polish', 'Decal Removal', 'Rim Polishing', 'Full Truck Polish', 'Bio Bomb Vehicle Deodorization', 'Extra Detailing Time (30 min)'] }),
                 f('other_notes', 'What do you need?', 'textarea', { req: 1, when: ['service', ['Other / Custom Install']], ph: 'e.g., mud flap install, fender flares or other custom parts, gift certificate question' }),
-                f('intent', 'What would you like to do?', 'radio', { req: 1, when: svc(...PRICED), opts: [INTENT.quote, INTENT.book] }),
+                f('book_note', 'Booking', 'note', { when: svc(...PRICED), html: '<strong>Next, you pick your drop-off time.</strong> No deposit: you pay when you pick up your vehicle. Not sure about something? <a href="sms:+12502619502">Text us</a>.' }),
                 f('quote_note', 'Quote', 'note', { when: svc('Custom Lighting', 'Other / Custom Install'), html: '<strong>We price this to your vehicle.</strong> Send your request and our team will email you a quote. Book a time once you are happy with the price.' }),
                 f('first', 'First Name', 'text', { req: 1, ph: 'Enter your first name', half: 1 }),
                 f('last', 'Last Name', 'text', { req: 1, ph: 'Enter your last name', half: 1 }),
@@ -176,6 +177,7 @@
             const t = d.type === 'multi' ? 'checkbox' : 'radio';
             return `<div class="lf-opts">${d.opts.map((o) => `<label class="lf-opt"><input type="${t}" name="${d.id}" value="${esc(o)}"${t === 'radio' && d.req ? ' required' : ''}><span>${esc(o)}</span></label>`).join('')}</div>`;
         }
+        if (d.type === 'carry') return `<input type="hidden" id="${id}" name="${d.id}">`;
         if (d.type === 'note') return `<div class="lf-note">${d.html}</div>`;
         if (d.type === 'check') return `<label class="lf-consent"><input type="checkbox" name="${d.id}" ${d.req ? 'required' : ''}><span>${d.html}</span></label>`;
         const extra = (d.type === 'tel' ? ' title="Enter a 10-digit phone number" inputmode="tel"' : '')
@@ -189,6 +191,7 @@
         const req = d.req ? ' <span class="lf-req" aria-hidden="true">*</span>' : '';
         const text = `${esc(d.label)}${req}`;
         let inner;
+        if (d.type === 'carry') return `<div data-field="${d.id}" data-step="${step}" class="lf-carry">${control(d, key)}</div>`;
         if (d.type === 'check' || d.type === 'note') inner = control(d, key);
         else if (d.type === 'multi' || d.type === 'radio') inner = `<fieldset class="lf-group"><legend class="lf-label">${text}</legend>${control(d, key)}</fieldset>`;
         else inner = `<label class="lf-label${d.tiles ? ' lf-sr' : ''}" for="${fid(key, d.id)}">${text}</label>${control(d, key)}`;
@@ -218,9 +221,10 @@
             <p data-me data-step="${last}" hidden class="lf-fine">Filled in from your last request on this device. <a href="#" data-me-clear>Not you? Clear</a></p>
             <div data-recap data-step="0" hidden class="lf-field lf-recap">
                 <p class="lf-label">Your walkthrough choices (sent to our team)</p>
+                <p data-recap-veh hidden><strong></strong></p>
                 <p data-recap-text></p>
                 <div data-recap-est hidden class="lf-est">
-                    <p class="lf-label">Your estimate</p>
+                    <p class="lf-label">Your price</p>
                     <p class="lf-est-total" data-recap-total></p>
                     <ul class="lf-est-lines" data-recap-lines></ul>
                     <p class="lf-fine">Starting prices in CAD.</p>
@@ -228,6 +232,7 @@
                 <a data-recap-edit href="#">Change my choices</a>
             </div>
             ${cfg.steps.map((s, i) => (s.quote === undefined ? '' : `<div data-quote="${s.quote}" data-step="${i}" data-ready="0" class="lf-field lq"></div>`)).join('')}
+            ${cfg.steps.map((s, i) => (s.vehicle ? `<div data-vehicle data-step="${i}" class="lf-field"></div>` : '')).join('')}
             ${cfg.fields.map((d) => field(d, key, stepOf[d.id])).join('')}
             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
             <div class="lf-field">
@@ -279,7 +284,9 @@
         const seen = Object.assign({}, read(sessionStorage, 'lab_active_vehicle'), read(sessionStorage, 'labVehicle'));
         const put = (id, v) => { const c = form.elements[id]; if (c && c.tagName && v && !c.value) { c.value = String(v); return true; } return false; };
         // a returning customer's saved vehicle is only a fallback behind what they picked this session
-        const gotVeh = [...['year', 'make', 'model', 'engine'].map((k) => put(k, seen[k])), ...['year', 'make', 'model'].map((k) => put(k, (me.veh || {})[k]))].some(Boolean);
+        // the picker has already matched this visit's vehicle to its list; the parts form keeps plain text boxes
+        const vehBox = form.querySelector('[data-vehicle]');
+        const gotVeh = vehBox ? window.labVeh.prefilled : [...['year', 'make', 'model', 'engine'].map((k) => put(k, seen[k])), ...['year', 'make', 'model'].map((k) => put(k, (me.veh || {})[k]))].some(Boolean);
         const gotMe = ['first', 'last', 'name', 'phone', 'email'].map((k) => put(k, me[k])).some(Boolean);
         form.querySelector('[data-veh-note]').hidden = !gotVeh;
         form.querySelector('[data-me]').hidden = !gotMe;
@@ -309,25 +316,30 @@
             return true;
         }
         const picked = preset(pre);
-        // ?intent=quote|book (from a "Get a quote" or "Book" link) preselects the choice for priced services
-        const want = INTENT[new URLSearchParams(location.search).get('intent')];
-        const wantBox = want && [...form.querySelectorAll('[name="intent"]')].find((c) => c.value === want);
-        if (wantBox) wantBox.checked = true;
-        // quote = the team emails a price first; book = pick a time now
-        const intentOf = () => (key === 'build' || !box('intent') || box('intent').hidden || val('intent')[0] !== INTENT.book ? 'quote' : 'book');
-        const submitLabel = () => (intentOf() === 'book' ? 'Send and pick a time' : 'Request my quote');
+        // book = the price is known, so pick a time now; quote = the team emails a price first
+        const intentOf = () => (key !== 'build' && PRICED.includes(val('service')[0]) ? 'book' : 'quote');
+        const submitLabel = () => (intentOf() === 'book' ? 'Pick my drop-off time' : 'Request my quote');
 
         // choices made in a service-page walkthrough (wizard.js labHandoff): tick the matching options, show the recap
         function saved() {
             let h = null;
             try { h = JSON.parse(sessionStorage.getItem('labForm') || 'null'); } catch (err) { /* storage unavailable */ }
-            return h && val('service').includes(h.service) ? h : null;
+            if (!h || !val('service').includes(h.service)) return null;
+            // a walkthrough price belongs to the vehicle it was built for: a different vehicle now means pricing it again
+            if (h.src !== 'quote' && PRICED.includes(h.service) && !/\/sxs\//.test(h.url || '')) {
+                const v = window.labVeh && window.labVeh.get();
+                if (!v || v.label !== h.veh) return null;
+            }
+            return h;
         }
         function handoff() {
             const h = saved();
             form.querySelector('[data-recap]').hidden = !h || h.src === 'quote';
             if (!h) return;
             const est = h.est;
+            const rv = form.querySelector('[data-recap-veh]');
+            rv.hidden = !h.veh;
+            rv.firstElementChild.textContent = h.veh || '';
             form.querySelector('[data-recap-text]').textContent = est ? h.summary.replace(/\.?\s*Estimate .*$/, '') : h.summary;
             form.querySelector('[data-recap-est]').hidden = !est;
             if (est) {
@@ -340,7 +352,7 @@
             Object.entries(h.set || {}).forEach(([id, v]) => {
                 const want = [].concat(v);
                 form.querySelectorAll(`[name="${id}"]`).forEach((c) => {
-                    if (c.tagName === 'SELECT') { const o = [...c.options].find((x) => want.includes(x.value)); if (o) c.value = o.value; }
+                    if (c.tagName === 'SELECT') { const o = [...c.options].find((x) => want.includes(x.value)); c.value = o ? o.value : ''; }
                     else c.checked = want.includes(c.value);
                 });
             });
@@ -357,8 +369,15 @@
         const mini = form.querySelector('[data-recap-mini]');
         const back = form.querySelector('.lf-back'), next = form.querySelector('.lf-next'), sub = form.querySelector('.lf-submit');
         let cur = 0;
+        // side-by-sides are priced for tint only; an SxS walkthrough price needs the machine, not a truck
+        const rigs = () => { const h = saved(); return val('service')[0] === 'Premium Detailing' ? 'no' : h && /\/sxs\//.test(h.url || '') ? 'only' : 'yes'; };
+        const vehNow = () => (vehBox ? window.labVeh.get() : null);
+        const carry = () => { const v = vehNow(); ['year', 'make', 'model'].forEach((k) => { form.elements[k].value = v ? v[k] : ''; }); };
+        const picker = vehBox && window.labVeh.mount(vehBox, { sxs: rigs(), onChange: () => { carry(); } });
+        if (picker) carry();
         const controls = (i) => [...form.querySelectorAll(`[data-step="${i}"]:not([hidden]) :is(input,select,textarea)`)].filter((c) => !c.disabled);
         const invalid = (i) => {
+            if (cfg.steps[i].vehicle) return window.labVeh.get() ? undefined : { reportValidity: () => picker.nudge() };
             const q = form.querySelector(`[data-quote][data-step="${i}"]`);
             if (q) {
                 return q.dataset.ready === '0' ? { reportValidity() { const m = q.querySelector('.lq-hint'); if (m) m.hidden = false; const f = q.querySelector('button, input'); if (f) f.focus({ preventScroll: true }); } } : undefined;
@@ -376,12 +395,15 @@
             const s = cfg.steps[i];
             if (i === 0) return !arrived;
             if (i === last) return true;
+            // a walkthrough price already carries its vehicle
+            if (s.vehicle) { const h = saved(); return !(h && h.veh); }
             if (s.quote !== undefined) { const lq = window.labQuote, h = saved(); return !!(lq && lq.steps(val('service')[0]) > s.quote && (!h || h.src === 'quote')); }
             if (!s.ids.some((id) => !box(id).hidden)) return false;
             return !(s.skipWhenHandoff && saved() && !invalid(i));
         });
         function render() {
             syncTiles();
+            if (picker) picker.setMode(rigs());
             const L = live();
             if (!L.includes(cur)) { const n = L.find((i) => i > cur); cur = n === undefined ? L[L.length - 1] : n; }
             const pos = L.indexOf(cur), final = pos === L.length - 1;
@@ -392,7 +414,7 @@
             note.querySelector('[data-arrived-service]').textContent = val('service')[0] || '';
             form.querySelectorAll('[data-step]').forEach((b) => b.classList.toggle('lf-step-off', +b.dataset.step !== cur));
             let t = cfg.steps[cur].title;
-            if (cur === 0 && !form.querySelector('[data-recap]').hidden) t = 'Your estimate';
+            if (cur === 0 && !form.querySelector('[data-recap]').hidden) t = 'Your price';
             if (cfg.steps[cur].quote !== undefined && window.labQuote) t = window.labQuote.title(val('service')[0], cfg.steps[cur].quote);
             // before a service is chosen the number of steps is not known yet
             head.querySelector('.lf-steps-count').textContent = cfg.steps.some((s) => s.quote !== undefined) && !val('service')[0] ? 'Step 1' : `Step ${pos + 1} of ${L.length}`;
@@ -400,8 +422,8 @@
             head.querySelector('.lf-bar i').style.transform = `scaleX(${(pos + 1) / L.length})`;
             back.hidden = pos === 0; next.hidden = final; sub.hidden = !final; sub.textContent = submitLabel();
             const h = saved();
-            mini.hidden = !(h && h.est);
-            mini.textContent = h && h.est ? `Your estimate: ${h.est.total} (starting price).` : '';
+            mini.hidden = !(h && h.est) || (!form.querySelector('[data-recap]').hidden && L[0] === last); // the full price card is already on this step
+            mini.textContent = h && h.est ? `Your price: ${h.est.total} (starting price)${vehNow() ? ` for your ${vehNow().label}` : ''}.` : '';
         }
         // a quote step draws its own controls (quote.js), fresh each time it opens
         function enterQuote() {
@@ -469,9 +491,10 @@
             add('Name', name);
             add('Phone', v.phone); add('Email', v.email);
             add('Vehicle', [v.year, v.make, v.model].filter(Boolean).join(' '));
+            add('Vehicle size', vehNow() && vehNow().text);
             add('VIN', v.vin);
             cfg.fields.forEach((d) => {
-                if (['name', 'first', 'last', 'phone', 'email', 'year', 'make', 'model', 'vin', 'consent', 'offroad', 'intent', 'quote_note'].includes(d.id)) return;
+                if (['name', 'first', 'last', 'phone', 'email', 'year', 'make', 'model', 'vin', 'consent', 'offroad', 'book_note', 'quote_note'].includes(d.id)) return;
                 add(d.label, v[d.id]);
             });
             const h = saved();
@@ -486,7 +509,7 @@
             const vehicle = [v.year, v.make, v.model].filter(Boolean).join(' ');
             const calName = v.service === 'Premium Detailing' ? 'Detailing Drop-off' : 'Eric Services';
             const mail = [
-                intent === 'book' ? 'BOOKING: the customer is picking a time now.' : 'QUOTE ONLY: the customer wants a price before booking. Email them a quote.',
+                intent === 'book' ? 'BOOKING: the customer saw the price and is picking a time now.' : 'QUOTE ONLY: the customer wants a price before booking. Email them a quote.',
                 `REQUEST: ${v.service}`,
                 vehicle && `VEHICLE: ${vehicle}${v.vin ? ` (VIN ${v.vin})` : ''}`,
                 est && `ESTIMATE: ${est.total} (starting price)\n${est.lines.map((l) => `  ${l.label}: ${l.price}`).join('\n')}`,
@@ -538,7 +561,7 @@
                 // remember them for next time: contact details on this device, the vehicle for the rest of this visit
                 try {
                     const [first, ...rest] = name.split(/\s+/);
-                    const veh = { year: v.year, make: v.make, model: v.model };
+                    const veh = (vehBox && window.labVeh.record()) || { year: v.year, make: v.make, model: v.model };
                     localStorage.setItem('labCustomer', JSON.stringify({ first: v.first || first, last: v.last || rest.join(' '), name, phone: v.phone, email: v.email, veh }));
                     sessionStorage.setItem('labVehicle', JSON.stringify(veh));
                 } catch (err) { /* storage unavailable */ }
@@ -574,7 +597,7 @@
             const drop = route === 'detailing';
             el.innerHTML = `<div class="lf-done" role="status" tabindex="-1">
             <p class="lf-done-h"><strong>Got it!</strong> Our team has your request.</p>
-            ${c.est ? `<p class="lf-est-done">Your estimate: <strong>${esc(c.est.total)}</strong> (starting price).</p>` : ''}
+            ${c.est ? `<p class="lf-est-done">Your price: <strong>${esc(c.est.total)}</strong> (starting price).</p>` : ''}
             <p>${url ? `Pick ${drop ? 'your drop-off' : 'a'} time below. ` : ''}No deposit needed. You pay when you pick up your vehicle.</p>
             ${url && !prefilled ? `<p class="lf-note">Book under <strong>${esc(c.name)}</strong> and <strong>${esc(c.email)}</strong> (same as above) so we can match your time to your request.</p>` : ''}
             ${drop ? '<p class="lf-fine">Drop-off is 8:00 to 9:00 AM, Monday to Friday (Fort St. John time).</p>' : ''}
