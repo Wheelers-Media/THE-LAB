@@ -88,7 +88,7 @@
                 f('lighting', 'Custom Lighting Upgrades', 'multi', { when: ['service', ['Custom Lighting']], opts: ['Morimoto Headlight/Taillight Assemblies', 'Off-Road & Auxiliary (Baja Designs / BMC)', 'Accent & Replacement Bulbs (Diode Dynamics)', 'Starlight Headliner Installation'] }),
                 f('protection', 'Detailing Add-Ons', 'multi', { when: ['service', ['Premium Detailing']], opts: ['Heavy Pet Hair Extraction Clean', 'Engine Bay Detail & Component Dressing', 'Paint Pore Clay Bar Finish Treatment', 'Headlight Restoration', 'Single-Stage Machine Gloss Polish', 'Decal Removal', 'Rim Polishing', 'Full Truck Polish', 'Bio Bomb Vehicle Deodorization', 'Extra Detailing Time (30 min)'] }),
                 f('other_notes', 'What do you need?', 'textarea', { req: 1, when: ['service', ['Other / Custom Install']], ph: 'e.g., mud flap install, fender flares or other custom parts, gift certificate question' }),
-                f('book_note', 'Booking', 'note', { when: svc(...PRICED), html: '<strong>Next, you pick your drop-off time.</strong> No deposit: you pay when you pick up your vehicle. Not sure about something? <a href="sms:+12502619502">Text us</a>.' }),
+                f('book_note', 'Booking', 'note', { when: svc(...PRICED), html: '<strong>Next, you pick your drop-off time.</strong> You pay when you pick up your vehicle. Not sure about something? <a href="sms:+12502619502">Text us</a>.' }),
                 f('quote_note', 'Quote', 'note', { when: svc('Custom Lighting', 'Other / Custom Install'), html: '<strong>We price this to your vehicle.</strong> Send your request and our team will email you a quote. Book a time once you are happy with the price.' }),
                 f('first', 'First Name', 'text', { req: 1, ph: 'Enter your first name', half: 1 }),
                 f('last', 'Last Name', 'text', { req: 1, ph: 'Enter your last name', half: 1 }),
@@ -516,7 +516,7 @@
                 choices.length && `CHOICES\n${choices.map(([l, x]) => `  ${l}: ${x}`).join('\n')}`,
                 h && `WALKTHROUGH SUMMARY: ${h.summary}`,
                 intent === 'book'
-                    ? `NEXT: the customer is picking a time on the Cal.com "${calName}" page now. A Cal.com booking email means they booked. No booking email yet means they have not booked. No deposit is taken; they pay at pickup.`
+                    ? `NEXT: the customer is picking a time on the Cal.com "${calName}" page now. A Cal.com booking email means they booked. No booking email yet means they have not booked. They pay at pickup.`
                     : 'NEXT: reply to the customer with a quote. They have not picked a time and will book by replying to your email.',
                 `CAME FROM: ${!h ? 'the form only (no walkthrough or quote tool used)' : h.src === 'quote' ? 'the instant quote tool on the contact page' : `the walkthrough on ${(h.url || '').split('#')[0] || 'a service page'}`}`,
                 window.labReferralText && window.labReferralText() && `REFERRAL: ${window.labReferralText()}`,
@@ -598,7 +598,7 @@
             el.innerHTML = `<div class="lf-done" role="status" tabindex="-1">
             <p class="lf-done-h">${c.back ? `<strong>Welcome back${c.first ? `, ${esc(c.first)}` : ''}.</strong> Pick a time to finish booking your ${c.vehicle ? esc(c.vehicle) : 'vehicle'}.` : '<strong>Got it!</strong> Our team has your request.'}</p>
             ${c.est ? `<p class="lf-est-done">Your price: <strong>${esc(c.est.total)}</strong> (starting price).</p>` : ''}
-            <p>${url ? `Pick ${drop ? 'your drop-off' : 'a'} time below. ` : ''}No deposit needed. You pay when you pick up your vehicle.</p>
+            <p>${url ? `Pick ${drop ? 'your drop-off' : 'a'} time below. ` : ''}You pay when you pick up your vehicle.</p>
             ${url && !prefilled ? `<p class="lf-note">Book under <strong>${esc(c.name)}</strong> and <strong>${esc(c.email)}</strong> (same as above) so we can match your time to your request.</p>` : ''}
             ${drop ? '<p class="lf-fine">Drop-off is 8:00 to 9:00 AM, Monday to Friday (Fort St. John time).</p>' : ''}
             ${url ? `<iframe src="${esc(url)}" title="Pick a time" loading="lazy" class="lf-cal"></iframe>
