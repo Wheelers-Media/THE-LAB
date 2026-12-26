@@ -1,5 +1,10 @@
 // Shared site chrome behaviour: currency toggle, mobile menu, cart badge, current-page highlight.
 // Loaded (not deferred) in <head> on every page so window.setCurrency exists before the service-page builders wrap it.
+// The follow-up email's personal link (/contact/#finish=<token>): kept for intake.js and taken out of the address
+// bar here, before the pixel below can read it.
+window.labFinish = (location.hash.match(/^#finish=([0-9a-f]{32})$/) || [])[1];
+if (window.labFinish) history.replaceState(null, '', location.pathname + location.search);
+
 // ── Meta pixel ───────────────────────────────────────────────────────────────
 // Dataset "666" (THE LAB) in Eric's Meta Business account. PageView on every page; AddToCart fires from store.js
 // and the diesel builder through window.labTrack. Shopify's Facebook & Instagram channel sends InitiateCheckout and
