@@ -15,6 +15,7 @@
         el.textContent = `${type === 'detailing' ? 'Detailing drop-off' : 'Drop-off'}: ${day} at ${time}`;
         el.hidden = false;
     }
+    if (type === 'detailing') document.querySelectorAll('[data-detailing]').forEach((item) => { item.hidden = false; });
     if (location.search) history.replaceState(null, '', location.pathname);
 
     // Meta pixel: count the booking once. The website's embedded calendar already sends Schedule when it sees the booking
