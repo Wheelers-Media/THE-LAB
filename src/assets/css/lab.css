@@ -737,6 +737,7 @@ body:has(.wz-nav) a[aria-label^="Text us"] span:first-of-type { display:none; }
 .cart-go:hover { background:#1F55DB; }
 .cart-go:disabled { opacity:.4; cursor:not-allowed; background:var(--brand); }
 .cart-note { margin:12px 0 0; text-align:center; color:var(--mute); font-size:12px; }
+.cart-note a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
 
 /* ── Store: product page skin. Scoped to #pdp-container; the configurator markup and the selectors store.js uses stay as they are ── */
 .pdp-crumb { padding-top:24px; }
@@ -1161,6 +1162,21 @@ main img { background-color:var(--panel); }
 
 /* Quote tool (quote.js) and service tiles */
 .lf-sr, .lf-hide { position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+/* vehicle picker (vehicle-size.js): year and make side by side, then model, then the questions only some vehicles need */
+.veh-pick { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:16px 10px; }
+.veh-f { grid-column:1 / -1; min-width:0; }
+.veh-f--half { grid-column:auto; }
+.veh-f .lf-label { margin-bottom:8px; }
+.veh-f .lq-seg { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.veh-f .lf-select:disabled { opacity:.5; cursor:not-allowed; }
+.lab-page .veh-result { min-height:1.5em; margin:16px 0 0; color:var(--mute); }
+.veh-result strong { margin-right:6px; color:#fff; }
+.lab-page .veh-text { margin:10px 0 0; }
+.lab-page .veh-hint { margin:10px 0 0; }
+.veh-text a, .lf-note a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
+.lf-opts .lf-label[for="lq-van"] { margin-top:12px; }
+#lq-van { margin-bottom:12px; }
+.lf-carry { display:none; }
 .lf-tiles { display:grid; gap:10px; }
 .lf-tile { display:grid; gap:4px; text-align:left; min-height:76px; padding:16px 18px; background:var(--panel); border:1px solid var(--line); border-radius:0; color:var(--text); font:inherit; cursor:pointer; }
 .lf-tile strong { font-size:1.6rem; line-height:1; }
@@ -1321,6 +1337,10 @@ body:has(.pdp-sticky:not([hidden])) .te-fab { bottom:88px; }
 
 /* Shared FAQ accordion (service pages) */
 .faq-sec { padding-block:var(--sp-5); }
+.faq-sec > .lede { margin-block:var(--sp-4) var(--sp-5); }
+.faq-sec .two-col { row-gap:0; }
+.faq-sec .two-col p { margin:var(--sp-2) 0 var(--sp-5); max-width:var(--measure); }
+.faq-sec > p a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
 .faq-kick { margin:0 0 var(--sp-3); color:var(--mute); text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; }
 .faq { margin-top:var(--sp-5); border-top:1px solid var(--line); }
 .faq details { border-bottom:1px solid var(--line); }

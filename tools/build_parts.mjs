@@ -9,6 +9,7 @@
 //   src/pages/store/<category>/index.html        egr, exhaust, ccv, accessories
 //   src/assets/js/parts-index.js                 which parts have a page
 //   src/pages/sitemap.xml                        the fixed pages plus all of the above
+//   src/pages/index.html                         the EGR and exhaust "Starting at" prices
 //
 // Vercel runs it on every deploy (vercel.json buildCommand). If Shopify cannot
 // be reached it changes nothing and exits 0, so a Shopify outage never blocks
@@ -25,6 +26,7 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PAGES = path.join(ROOT, "src", "pages");
 const SITE = "https://thelabfsj.ca";
 const TEMPLATE = path.join(PAGES, "store", "product", "index.html");
+const HOME = path.join(PAGES, "index.html");
 const PARTS_DIR = path.join(PAGES, "store", "parts");
 const INDEX_JS = path.join(ROOT, "src", "assets", "js", "parts-index.js");
 const SITEMAP = path.join(PAGES, "sitemap.xml");
@@ -326,6 +328,20 @@ const writeCategories = (template, built) => {
 };
 
 // ── run ─────────────────────────────────────────────────────────
+/** Lowest price of a complete kit, for the "Starting at" lines on the home page. */
+export const KITS = { egr: /\bEGR Delete Kit\b/i, exhaust: /\d["\u201d] (Polished )?Exhaust$/i };
+export const stampHomePrices = (home, catalog) =>
+  Object.entries(KITS).reduce((html, [key, re]) => {
+    const prices = catalog.filter((p) => re.test(plain(p.name)) && p.price > 0).map((p) => p.price);
+    if (!prices.length) return html;
+    const low = Math.min(...prices);
+    const shown = low.toLocaleString("en-CA", { minimumFractionDigits: low % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    return html.replace(
+      new RegExp(`<!-- from:${key} -->[\\s\\S]*?<!-- /from:${key} -->`),
+      () => `<!-- from:${key} -->Starting at <span data-price-cad="${low.toFixed(2)}">$${shown} CAD</span>.<!-- /from:${key} -->`,
+    );
+  }, home);
+
 const main = async () => {
   const at = process.argv.indexOf("--fixture");
   const fixture = at > 0 ? JSON.parse(fs.readFileSync(process.argv[at + 1], "utf8")) : null;
@@ -360,6 +376,10 @@ const main = async () => {
   }
 
   writeCategories(template, built);
+
+  const home = fs.readFileSync(HOME, "utf8");
+  const stamped = stampHomePrices(home, catalog);
+  if (stamped !== home) fs.writeFileSync(HOME, stamped);
 
   const map = Object.fromEntries(built.map(({ p, slug }) => [p.id, slug]));
   fs.writeFileSync(
