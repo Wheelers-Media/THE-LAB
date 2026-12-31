@@ -31,10 +31,12 @@
         ::selection { background:#2A64F5; color:#fff; }
     </style>
     <link rel="stylesheet" href="/assets/css/lab.css?v=7630140b">
+    <link rel="stylesheet" href="/assets/css/gallery.css?v=017ebc27">
     <link rel="stylesheet" href="/assets/css/tailwind.css?v=a495163a">
     <script src="/assets/js/reviews.js?v=844ec4a8" defer></script>
     <script src="/assets/js/chrome.js?v=1cb0cdbc"></script>
     <script src="/assets/js/reveal.js?v=912fb70a" defer></script>
+    <script src="/assets/js/gallery.js?v=0d5ef33a" defer></script>
 
     <script type="application/ld+json" data-seo-schema>{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thelabfsj.ca/"}, {"@type": "ListItem", "position": 2, "name": "Boutique", "item": "https://thelabfsj.ca/boutique/"}, {"@type": "ListItem", "position": 3, "name": "Window Tinting", "item": "https://thelabfsj.ca/boutique/tinting/"}]}, {"@type": "Service", "name": "Window Tinting in Fort St. John", "serviceType": "Vehicle window tinting", "description": "SunTek carbon and ceramic window film for cars, trucks and SUVs.", "provider": {"@id": "https://thelabfsj.ca/#business"}, "areaServed": {"@type": "City", "name": "Fort St. John, BC"}, "url": "https://thelabfsj.ca/boutique/tinting/"}]}</script>
 </head>
@@ -277,6 +279,27 @@
         </section>
 
         <!-- Local guide: prices here repeat the price list above; change both together -->
+        <section class="wrap gal-sec" aria-labelledby="ba-h">
+            <div class="gal-solo">
+                <div class="gal-solo-copy">
+                    <h2 id="ba-h" class="display bay-title">See the difference.</h2>
+                    <p class="lede">Front side window on a Chevrolet 2500 HD, before and after film. Drag the handle to compare.</p>
+                    <a class="textlink" href="#build">Build your tint</a>
+                </div>
+                <div class="gal-pair">
+                    <div class="ba">
+                        <img src="/assets/gallery/tint-chevy-2500-front-window-before.jpg" alt="Before: white Chevrolet 2500 HD with a clear front side window" width="900" height="600" loading="lazy" draggable="false">
+                        <img class="ba-after" src="/assets/gallery/tint-chevy-2500-front-window-after.jpg" alt="After: the same truck with a dark tinted front side window" width="900" height="600" loading="lazy" draggable="false">
+                        <span class="ba-line" aria-hidden="true"></span>
+                        <span class="ba-tag ba-tag--b" aria-hidden="true">Before</span>
+                        <span class="ba-tag ba-tag--a" aria-hidden="true">After</span>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Front window tint">
+                    </div>
+                </div>
+            </div>
+            <p class="gal-note">Real jobs from our shop. Lighting and framing are edited, the work is not.</p>
+        </section>
+
         <section class="wrap faq-sec" aria-labelledby="lg-h">
             <h2 id="lg-h" class="display bay-title">Window tint for cars, trucks, SUVs and vans.</h2>
             <p class="lede">Low winter sun, long highway drives and hot summer afternoons are all easier behind good film. Here is what a full vehicle starts at in our Fort St. John shop.</p>
