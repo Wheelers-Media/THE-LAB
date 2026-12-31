@@ -52,5 +52,11 @@
 .gal-solo { display:grid; gap:var(--sp-5); }
 .gal-solo .gal-pair { min-width:0; }
 .gal-solo-copy .lede { margin-bottom:var(--sp-4); }
+.gal-grid .gal-wide { aspect-ratio:16/9; }
+.gal-grid.gal-grid--1 { grid-template-columns:1fr; }
+.gal-sec + .cfm { margin-top:var(--section-y); }
+.gal-builds { margin-top:var(--sp-7); }
+@media (max-width:767px) { .gal-builds { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-4) var(--sp-3); } }
+.gal-builds figure { margin:0; }
 .gal-more { margin:var(--sp-5) 0 0; }
 @media (min-width:1024px) { .gal-solo { grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--sp-7); align-items:center; } }
