@@ -5,10 +5,14 @@
 
 /* Fading slideshow: slides share one grid cell, only opacity animates */
 .gal-show { position:relative; }
-.gal-slides { display:grid; border-radius:var(--r-card); overflow:hidden; background:var(--panel); }
-.gal-slide { grid-area:1/1; position:relative; opacity:0; visibility:hidden; transition:opacity 600ms var(--ease-out), visibility 0s 600ms; }
-.gal-slide.is-on { opacity:1; visibility:visible; transition:opacity 600ms var(--ease-out), visibility 0s; }
-.gal-slide img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.gal-slides { touch-action:pan-y pinch-zoom; display:grid; border-radius:var(--r-card); overflow:hidden; background:var(--panel); }
+.gal-slide { grid-area:1/1; position:relative; opacity:0; visibility:hidden; transition:opacity 400ms var(--ease-out), visibility 0s 400ms; }
+.gal-slide.is-on { opacity:1; visibility:visible; transition:opacity 400ms var(--ease-out), visibility 0s; }
+/* finger swipe: the two photos follow the finger, then settle; no fade */
+.gal-slides.is-swipe .gal-slide { transition:none; }
+.gal-slide.is-drag { opacity:1; visibility:visible; will-change:transform; }
+.gal-slides.is-settle .gal-slide.is-drag { transition:transform 260ms var(--ease-out); }
+.gal-slide img { -webkit-user-drag:none; display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
 .lab-page .gal-slide figcaption { margin:0; padding:var(--sp-3) var(--sp-4); color:var(--text); font-size:15px; font-weight:600; background:var(--panel); }
 .gal-ctrl { display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-3); }
 .gal-ctrl[hidden] { display:none; }
@@ -60,3 +64,10 @@
 .gal-builds figure { margin:0; }
 .gal-more { margin:var(--sp-5) 0 0; }
 @media (min-width:1024px) { .gal-solo { grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--sp-7); align-items:center; } }
+
+/* One tall photo beside two stacked ones */
+@media (min-width:768px) {
+    .gal-grid--tall .gal-tall { grid-row:span 2; display:flex; flex-direction:column; }
+    .gal-grid--tall .gal-tall img { flex:1; min-height:0; height:0; aspect-ratio:auto; }
+}
+@media (max-width:767px) { .gal-grid--tall .gal-tall img { aspect-ratio:4/5; } }
