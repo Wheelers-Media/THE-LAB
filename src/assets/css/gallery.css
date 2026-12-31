@@ -1,4 +1,4 @@
-/* /gallery/: fading shop slideshow, before and after sliders, photo groups */
+/* Gallery page, and the sliders and slideshow on the service pages and home: fading shop slideshow, before and after sliders, photo groups */
 .gal-sec { padding-top:var(--section-y); }
 .gal-note { font-size:13.5px; margin:var(--sp-4) 0 0; }
 .gal-sec > .lede { margin-bottom:var(--sp-5); }
@@ -47,3 +47,10 @@
 }
 @media (min-width:1024px) { .gal-grid--3 { grid-template-columns:repeat(3,1fr); } }
 @media (prefers-reduced-motion:reduce) { .gal-slide, .gal-slide.is-on { transition:none; } }
+
+/* One pair or slideshow beside its text (service pages, home) */
+.gal-solo { display:grid; gap:var(--sp-5); }
+.gal-solo .gal-pair { min-width:0; }
+.gal-solo-copy .lede { margin-bottom:var(--sp-4); }
+.gal-more { margin:var(--sp-5) 0 0; }
+@media (min-width:1024px) { .gal-solo { grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--sp-7); align-items:center; } }

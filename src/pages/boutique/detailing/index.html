@@ -31,9 +31,11 @@
         ::selection { background:#2A64F5; color:#fff; }
     </style>
     <link rel="stylesheet" href="/assets/css/lab.css?v=7630140b">
+    <link rel="stylesheet" href="/assets/css/gallery.css?v=6a4e34d6">
     <link rel="stylesheet" href="/assets/css/tailwind.css?v=a495163a">
     <script src="/assets/js/chrome.js?v=1cb0cdbc"></script>
     <script src="/assets/js/reveal.js?v=912fb70a" defer></script>
+    <script src="/assets/js/gallery.js?v=0d5ef33a" defer></script>
     <script src="/assets/js/reviews.js?v=844ec4a8" defer></script>
 
     <script type="application/ld+json" data-seo-schema>{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thelabfsj.ca/"}, {"@type": "ListItem", "position": 2, "name": "Boutique", "item": "https://thelabfsj.ca/boutique/"}, {"@type": "ListItem", "position": 3, "name": "Detailing", "item": "https://thelabfsj.ca/boutique/detailing/"}]}, {"@type": "Service", "name": "Car & Truck Detailing in Fort St. John", "serviceType": "Car detailing", "description": "Interior, exterior and complete detailing packages for cars, trucks and SUVs, plus add-ons and monthly memberships.", "provider": {"@id": "https://thelabfsj.ca/#business"}, "areaServed": {"@type": "City", "name": "Fort St. John, BC"}, "url": "https://thelabfsj.ca/boutique/detailing/"}]}</script>
@@ -321,19 +323,85 @@
 
         <!-- Add-ons -->
                 <!-- Reviews -->
-        <section class="wrap results" aria-labelledby="rs-h">
+        <section class="wrap gal-sec" aria-labelledby="rs-h">
             <h2 id="rs-h" class="display bay-title">Work from our bay.</h2>
-            <div class="results-grid">
-                <figure><img src="/assets/headrest-before.jpg" width="750" height="1000" loading="lazy" alt="Grey cloth headrest stained and covered in pet hair before cleaning"><figcaption>Before</figcaption></figure>
-                <figure><img src="/assets/headrest-after.jpg" width="750" height="1000" loading="lazy" alt="The same cloth headrest clean and even-toned after a deep clean"><figcaption>After a deep clean</figcaption></figure>
-                <figure class="results-wide"><img src="/assets/headlight-restoration.jpg" width="1350" height="1688" loading="lazy" alt="Before and after of a yellowed, hazy headlight restored to clear at THE LAB"><figcaption>Headlight restoration, an add-on for <span data-price-cad="150.00">$150 CAD</span></figcaption></figure>
+            <p class="lede">Drag the handle to compare. Each pair is one job on one vehicle.</p>
+            <div class="gal-pairs">
+                <article class="gal-pair">
+                    <div class="ba">
+                        <img src="/assets/gallery/detailing-ford-super-duty-driver-side-before.jpg" alt="Before: muddy floor mat and torn seat cover in a Ford Super Duty" width="900" height="600" loading="lazy" draggable="false">
+                        <img class="ba-after" src="/assets/gallery/detailing-ford-super-duty-driver-side-after.jpg" alt="After: clean floor mat and cloth seat in the same truck" width="900" height="600" loading="lazy" draggable="false">
+                        <span class="ba-line" aria-hidden="true"></span>
+                        <span class="ba-tag ba-tag--b" aria-hidden="true">Before</span>
+                        <span class="ba-tag ba-tag--a" aria-hidden="true">After</span>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Work truck, driver side">
+                    </div>
+                    <h3 class="display">Work truck, driver side</h3>
+                    <p>The old seat cover came off and the mud came out of the mat and carpet.</p>
+                </article>
+                <article class="gal-pair">
+                    <div class="ba">
+                        <img src="/assets/detail-floor-before.jpg" alt="Before: rear carpet of a truck cab matted with pet hair and dirt" width="900" height="600" loading="lazy" draggable="false">
+                        <img class="ba-after" src="/assets/detail-floor-after.jpg" alt="After: the same rear carpet clean with the pet hair gone" width="900" height="600" loading="lazy" draggable="false">
+                        <span class="ba-line" aria-hidden="true"></span>
+                        <span class="ba-tag ba-tag--b" aria-hidden="true">Before</span>
+                        <span class="ba-tag ba-tag--a" aria-hidden="true">After</span>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Pet hair">
+                    </div>
+                    <h3 class="display">Pet hair</h3>
+                    <p>Rear carpet of a truck cab, before and after an interior detail.</p>
+                </article>
+                <article class="gal-pair">
+                    <div class="ba">
+                        <img src="/assets/gallery/detailing-santa-fe-engine-bay-before.jpg" alt="Before: Hyundai Santa Fe engine bay covered in dust" width="900" height="600" loading="lazy" draggable="false">
+                        <img class="ba-after" src="/assets/gallery/detailing-santa-fe-engine-bay-after.jpg" alt="After: the same engine bay with clean black covers" width="900" height="600" loading="lazy" draggable="false">
+                        <span class="ba-line" aria-hidden="true"></span>
+                        <span class="ba-tag ba-tag--b" aria-hidden="true">Before</span>
+                        <span class="ba-tag ba-tag--a" aria-hidden="true">After</span>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Engine bay">
+                    </div>
+                    <h3 class="display">Engine bay</h3>
+                    <p>A dust-covered Hyundai Santa Fe engine bay, cleaned.</p>
+                </article>
+                <article class="gal-pair">
+                    <div class="ba">
+                        <img src="/assets/gallery/detailing-ram-headlight-restoration-before.jpg" alt="Before: hazy Ram headlight taped off for polishing" width="900" height="600" loading="lazy" draggable="false">
+                        <img class="ba-after" src="/assets/gallery/detailing-ram-headlight-restoration-after.jpg" alt="After: the same headlight, clear after polishing" width="900" height="600" loading="lazy" draggable="false">
+                        <span class="ba-line" aria-hidden="true"></span>
+                        <span class="ba-tag ba-tag--b" aria-hidden="true">Before</span>
+                        <span class="ba-tag ba-tag--a" aria-hidden="true">After</span>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Headlight restoration">
+                    </div>
+                    <h3 class="display">Headlight restoration</h3>
+                    <p>A hazy Ram headlight, polished clear.</p>
+                </article>
+                <article class="gal-pair">
+                    <div class="ba">
+                        <img src="/assets/gallery/detailing-ford-super-duty-passenger-side-before.jpg" alt="Before: dirt on the passenger floor mat and door sill of a Ford Super Duty" width="900" height="600" loading="lazy" draggable="false">
+                        <img class="ba-after" src="/assets/gallery/detailing-ford-super-duty-passenger-side-after.jpg" alt="After: the same passenger floor, clean" width="900" height="600" loading="lazy" draggable="false">
+                        <span class="ba-line" aria-hidden="true"></span>
+                        <span class="ba-tag ba-tag--b" aria-hidden="true">Before</span>
+                        <span class="ba-tag ba-tag--a" aria-hidden="true">After</span>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Work truck, passenger side">
+                    </div>
+                    <h3 class="display">Work truck, passenger side</h3>
+                    <p>Mat, carpet and door sill in the same truck.</p>
+                </article>
+                <article class="gal-pair">
+                    <div class="ba">
+                        <img src="/assets/detail-trunk-before.jpg" alt="Before: SUV cargo area with dirt, debris and scraps on the floor" width="900" height="600" loading="lazy" draggable="false">
+                        <img class="ba-after" src="/assets/detail-trunk-after.jpg" alt="After: the same SUV cargo area vacuumed and clean" width="900" height="600" loading="lazy" draggable="false">
+                        <span class="ba-line" aria-hidden="true"></span>
+                        <span class="ba-tag ba-tag--b" aria-hidden="true">Before</span>
+                        <span class="ba-tag ba-tag--a" aria-hidden="true">After</span>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Cargo area">
+                    </div>
+                    <h3 class="display">Cargo area</h3>
+                    <p>An SUV cargo area, before and after a deep clean.</p>
+                </article>
             </div>
-            <div class="results-grid results-grid--wide">
-                <figure><img src="/assets/detail-trunk-before.jpg" width="900" height="600" loading="lazy" alt="SUV cargo area with dirt, debris and scraps on the floor before detailing"><figcaption>Cargo area, before</figcaption></figure>
-                <figure><img src="/assets/detail-trunk-after.jpg" width="900" height="600" loading="lazy" alt="The same SUV cargo area vacuumed, clean and even-toned after detailing"><figcaption>After a deep clean</figcaption></figure>
-                <figure><img src="/assets/detail-floor-before.jpg" width="900" height="600" loading="lazy" alt="Rear carpet of a truck cab matted with pet hair and dirt before cleaning"><figcaption>Pet hair, before</figcaption></figure>
-                <figure><img src="/assets/detail-floor-after.jpg" width="900" height="600" loading="lazy" alt="The same rear carpet clean with the pet hair gone after detailing"><figcaption>Pet hair, gone</figcaption></figure>
-            </div>
+            <p class="gal-note">Real jobs from our shop. Lighting and framing are edited, the work is not.</p>
+            <p class="gal-more"><a class="textlink" href="/gallery/">See the full gallery</a></p>
         </section>
 
         <!-- Local guide: prices here repeat the packages above; change both together -->

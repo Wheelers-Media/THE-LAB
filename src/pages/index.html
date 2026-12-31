@@ -27,6 +27,7 @@
         ::selection { background: #2A64F5; color: #fff; }
     </style>
     <link rel="stylesheet" href="/assets/css/lab.css?v=7630140b">
+    <link rel="stylesheet" href="/assets/css/gallery.css?v=6a4e34d6">
     <link rel="stylesheet" href="/assets/css/tailwind.css?v=a495163a">
     <link rel="stylesheet" href="/assets/css/promo-slides.css?v=8cf49ce3">
     <script src="/assets/js/chrome.js?v=1cb0cdbc"></script>
@@ -71,6 +72,7 @@
   ]
 }</script>
     <script src="/assets/js/reveal.js?v=912fb70a" defer></script>
+    <script src="/assets/js/gallery.js?v=0d5ef33a" defer></script>
     <script src="/assets/js/reviews.js?v=844ec4a8" defer></script>
     <script src="/assets/js/promo-slides.js?v=47b9ecaf" defer></script>
 </head>
@@ -263,6 +265,28 @@
         </div>
     </section>
 
+    <!-- Before and after (slider: gallery.js) -->
+    <section class="wrap gal-sec" aria-labelledby="ba-h">
+        <div class="gal-solo">
+            <div class="gal-solo-copy">
+                <h2 id="ba-h" class="display bay-title">Before and after</h2>
+                <p class="lede">Interior detail on a Ford Super Duty work truck. Drag the handle to compare.</p>
+                <a class="textlink" href="/gallery/#gal-ba">See more before and afters</a>
+            </div>
+            <div class="gal-pair">
+                    <div class="ba">
+                        <img src="/assets/gallery/detailing-ford-super-duty-driver-side-before.jpg" alt="Before: muddy floor mat and torn seat cover in a Ford Super Duty" width="900" height="600" loading="lazy" draggable="false">
+                        <img class="ba-after" src="/assets/gallery/detailing-ford-super-duty-driver-side-after.jpg" alt="After: clean floor mat and cloth seat in the same truck" width="900" height="600" loading="lazy" draggable="false">
+                        <span class="ba-line" aria-hidden="true"></span>
+                        <span class="ba-tag ba-tag--b" aria-hidden="true">Before</span>
+                        <span class="ba-tag ba-tag--a" aria-hidden="true">After</span>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Work truck interior detail">
+                    </div>
+            </div>
+        </div>
+        <p class="gal-note">Real jobs from our shop. Lighting and framing are edited, the work is not.</p>
+    </section>
+
     <!-- Reviews: Google + Facebook via reviews.js (reviews-all.json); the quotes inside are the fallback -->
     <section data-reviews class="proof wrap" aria-labelledby="rv-h">
         <h2 id="rv-h" class="display bay-title">From our clients</h2>
@@ -273,8 +297,36 @@
     </section>
 
     <!-- The shop -->
-    <section class="shop" aria-label="The shop">
-        <img src="/assets/HERO-IMAGE.jpg" width="1024" height="527" loading="lazy" alt="THE LAB shop at dusk with a lifted GMC, a Ford pickup, an SUV and a side-by-side parked out front">
+    <section class="wrap gal-sec" aria-labelledby="shop-h">
+        <h2 id="shop-h" class="display bay-title">Outside the shop</h2>
+            <div class="gal-show" role="group" aria-roledescription="slideshow" aria-label="Vehicles outside the shop">
+                <div class="gal-slides">
+                    <figure class="gal-slide is-on">
+                        <img src="/assets/gallery/shop-front-ram-black-golden-hour.jpg" alt="Lifted black Ram heavy duty truck parked outside THE LAB in Fort St. John" width="1600" height="900" loading="lazy">
+                        <figcaption>Lifted Ram with a front bumper and winch</figcaption>
+                    </figure>
+                    <figure class="gal-slide" aria-hidden="true">
+                        <img data-src="/assets/gallery/shop-front-chevy-high-country-storm.jpg" alt="Dark Chevrolet Silverado HD High Country parked outside THE LAB" width="1600" height="900">
+                        <figcaption>Chevrolet Silverado HD High Country</figcaption>
+                    </figure>
+                    <figure class="gal-slide" aria-hidden="true">
+                        <img data-src="/assets/gallery/shop-front-ford-dually-sunrise.jpg" alt="Dark blue Ford Super Duty dually parked outside THE LAB" width="1600" height="900">
+                        <figcaption>Ford Super Duty dually</figcaption>
+                    </figure>
+                    <figure class="gal-slide" aria-hidden="true">
+                        <img data-src="/assets/gallery/shop-front-cfmoto-side-by-side.jpg" alt="Black four-door CFMOTO side-by-side parked outside THE LAB" width="1600" height="900">
+                        <figcaption>CFMOTO UFORCE side-by-side</figcaption>
+                    </figure>
+                </div>
+                <div class="gal-ctrl" hidden>
+                    <button type="button" class="gal-prev" aria-label="Previous photo">&larr;</button>
+                    <button type="button" class="gal-next" aria-label="Next photo">&rarr;</button>
+                    <button type="button" class="gal-play">Pause</button>
+                    <p class="gal-count"></p>
+                </div>
+            </div>
+            <p class="gal-note">Real vehicles from our shop. Skies, lighting and parking angle are edited.</p>
+            <p class="gal-more"><a class="textlink" href="/gallery/">See the full gallery</a></p>
     </section>
 
 
