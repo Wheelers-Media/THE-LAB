@@ -87,7 +87,7 @@
 .dx-costs { background: var(--panel); padding: var(--section-y) 0; }
 .dx-costs .bills { gap: var(--sp-5); margin-top: var(--sp-6); }
 .dx-costs .bill { background: var(--ink); border-radius: var(--r-card); padding: var(--sp-6) var(--sp-5); gap: 0; }
-.dx-costs .bill-logo { mix-blend-mode: screen; height: 36px; width: auto; max-width: 84px; object-fit: contain; object-position: left; margin-bottom: var(--sp-5); }
+.dx-costs .bill-logo { filter: brightness(.9) contrast(1.4); mix-blend-mode: screen; height: 36px; width: auto; max-width: 84px; object-fit: contain; object-position: left; margin-bottom: var(--sp-5); }
 .dx-costs .bill h3 { font-size: var(--fs-h3); margin: 0 0 var(--sp-2); }
 .dx-costs .bill-total { font-size: 3.4rem; margin: 0 0 var(--sp-3); }
 .dx-costs .bill .btn { margin-top: var(--sp-5); justify-self: start; }
