@@ -31,7 +31,7 @@
         .prose-lab strong { color: #e4e4e7; font-weight: 600; }
     </style>
     <link rel="stylesheet" href="/assets/css/lab.css?v=7630140b">
-    <link rel="stylesheet" href="/assets/css/diesel-index.css?v=eb663115">
+    <link rel="stylesheet" href="/assets/css/diesel-index.css?v=91fb69c3">
     <link rel="stylesheet" href="/assets/css/diesel-builder.css?v=4791fa93">
     <link rel="stylesheet" href="/assets/css/gallery.css?v=017ebc27">
     <link rel="stylesheet" href="/assets/css/tailwind.css?v=a495163a">
@@ -235,6 +235,13 @@
             </div>
         </section>
 
+        <div class="site-wrap">
+            <div class="dx-other">
+                <p><strong class="display">Don&rsquo;t see your truck?</strong> Browse every part, or tell us what you drive.</p>
+                <div class="btns"><a class="btn btn-ghost" href="/store/catalog/">Browse all parts</a><a class="btn btn-ghost" href="/contact/?service=Custom%20Tuning#form">Request a quote</a></div>
+            </div>
+        </div>
+
         <section class="site-wrap dx-how" aria-labelledby="dx-how-h">
             <h2 class="display bay-title" id="dx-how-h">Ship it or fit it</h2>
             <ol class="dx-steps">
@@ -242,6 +249,10 @@
                 <li><span><strong>Build your package.</strong> Parts your truck needs are added for you, and the total updates as you go.</span></li>
                 <li><span><strong>Get it your way.</strong> Parts ship across Canada, or we fit them at our shop in Fort St. John.</span></li>
             </ol>
+        </section>
+
+        <div class="dx-strip">
+            <div class="site-wrap">
             <div class="dx-brands">
                 <p class="dx-brands-h">Tunes and parts from</p>
                 <ul>
@@ -251,8 +262,8 @@
                     <li><img src="/assets/Polar-Diesel-Logo.webp" width="600" height="600" alt="Polar Diesel" loading="lazy"></li>
                 </ul>
             </div>
-            <p class="db-hint">Don&rsquo;t see your truck? <a href="/store/catalog/">Browse all parts</a>, call or text <a href="tel:+12502619502">(250) 261-9502</a> or <a href="/contact/?service=Custom%20Tuning#form">request a quote</a>.</p>
-        </section>
+            </div>
+        </div>
 
         <section class="site-wrap gal-sec" aria-labelledby="fit-h">
             <div class="gal-solo">
@@ -275,15 +286,35 @@
         </section>
 
         <!-- Real bills from our shop, customer names left off (Eric, 2026-12-07) -->
-        <section class="site-wrap bills-sec" aria-labelledby="bl-h">
-            <p class="faq-kick">Real builds</p>
-            <h2 id="bl-h" class="display bay-title">What real builds cost.</h2>
-            <div class="bills">
-                <article class="bill"><p class="bill-what">Duramax L5P</p><p class="bill-total">$5,378</p><p>Fitted at THE LAB.</p></article>
-                <article class="bill"><p class="bill-what">2023+ 6.7L Powerstroke</p><p class="bill-total">$7,149</p><p>Full build, fitted at THE LAB.</p></article>
-                <article class="bill"><p class="bill-what">6.7L Cummins</p><p class="bill-total">$5,073</p><p>Fitted at THE LAB.</p></article>
+        <section class="bills-sec dx-costs" aria-labelledby="bl-h">
+            <div class="site-wrap">
+                <h2 id="bl-h" class="display bay-title">What real builds cost.</h2>
+                <p class="lede">Real bills from our shop, customer names left off. Every truck is different, so build yours to see your own total.</p>
+                <div class="bills">
+                    <article class="bill">
+                        <img class="bill-logo" src="/assets/ford-logo.png" width="1004" height="362" alt="" loading="lazy">
+                        <h3 class="display">2023+ 6.7L Powerstroke</h3>
+                        <p class="bill-total">$7,149</p>
+                        <p>Full build, fitted at THE LAB.</p>
+                        <a class="btn btn-ghost" href="/diesel/powerstroke-2023-2026/">Build yours</a>
+                    </article>
+                    <article class="bill">
+                        <img class="bill-logo" src="/assets/ram-logo.png" width="2500" height="2250" alt="" loading="lazy">
+                        <h3 class="display">6.7L Cummins</h3>
+                        <p class="bill-total">$5,073</p>
+                        <p>Fitted at THE LAB.</p>
+                        <a class="btn btn-ghost" href="#ram">Build yours</a>
+                    </article>
+                    <article class="bill">
+                        <img class="bill-logo" src="/assets/gm-logo.png" width="394" height="394" alt="" loading="lazy">
+                        <h3 class="display">Duramax L5P</h3>
+                        <p class="bill-total">$5,378</p>
+                        <p>Fitted at THE LAB.</p>
+                        <a class="btn btn-ghost" href="#gm">Build yours</a>
+                    </article>
+                </div>
+                <p class="gal-note">Off-Road and Sanctioned Racing Use Only. Not legal for use on pollution-controlled vehicles driven on public roads.</p>
             </div>
-            <p class="db-hint">Real bills from our shop, customer names left off. Every truck is different: <a href="#ford">build yours</a> to see your own total as you go. Off-Road and Sanctioned Racing Use Only. Not legal for use on pollution-controlled vehicles driven on public roads.</p>
         </section>
 
         <!-- Reviews that mention this service: reviews.js renders them from reviews-all.json; the quote is the fallback -->
