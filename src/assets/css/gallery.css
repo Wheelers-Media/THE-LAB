@@ -1,0 +1,49 @@
+/* /gallery/: fading shop slideshow, before and after sliders, photo groups */
+.gal-sec { padding-top:var(--section-y); }
+.gal-note { font-size:13.5px; margin:var(--sp-4) 0 0; }
+.gal-sec > .lede { margin-bottom:var(--sp-5); }
+
+/* Fading slideshow: slides share one grid cell, only opacity animates */
+.gal-show { position:relative; }
+.gal-slides { display:grid; border-radius:var(--r-card); overflow:hidden; background:var(--panel); }
+.gal-slide { grid-area:1/1; position:relative; opacity:0; visibility:hidden; transition:opacity 600ms var(--ease-out), visibility 0s 600ms; }
+.gal-slide.is-on { opacity:1; visibility:visible; transition:opacity 600ms var(--ease-out), visibility 0s; }
+.gal-slide img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.lab-page .gal-slide figcaption { margin:0; padding:var(--sp-3) var(--sp-4); color:var(--text); font-size:15px; font-weight:600; background:var(--panel); }
+.gal-ctrl { display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-3); }
+.gal-ctrl[hidden] { display:none; }
+.gal-ctrl button { min-width:44px; min-height:44px; padding:0; border:1px solid var(--line); border-radius:var(--r-btn); background:transparent; color:var(--text); font:600 14px 'Barlow',sans-serif; cursor:pointer; }
+.gal-ctrl button:hover { border-color:var(--text); }
+.gal-ctrl button:focus-visible, .gal-filters button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.gal-ctrl .gal-play { padding:0 var(--sp-4); }
+.gal-count { margin:0 0 0 auto; font-size:14px; font-variant-numeric:tabular-nums; }
+
+/* Before and after */
+.gal-filters { display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-bottom:var(--sp-5); }
+.gal-filters[hidden] { display:none; }
+.gal-pairs { display:grid; gap:var(--sp-6) var(--sp-5); }
+.gal-pair[hidden] { display:none; }
+.ba { --p:50; position:relative; aspect-ratio:3/2; overflow:hidden; border-radius:var(--r-card); background:var(--panel); container-type:inline-size; cursor:ew-resize; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.ba img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.ba .ba-after { clip-path:inset(0 0 0 calc(var(--p) * 1%)); }
+.ba-line { position:absolute; top:0; bottom:0; left:-1px; width:2px; background:#fff; transform:translateX(calc(var(--p) * 1cqw)); pointer-events:none; }
+.ba-line::after { content:''; position:absolute; top:50%; left:50%; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat; box-shadow:0 2px 12px rgba(0,0,0,.45); }
+.ba-tag { position:absolute; bottom:var(--sp-3); padding:4px 10px; border-radius:6px; background:rgba(10,10,11,.78); color:#fff; font-size:13px; font-weight:700; pointer-events:none; }
+.ba-tag--b { left:var(--sp-3); }
+.ba-tag--a { right:var(--sp-3); }
+.ba input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
+.ba:has(input:focus-visible) { outline:2px solid #fff; outline-offset:3px; }
+.gal-pair h3 { font-size:var(--fs-h3); margin:var(--sp-4) 0 var(--sp-1); }
+.gal-pair p { margin:0; font-size:16px; }
+.gal-off { font-size:13.5px !important; margin-top:var(--sp-2) !important; }
+
+/* Photo groups */
+.gal-group + .gal-group { margin-top:var(--sp-7); }
+.gal-group h3 { font-size:var(--fs-h3); margin:0 0 var(--sp-4); }
+.gal-grid { display:grid; gap:var(--sp-5); }
+.gal-grid img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:var(--r-card); }
+@media (min-width:768px) {
+    .gal-pairs, .gal-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (min-width:1024px) { .gal-grid--3 { grid-template-columns:repeat(3,1fr); } }
+@media (prefers-reduced-motion:reduce) { .gal-slide, .gal-slide.is-on { transition:none; } }
