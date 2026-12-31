@@ -173,3 +173,11 @@
 .gx-faq .gx-list li:last-child { border-bottom:0; }
 @media (min-width:768px) { .gx-drawer summary { pointer-events:none; } .gx-drawer summary::after { display:none; } }
 @media (max-width:767px) { .gx-drawer { margin-top:var(--sp-5); border-top:1px solid var(--line); border-bottom:1px solid var(--line); } }
+
+/* On the lot: one tall photo, the rest landscape */
+.gx-lot { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-4) var(--sp-3); }
+.gx-lot figure { margin:0; }
+.gx-lot img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:var(--r-card); }
+.gx-lot-tall { grid-row:span 2; display:flex; flex-direction:column; }
+.gx-lot .gx-lot-tall img { flex:1; min-height:0; height:0; aspect-ratio:auto; }
+@media (min-width:1024px) { .gx-lot { grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sp-5); } }
