@@ -32,12 +32,13 @@
     </style>
     <link rel="stylesheet" href="/assets/css/lab.css?v=3937a1e4">
     <link rel="stylesheet" href="/assets/css/gallery.css?v=4e0b1983">
-    <link rel="stylesheet" href="/assets/css/gridiron.css?v=61efb08d">
+    <link rel="stylesheet" href="/assets/css/gridiron.css?v=fe1eb296">
     <link rel="stylesheet" href="/assets/css/tailwind.css?v=a495163a">
     <script src="/assets/js/chrome.js?v=1cb0cdbc"></script>
     <script src="/assets/js/reveal.js?v=912fb70a" defer></script>
     <script src="/assets/js/hero-fade.js?v=d3cb32b3" defer></script>
     <script src="/assets/js/gallery.js?v=e34a0b4e" defer></script>
+    <script src="/assets/js/gridiron-swap.js?v=83a528ca" defer></script>
 
     <script type="application/ld+json" data-seo-schema>{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thelabfsj.ca/"}, {"@type": "ListItem", "position": 2, "name": "Gridiron Bumpers", "item": "https://thelabfsj.ca/gridiron/"}]}, {"@type": "Service", "name": "Gridiron Bumper Sales & Installation in Fort St. John", "serviceType": "Truck bumper installation", "description": "Gridiron steel bumpers for Ram, Ford, Chevrolet and GMC heavy-duty trucks, sold and installed.", "provider": {"@id": "https://thelabfsj.ca/#business"}, "areaServed": {"@type": "City", "name": "Fort St. John, BC"}, "url": "https://thelabfsj.ca/gridiron/"}]}</script>
 </head>
@@ -156,17 +157,14 @@
             </div>
         </section>
 
-        <ul class="wrap gx-proof" aria-label="Gridiron at a glance">
-            <li><b>3/16&Prime;</b><span>Steel construction</span></li>
-            <li><b>Canadian</b><span>Built in Fort St. John, BC</span></li>
-            <li><b>Bolt-on</b><span>Mounting hardware included</span></li>
-            <li><b>Airflow</b><span>Factory airflow is not restricted</span></li>
-        </ul>
-
-        <section class="wrap gx-sec" aria-labelledby="gi-ba-h">
+        <section class="wrap gx-sec gx-swap" aria-labelledby="gi-ba-h">
+            <div class="gx-swap-track">
+            <div class="gx-swap-pin">
+            <div class="gx-swap-head">
             <p class="gx-kick">Before and after</p>
             <h2 id="gi-ba-h" class="display bay-title">Factory off. Gridiron on.</h2>
-            <p class="lede">Two Super Duty trucks we fitted here. Drag the handle to compare.</p>
+            <p class="lede">Two Super Duty trucks we fitted here. <span class="gx-swap-drag">Drag the handle to compare.</span><span class="gx-swap-scroll">Keep scrolling to swap the bumper.</span></p>
+            </div>
             <div class="gal-pairs">
                 <article class="gal-pair">
                     <div class="ba">
@@ -193,11 +191,23 @@
                     <p>Full tube front bumper with an orange plate and brackets.</p>
                 </article>
             </div>
+            <ul class="gx-proof gx-swap-points" aria-label="Gridiron at a glance">
+                <li><b>3/16&Prime;</b><span>Steel construction</span></li>
+                <li><b>Canadian</b><span>Built in Fort St. John, BC</span></li>
+                <li><b>Bolt-on</b><span>Mounting hardware included</span></li>
+                <li><b>Airflow</b><span>Factory airflow is not restricted</span></li>
+            </ul>
+            <div class="gx-swap-foot">
+                <div class="gx-swap-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <a href="#styles">Skip to styles and prices</a>
+            </div>
+            </div>
+            </div>
             <p class="gal-note">Photos are edited so the lighting and angle match. The work is real.</p>
         </section>
 
         <section class="wrap gx-sec" aria-labelledby="gi-st-h">
-            <p class="gx-kick">The range</p>
+            <p class="gx-kick" id="styles">The range</p>
             <h2 id="gi-st-h" class="display bay-title">Pick your style.</h2>
             <p class="lede">Front bumpers come in three styles, and each has a winch version. Prices are starting prices and are the same across our Ram, Ford, Chevrolet and GMC listings.</p>
             <div class="gx-cards">

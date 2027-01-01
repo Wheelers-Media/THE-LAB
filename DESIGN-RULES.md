@@ -28,6 +28,7 @@ The tokens live at the top of the "Foundation" block in `src/assets/css/lab.css`
 - Scroll reveals come from `src/assets/js/reveal.js`, which tags elements below the first screen. Never add `data-reveal` by hand.
 - Steps animate with `.step-in` (`window.labStepIn`). A step change must land below the sticky header: `html { scroll-padding-top: calc(var(--header-h) + 16px) }`, and `chrome.js` keeps `--header-h` equal to the real header height.
 - Native scrolling only. No scroll-jacking libraries.
+- Gridiron before and after (`gridiron-swap.js`): the block pins under the header and the scroll swipes the photos and changes the value points. Reduced motion and screens too short to fit it get the drag sliders and a plain list.
 
 ### Motion rules (every THE LAB UI: website and CRM)
 - Entrances start from `scale(.97)` with opacity 0. Never from `scale(0)`.
