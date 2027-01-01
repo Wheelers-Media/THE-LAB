@@ -10,12 +10,13 @@
 .sf-title { margin:0; padding:0 var(--sp-4) var(--sp-4); font-size:clamp(3rem,13.2vw,14.5rem); line-height:.82; }
 .lab-page .sf-title, .lab-page .sf-name b { text-wrap:nowrap; }
 .sf-view { position:relative; overflow:hidden; aspect-ratio:16/9; max-height:calc(100vh - var(--header-h)); width:100%; }
-.sf-cam { position:absolute; inset:0; transform-origin:50% 60%; }
+.sf-cam { position:absolute; top:0; left:0; width:100%; min-height:100%; aspect-ratio:16/9; transform-origin:50% 60%; }
 .sf-slide { position:absolute; inset:0; visibility:hidden; }
 .sf-slide.is-on { visibility:visible; }
-.sf-slide img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 25%; }
+.sf-slide img { display:block; width:100%; height:100%; object-fit:cover; }
 .sf-edge { position:absolute; inset:0; visibility:hidden; background:#fff; }
-.sf-shade { display:none; }
+.sf-shade, .sf-black { display:none; }
+.sf-note { margin:var(--sp-5) 0 0; color:var(--mute); font-size:13.5px; }
 .sf-info { display:flex; align-items:flex-end; justify-content:space-between; gap:var(--sp-5); padding:var(--sp-4); }
 .sf-names { position:relative; display:grid; flex:1; min-width:0; overflow:hidden; }
 .sf-name { grid-area:1/1; margin:0; visibility:hidden; }
@@ -30,6 +31,7 @@
 .sf-ctrl button:focus-visible, .gal-filters button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
 
 /* The ending: one set of social links, on the last photo */
+.sf-close { padding-left:var(--sp-4); padding-right:var(--sp-4); }
 .sf-end { padding:var(--sp-7) var(--sp-4) var(--sp-5); }
 .sf-end-h { margin:0 0 var(--sp-5); font-size:clamp(2.75rem,7.2vw,7.5rem); line-height:.88; text-wrap:balance; }
 .sf-links { list-style:none; margin:0 0 var(--sp-5); padding:0; display:grid; }
@@ -40,7 +42,7 @@
 .sf-links a:hover .sf-go { transform:translateX(6px); }
 .sf-links a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
 @media (min-width:768px) {
-    .sf-title, .sf-info, .sf-end { padding-left:max(var(--sp-6), calc(50vw - 800px)); padding-right:max(var(--sp-6), calc(50vw - 800px)); }
+    .sf-title, .sf-info, .sf-end, .sf-close { padding-left:max(var(--sp-6), calc(50vw - 800px)); padding-right:max(var(--sp-6), calc(50vw - 800px)); }
     .sf-links { grid-template-columns:repeat(3,1fr); gap:var(--sp-6); }
 }
 
@@ -49,7 +51,12 @@
 .sf.is-pinned .sf-shade { display:block; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(to top, rgba(10,10,11,.88) 0, rgba(10,10,11,.5) 22%, rgba(10,10,11,0) 48%); }
 .sf.is-pinned .sf-title, .sf.is-pinned .sf-info { position:absolute; left:0; right:0; bottom:0; z-index:2; padding-bottom:var(--sp-6); }
 .sf.is-pinned .sf-info { visibility:hidden; }
-.sf.is-pinned .sf-end { position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding-bottom:var(--sp-6); background:rgba(10,10,11,.8); opacity:0; }
+.sf.is-pinned .sf-black { display:block; position:absolute; inset:0; z-index:2; background:var(--ink); opacity:0; pointer-events:none; }
+.sf.is-pinned .sf-end, .sf.is-pinned .sf-close { position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding-top:0; padding-bottom:var(--sp-6); opacity:0; }
+/* rests low, so the footer follows straight after it */
+.sf.is-pinned .sf-close { justify-content:flex-end; padding-bottom:var(--sp-8); }
+.sf.is-pinned .sf-close .close-title { font-size:clamp(3.5rem,11vw,12rem); line-height:.84; }
+body:has(.sf-close) .site-footer { border-top-color:transparent; }
 .sf.is-pinned .sf-links { align-self:stretch; }
 @media (min-width:768px) { .sf.is-pinned .sf-stage { top:var(--header-h); height:calc(100vh - var(--header-h)); height:calc(100svh - var(--header-h)); } }
 /* clear of the chat button */
@@ -61,7 +68,7 @@
     .sf-title { font-size:24vw; }
     .sf-name b { font-size:clamp(2.25rem,12.6vw,7rem); }
     .sf.is-pinned .sf-view { inset:0 0 auto; height:64%; }
-    .sf.is-pinned .sf-cam { right:auto; aspect-ratio:16/9; height:100%; }
+    .sf.is-pinned .sf-cam { width:auto; min-height:0; height:100%; }
     .sf.is-pinned .sf-shade { background:linear-gradient(to top, var(--ink) 36%, rgba(10,10,11,.55) 46%, rgba(10,10,11,0) 62%); }
     .sf.is-pinned .sf-info { flex-direction:column; align-items:stretch; gap:var(--sp-5); bottom:0; padding-bottom:var(--sp-5); }
     .sf.is-pinned .sf-end { justify-content:flex-end; padding-bottom:calc(var(--sp-8) + var(--sp-5)); }
