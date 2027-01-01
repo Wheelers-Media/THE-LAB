@@ -1,4 +1,4 @@
-// /gallery/: before and after sliders, service filter, fading slideshow. Without JavaScript the page still shows
+// /gallery/: before and after sliders, service filter, shop photos that change with the scroll. Without JavaScript the page still shows
 // the first shop photo and every pair split down the middle.
 (function () {
     'use strict';
@@ -41,124 +41,122 @@
         });
     }
 
+    // Shop front photos: the block stays on screen while the page scrolls past it, and the scroll position picks the photo.
+    // A slow scroll fades gently from one to the next, a fast one runs through them, and scrolling up goes back.
+    // Native scrolling only. Reduced motion and very short screens get the arrows without the pinned scroll.
     function initShow(show) {
-        var HOLD = 1500, FADE = 400, SETTLE = 260;
+        var EASE = 90; // ms the photo takes to catch up with the scroll
         var box = show.querySelector('.gal-slides');
         var slides = [].slice.call(show.querySelectorAll('.gal-slide'));
         var count = show.querySelector('.gal-count');
-        var play = show.querySelector('.gal-play');
-        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        // i is the photo asked for, shown is the one on screen; they differ while the next photo is still loading
-        var i = 0, shown = 0, seq = 0, timer = null, inView = false, held = false, drag = null, settling = false;
-        var playing = !still;
+        var prev = show.querySelector('.gal-prev'), next = show.querySelector('.gal-next');
+        var last = slides.length - 1;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var room = window.matchMedia('(min-height: 600px)');
+        var pinned = false, want = 0, pos = 0, named = -1, raf = 0, then = 0, down = null;
 
-        function wrap(n) { return (n + slides.length) % slides.length; }
-        function load(n) {
-            var img = slides[n].querySelector('img');
-            if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
-            return img;
-        }
-        function mark(n) {
-            i = shown = n;
-            slides.forEach(function (s, k) { s.classList.toggle('is-on', k === n); s.setAttribute('aria-hidden', String(k !== n)); });
-            count.textContent = (n + 1) + ' of ' + slides.length;
-            load(wrap(n + 1));
-        }
-        function go(n) {
-            if (drag || settling) return;
-            n = wrap(n);
-            i = n;
-            var me = ++seq, img = load(n);
-            clearTimeout(timer);
-            // fade only once the next photo is decoded, so it never fades to an empty box
-            (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () {
-                if (me !== seq) return;
-                mark(n);
-                tick();
+        // heading, photos and the gallery and social links travel together inside a tall track
+        var track = document.createElement('div'), pin = document.createElement('div'), run = document.createElement('div');
+        var head = show.previousElementSibling, more = show.nextElementSibling;
+        track.className = 'gal-track';
+        pin.className = 'gal-pin';
+        run.className = 'gal-run';
+        run.style.setProperty('--steps', last);
+        show.parentNode.insertBefore(track, head && /^H[1-6]$/.test(head.tagName) ? head : show);
+        if (head && /^H[1-6]$/.test(head.tagName)) pin.appendChild(head);
+        pin.appendChild(show);
+        if (more && more.classList.contains('gal-more--social')) pin.appendChild(more);
+        // pinned parts can rest in the strip at the bottom of the screen that reveal.js ignores, so they never wait for it
+        [].forEach.call(pin.children, function (el) { el.removeAttribute('data-reveal'); });
+        track.appendChild(pin);
+        track.appendChild(run);
+
+        function loadAll() {
+            slides.forEach(function (s) {
+                var img = s.querySelector('img');
+                if (!img.dataset.src) return;
+                img.addEventListener('load', wake, { once: true });
+                img.src = img.dataset.src;
+                img.removeAttribute('data-src');
             });
         }
-        // each photo holds for HOLD once its fade has finished
-        function tick() {
-            clearTimeout(timer);
-            if (playing && inView && !held && !drag && !settling && !document.hidden) timer = setTimeout(function () { go(shown + 1); }, HOLD + (still ? 0 : FADE));
-        }
-        function label() { play.textContent = playing ? 'Pause' : 'Play'; }
+        function ready(n) { var img = slides[n].querySelector('img'); return !img.dataset.src && img.complete; }
 
-        // finger swipe. Up and down still scrolls the page (touch-action: pan-y)
-        function place(dx) {
-            var w = box.clientWidth, side = dx < 0 ? 1 : -1, n = wrap(shown + side);
-            if (drag.n !== n) {
-                if (drag.n !== undefined) { slides[drag.n].classList.remove('is-drag'); slides[drag.n].style.transform = ''; }
-                drag.n = n;
-                load(n);
-                slides[n].classList.add('is-drag');
-            }
-            drag.side = side;
-            drag.dx = dx;
-            slides[shown].style.transform = 'translateX(' + dx + 'px)';
-            slides[n].style.transform = 'translateX(' + (dx + side * w) + 'px)';
+        // the lower photo stays solid and the next one fades in over it, so the background never shows through
+        function paint() {
+            var low = Math.floor(pos), mix = pos - low, n = Math.round(pos);
+            slides.forEach(function (s, k) {
+                var o = k === low ? 1 : k === low + 1 ? mix : 0;
+                s.style.opacity = o;
+                s.style.visibility = o ? 'visible' : 'hidden';
+            });
+            if (n === named) return;
+            named = n;
+            slides.forEach(function (s, k) { s.classList.toggle('is-on', k === n); s.setAttribute('aria-hidden', String(k !== n)); });
+            count.textContent = (n + 1) + ' of ' + slides.length;
+            prev.disabled = n === 0;
+            next.disabled = n === last;
         }
-        function release(cancelled) {
-            var d = drag;
-            drag = null;
-            if (!d) return;
-            if (!d.on) { tick(); return; }
-            var w = box.clientWidth, a = slides[shown], b = slides[d.n];
-            var flick = Math.abs(d.v) > 0.3 && (d.v < 0 ? 1 : -1) === d.side;
-            var turn = !cancelled && (Math.abs(d.dx) > w * 0.25 || flick);
-            settling = true;
-            box.classList.add('is-settle');
-            a.style.transform = 'translateX(' + (turn ? -d.side * w : 0) + 'px)';
-            b.style.transform = 'translateX(' + (turn ? 0 : d.side * w) + 'px)';
-            setTimeout(function () {
-                box.classList.remove('is-settle');
-                if (turn) mark(d.n);
-                [a, b].forEach(function (s) { s.classList.remove('is-drag'); s.style.transform = ''; });
-                void box.offsetWidth;
-                box.classList.remove('is-swipe');
-                settling = false;
-                tick();
-            }, still ? 0 : SETTLE + 20);
+        function frame(t) {
+            raf = 0;
+            var dt = then ? Math.min(64, t - then) : 16, to = want;
+            then = t;
+            // wait on the photo in view until the one after it has loaded
+            if (to > pos && !ready(Math.min(last, Math.floor(pos) + 1))) to = Math.floor(pos);
+            if (to < pos && !ready(Math.floor(pos))) to = Math.ceil(pos);
+            pos = reduce.matches ? to : pos + (to - pos) * (1 - Math.exp(-dt / EASE));
+            if (Math.abs(to - pos) < 0.004) pos = to;
+            paint();
+            if (pos !== to) raf = requestAnimationFrame(frame);
+            else then = 0;
         }
-        box.addEventListener('pointerdown', function (e) {
-            if (e.pointerType === 'mouse' || !e.isPrimary || drag || settling) return;
-            seq++;
-            i = shown;
-            drag = { id: e.pointerId, x: e.clientX, on: false, v: 0, lx: e.clientX, lt: e.timeStamp };
-            clearTimeout(timer);
-            load(wrap(shown - 1));
-        });
-        box.addEventListener('pointermove', function (e) {
-            if (!drag || e.pointerId !== drag.id) return;
-            if (!drag.on) {
-                if (Math.abs(e.clientX - drag.x) < 8) return;
-                drag.on = true;
-                drag.x = e.clientX;
-                box.setPointerCapture(e.pointerId);
-                box.classList.add('is-swipe');
-                slides[shown].classList.add('is-drag');
+        function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+
+        function start() { return track.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(pin).top) || 0); }
+        function read() {
+            if (!pinned) return;
+            var p = (window.scrollY - start()) / (run.offsetHeight || 1);
+            var n = Math.round(Math.max(0, Math.min(1, p)) * last);
+            if (n !== want) { want = n; wake(); }
+        }
+        function go(n) {
+            n = Math.max(0, Math.min(last, n));
+            loadAll();
+            if (pinned) window.scrollTo({ top: Math.round(start() + run.offsetHeight * n / last), behavior: 'smooth' });
+            else { want = n; wake(); }
+        }
+        function fit() {
+            pinned = !reduce.matches && room.matches;
+            track.classList.toggle('is-pinned', pinned);
+            if (pinned) {
+                // sits in the middle of the space under the header
+                var h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
+                pin.style.top = Math.round(h + Math.max(12, (document.documentElement.clientHeight - h - pin.offsetHeight) / 2)) + 'px';
             }
-            if (e.timeStamp > drag.lt) { drag.v = (e.clientX - drag.lx) / (e.timeStamp - drag.lt); drag.lx = e.clientX; drag.lt = e.timeStamp; }
-            place(e.clientX - drag.x);
-        });
+            read();
+        }
+
+        // sideways swipe on a phone; up and down stays a normal scroll (touch-action: pan-y)
+        box.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' && e.isPrimary) down = { x: e.clientX, n: want }; });
         box.addEventListener('pointerup', function (e) {
-            if (!drag || e.pointerId !== drag.id) return;
-            if (e.timeStamp - drag.lt > 80) drag.v = 0;
-            release(false);
+            if (down && Math.abs(e.clientX - down.x) > 32) go(down.n + (e.clientX < down.x ? 1 : -1));
+            down = null;
         });
-        box.addEventListener('pointercancel', function (e) { if (drag && e.pointerId === drag.id) release(true); });
+        box.addEventListener('pointercancel', function () { down = null; });
+        prev.addEventListener('click', function () { go(want - 1); });
+        next.addEventListener('click', function () { go(want + 1); });
 
         show.querySelector('.gal-ctrl').hidden = false;
-        show.querySelector('.gal-prev').addEventListener('click', function () { go(i - 1); });
-        show.querySelector('.gal-next').addEventListener('click', function () { go(i + 1); });
-        play.addEventListener('click', function () { playing = !playing; label(); tick(); });
-        show.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { held = true; tick(); } });
-        show.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { held = false; tick(); } });
-        document.addEventListener('visibilitychange', tick);
-        if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; tick(); }, { threshold: 0.3 }).observe(show);
-        else inView = true;
-        label();
-        go(0);
+        window.addEventListener('scroll', read, { passive: true });
+        window.addEventListener('resize', fit);
+        window.addEventListener('load', fit);
+        [reduce, room].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', fit); });
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { loadAll(); io.disconnect(); } }, { rootMargin: '100% 0px' });
+            io.observe(track);
+        } else loadAll();
+        fit();
+        paint();
     }
 
     document.querySelectorAll('.ba').forEach(initSlider);

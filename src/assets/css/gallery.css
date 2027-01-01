@@ -3,23 +3,36 @@
 .gal-note { font-size:13.5px; margin:var(--sp-4) 0 0; }
 .gal-sec > .lede { margin-bottom:var(--sp-5); }
 
-/* Fading slideshow: slides share one grid cell, only opacity animates */
+/* Shop front photos: slides share one grid cell, gallery.js sets their opacity from the scroll position */
 .gal-show { position:relative; }
+.gal-track.is-pinned .gal-pin { position:sticky; }
+.gal-run { display:none; }
+/* how far the page scrolls for each photo */
+.gal-track.is-pinned .gal-run { display:block; height:calc(var(--steps) * 32vh); height:calc(var(--steps) * 32svh); }
 .gal-slides { touch-action:pan-y pinch-zoom; display:grid; border-radius:var(--r-card); overflow:hidden; background:var(--panel); }
-.gal-slide { grid-area:1/1; position:relative; opacity:0; visibility:hidden; transition:opacity 400ms var(--ease-out), visibility 0s 400ms; }
-.gal-slide.is-on { opacity:1; visibility:visible; transition:opacity 400ms var(--ease-out), visibility 0s; }
-/* finger swipe: the two photos follow the finger, then settle; no fade */
-.gal-slides.is-swipe .gal-slide { transition:none; }
-.gal-slide.is-drag { opacity:1; visibility:visible; will-change:transform; }
-.gal-slides.is-settle .gal-slide.is-drag { transition:transform 260ms var(--ease-out); }
+.gal-slide { grid-area:1/1; position:relative; opacity:0; visibility:hidden; }
+.gal-slide.is-on { opacity:1; visibility:visible; }
 .gal-slide img { -webkit-user-drag:none; display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+@media (max-width:767px) { .gal-track.is-pinned .gal-slide img { aspect-ratio:4/3; } }
+/* heading, whole photo and caption bar fit under the header while pinned: a short window gets a narrower photo, never a cropped one */
+@media (min-width:768px) {
+    .gal-track.is-pinned { --gal-rest:170px; }
+    .gal-track.is-pinned:has(.gal-more--social) { --gal-rest:222px; }
+    .gal-track.is-pinned .gal-show, .gal-track.is-pinned .gal-more--social { max-width:calc((100vh - var(--header-h) - var(--gal-rest)) * 16 / 9); max-width:calc((100svh - var(--header-h) - var(--gal-rest)) * 16 / 9); }
+}
 .lab-page .gal-slide figcaption { margin:0; padding:var(--sp-3) var(--sp-4); color:var(--text); font-size:15px; font-weight:600; background:var(--panel); }
 .gal-ctrl { display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-3); }
 .gal-ctrl[hidden] { display:none; }
+/* wide screens: arrows and count sit in the caption bar */
+@media (min-width:768px) {
+    .lab-page .gal-slide figcaption { box-sizing:border-box; min-height:60px; padding-right:220px; display:flex; align-items:center; }
+    .gal-show .gal-ctrl { position:absolute; right:var(--sp-3); bottom:8px; margin:0; }
+    .gal-show .gal-count { order:-1; margin:0 var(--sp-3) 0 0; }
+}
 .gal-ctrl button { min-width:44px; min-height:44px; padding:0; border:1px solid var(--line); border-radius:var(--r-btn); background:transparent; color:var(--text); font:600 14px 'Barlow',sans-serif; cursor:pointer; }
 .gal-ctrl button:hover { border-color:var(--text); }
 .gal-ctrl button:focus-visible, .gal-filters button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
-.gal-ctrl .gal-play { padding:0 var(--sp-4); }
+.gal-ctrl button:disabled { opacity:.35; cursor:default; border-color:var(--line); }
 .gal-count { margin:0 0 0 auto; font-size:14px; font-variant-numeric:tabular-nums; }
 
 /* Before and after */
@@ -50,7 +63,6 @@
     .gal-pairs, .gal-grid { grid-template-columns:repeat(2,1fr); }
 }
 @media (min-width:1024px) { .gal-grid--3 { grid-template-columns:repeat(3,1fr); } }
-@media (prefers-reduced-motion:reduce) { .gal-slide, .gal-slide.is-on { transition:none; } }
 
 /* One pair or slideshow beside its text (service pages, home) */
 .gal-solo { display:grid; gap:var(--sp-5); }
@@ -63,6 +75,15 @@
 @media (max-width:767px) { .gal-builds { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-4) var(--sp-3); } }
 .gal-builds figure { margin:0; }
 .gal-more { margin:var(--sp-5) 0 0; }
+/* full gallery link and socials, bottom right under the photos */
+.gal-more--social { display:flex; align-items:center; justify-content:flex-end; margin-top:var(--sp-2); }
+.gal-more--social .textlink { margin-right:var(--sp-3); }
+.gal-soc { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; color:var(--mute); transition:color 150ms ease-out; }
+.gal-soc:last-child { margin-right:-11px; }
+@media (max-width:767px) { .gal-more--social { justify-content:flex-start; } } /* clear of the chat button on short phones */
+.gal-soc:hover { color:var(--text); }
+.gal-soc:focus-visible { outline:2px solid #fff; outline-offset:-2px; border-radius:var(--r-btn); }
+.gal-soc svg { width:22px; height:22px; }
 @media (min-width:1024px) { .gal-solo { grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--sp-7); align-items:center; } }
 
 /* One tall photo beside two stacked ones */
