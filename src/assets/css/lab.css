@@ -67,7 +67,7 @@ html body .font-body { font-family:'Barlow',system-ui,sans-serif; }
 .tag { display:inline-block; vertical-align:middle; margin-left:8px; padding:3px 8px; background:var(--hot); color:#000; font-family:'Barlow',sans-serif; font-size:12px; font-weight:800; letter-spacing:.08em; border-radius:2px; transform:translateY(-3px); }
 .tag--soon { background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.5); padding:2px 7px; }
 .dealer { display:grid; gap:16px; align-items:center; margin-top:36px; padding-top:28px; border-top:1px solid var(--line); }
-.dealer img { height:56px; width:auto; max-width:100%; background:#000; }
+.dealer img { height:56px; width:auto; max-width:100%; }
 .dealer-title { font-size:1.6rem; margin:0 0 6px; }
 .dealer p { margin:0; font-size:15.5px; max-width:52ch; }
 .dealer .btn { justify-self:start; }
@@ -1138,6 +1138,8 @@ main { overscroll-behavior-y: auto; }
 .lab-page figure { margin:0; }
 .lab-page figcaption { margin-top:var(--sp-2); color:var(--mute); font-size:13.5px; line-height:1.35; }
 main img { background-color:var(--panel); }
+/* Logos are see-through: no photo placeholder box behind them */
+main img[src*="logo" i] { background-color:transparent; }
 
 /* Motion: 200-600ms, ease-out, opacity and transform only. Honours reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
