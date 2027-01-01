@@ -41,44 +41,63 @@
         });
     }
 
-    // this week's photos from shop-reel.js, added after the shop front
+    // four photos from shop-reel.js, different on every visit
+    function pickFour(all) {
+        var cars = {}, sets = {}, out = [];
+        all = all.slice();
+        for (var i = all.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = all[i]; all[i] = all[j]; all[j] = t; }
+        function take(ok) {
+            for (var k = 0; k < all.length; k++) {
+                var p = all[k];
+                if (cars[p.car] || sets[p.set] || !ok(p)) continue;
+                cars[p.car] = sets[p.set] = 1;
+                out.push(p);
+                return;
+            }
+        }
+        function work(p) { return p.set !== 'day' && p.set !== 'night'; }
+        take(function (p) { return p.set === 'day'; });
+        take(function (p) { return p.set === 'night'; });
+        take(work);
+        take(work);
+        return out;
+    }
     function addReel(sec) {
-        var week = Math.floor((Date.now() / 864e5 - new Date().getTimezoneOffset() / 1440 - 4) / 7); // turns over on Mondays
+        var four = pickFour(window.LAB_REEL || []);
+        if (four.length < 2) return; // the photo in the page stays
         var cam = sec.querySelector('.sf-cam'), edge = sec.querySelector('.sf-edge'), names = sec.querySelector('.sf-names');
-        (window.LAB_REEL || []).forEach(function (list) {
-            var it = list[week % list.length];
-            if (!it) return;
+        sec.querySelectorAll('.sf-slide, .sf-name').forEach(function (el) { el.remove(); });
+        four.forEach(function (it) {
             var slide = document.createElement('div'), img = document.createElement('img');
             slide.className = 'sf-slide';
-            slide.dataset.x = it.x;
-            slide.dataset.y = it.y;
+            if (it.x !== undefined) { slide.dataset.x = it.x; slide.dataset.y = it.y; }
             img.alt = it.alt;
             img.width = 1600;
             img.height = 900;
             img.sizes = '(max-aspect-ratio: 1/1) 110vw, 100vw';
-            img.dataset.srcset = '/assets/reel/' + it.src + '.jpg 1600w, /assets/reel/' + it.src + '-2200.jpg 2200w';
-            img.dataset.src = '/assets/reel/' + it.src + '.jpg';
+            img.dataset.srcset = it.src + '.jpg 1600w, ' + it.src + '-2200.jpg 2200w';
+            img.dataset.src = it.src + '.jpg';
             slide.appendChild(img);
             cam.insertBefore(slide, edge);
             var p = document.createElement('p'), b = document.createElement('b'), t = document.createElement('span');
             p.className = 'sf-name';
             b.className = 'display';
-            b.textContent = it.name;
-            t.textContent = it.sub;
+            b.textContent = it.line;
+            t.textContent = it.job;
             p.appendChild(b);
             p.appendChild(t);
             names.appendChild(p);
         });
     }
 
-    // Shop front, full width: one parking spot from sunrise to night. The stage pins under the header while the page scrolls
+    // Shop front, full width: one parking spot by day and by night, then two jobs. The stage pins under the header while the page scrolls
     // past it, and the scroll position drives everything: the title lifts off, each vehicle is wiped in behind a slanted edge
-    // while the building stays put, this week's photos follow, the last one dims for the social links and "Ready to build?",
+    // while the building stays put, the last photo dims for the social links and the closing call,
     // and the picture fades to black so the footer carries straight on. Scrolling up plays it backwards.
     // Native scrolling only. Reduced motion and very short screens get a plain photo with arrows.
     function initStage(sec) {
         addReel(sec);
-        var A = 0.5, B = 0.45, C = sec.querySelector('.sf-end') ? 1.9 : 0.15; // screens of scroll: title, each photo, ending
+        var A = 0.4, B = 0.5, C = sec.querySelector('.sf-end') ? 1.25 : 0.15; // screens of scroll: title, each photo, ending
         var EASE = 80; // ms the picture takes to catch up with the scroll
         var $ = function (q) { return sec.querySelector(q); };
         var stage = $('.sf-stage'), view = $('.sf-view'), cam = $('.sf-cam'), edge = $('.sf-edge'), title = $('.sf-title');
@@ -142,7 +161,7 @@
         }
         function paint() {
             if (!pinned) { photos(flat); return; }
-            var a = clamp(now / A), e = now - A - B * last, c = clamp((e - 0.1) / 0.35);
+            var a = clamp(now / A), e = now - A - B * last, c = clamp((e - 0.1) / 0.2);
             photos(Math.max(0, Math.min(last, (now - A) / B)));
             title.style.opacity = 1 - clamp(a * 1.25);
             title.style.transform = 'translate3d(0,' + a * -38 + '%,0)';
@@ -150,8 +169,8 @@
             info.style.opacity = show;
             info.style.visibility = show ? 'visible' : 'hidden';
             if (!end) return;
-            var out = clamp((e - 0.8) / 0.25), d = clamp((e - 1) / 0.35);
-            black.style.opacity = c * 0.8 + clamp((e - 1.3) / 0.5) * 0.2;
+            var out = clamp((e - 0.55) / 0.15), d = clamp((e - 0.68) / 0.22);
+            black.style.opacity = c * 0.8 + clamp((e - 0.85) / 0.3) * 0.2;
             panel(end, c * (1 - out), c, out);
             panel(close, d, d, 0);
         }
@@ -220,8 +239,8 @@
         prev.addEventListener('click', function () { go(at() - 1); });
         next.addEventListener('click', function () { go(at() + 1); });
         // someone tabbing to the links gets taken to them
-        if (end) end.addEventListener('focusin', function () { if (pinned) jump(A + B * last + 0.6); });
-        if (close) close.addEventListener('focusin', function () { if (pinned && want < total - 0.4) jump(total - 0.3); });
+        if (end) end.addEventListener('focusin', function () { if (pinned) jump(A + B * last + 0.42); });
+        if (close) close.addEventListener('focusin', function () { if (pinned && want < total - 0.35) jump(total - 0.25); });
 
         $('.sf-ctrl').hidden = false;
         window.addEventListener('scroll', read, { passive: true });

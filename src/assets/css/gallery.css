@@ -22,7 +22,7 @@
 .sf-name { grid-area:1/1; margin:0; visibility:hidden; }
 .sf-name.is-on { visibility:visible; }
 .sf-name b { display:block; font-size:clamp(3rem,8.4vw,9.5rem); line-height:.86; }
-.sf-name span { display:block; margin-top:var(--sp-2); color:var(--text); font-size:clamp(16px,1.25vw,20px); font-weight:600; }
+.sf-name span { display:block; margin-top:var(--sp-2); color:var(--text); font-size:clamp(17px,1.6vw,26px); font-weight:600; line-height:1.3; text-wrap:balance; }
 .sf-ctrl { display:flex; gap:var(--sp-2); }
 .sf-ctrl[hidden] { display:none; }
 .sf-ctrl button { width:52px; height:52px; padding:0; border:1px solid rgba(255,255,255,.4); border-radius:50%; background:rgba(10,10,11,.45); color:#fff; font:600 18px 'Barlow',sans-serif; cursor:pointer; }

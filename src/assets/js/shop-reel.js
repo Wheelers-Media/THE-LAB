@@ -1,34 +1,26 @@
-// Photos that follow the shop front in the full-width scroll (home and /gallery/). Each list is one spot: it shows one photo and
-// moves on to the next every Monday, so the scroll changes weekly by itself. To add a finished photo: export it 16:9 to
-// src/assets/reel/<src>.jpg (1600 px wide) and <src>-2200.jpg, then add a line to the list it belongs to.
+// Photos for the full-width scroll (home and /gallery/). Every visit shows four, picked at random: one shop front by day, one by
+// night (same parking spot, so the building stays still as they swap), then two jobs from two different services, never the same vehicle twice.
+// line: a few words, 20 letters at most. job: the work and the vehicle, only what we know we did.
+// To add a finished photo: export it 16:9 to src/assets/reel/<name>.jpg (1600 px wide) and <name>-2200.jpg, then add a line here.
 // Only photos the shop has approved. x and y (0 to 1) say which part to keep in view when the screen is narrower or wider than the photo.
 window.LAB_REEL = [
-    [
-        {"src": "lighting-cfmoto-gridiron-amber-lights", "name": "Amber lights", "sub": "CFMOTO with a Gridiron bumper", "alt": "CFMOTO side-by-side with a Gridiron bumper and amber lights on", "x": 0.55, "y": 0.4},
-        {"src": "lighting-gmc-denali-wheel-lights", "name": "Wheel lights", "sub": "GMC Denali", "alt": "White GMC Denali with lit wheel wells in the shop", "x": 0.45, "y": 0.7},
-        {"src": "lighting-ram-mint-wheel-close-up", "name": "Lit wheels", "sub": "Ram 1500", "alt": "Mint green Ram 1500 wheel lit from behind", "x": 0.75, "y": 0.5}
-    ],
-    [
-        {"src": "shop-ram-on-lift-hexagon-lights", "name": "On the lift", "sub": "Ram heavy duty", "alt": "Ram heavy duty truck on the lift under hexagon lights at THE LAB", "x": 0.75, "y": 0.55},
-        {"src": "shop-bumper-removal-impact-gun", "name": "Bumper off", "sub": "In our Fort St. John shop", "alt": "Impact gun taking a bumper off a blue truck at THE LAB", "x": 0.35, "y": 0.4}
-    ],
-    [
-        {"src": "bumper-ford-dark-blue-full-tube", "name": "Full tube bumper", "sub": "Dark blue Ford Super Duty", "alt": "Dark blue Ford Super Duty with a black full tube front bumper", "x": 0.45, "y": 0.3},
-        {"src": "bumper-ford-white-black-bumper-angle", "name": "Black on white", "sub": "Front bumper on a Ford Super Duty", "alt": "White Ford Super Duty with a black front bumper", "x": 0.35, "y": 0.5},
-        {"src": "bumper-ram-grey-trigger-front", "name": "Trigger bumper", "sub": "Grey Ram", "alt": "Grey Ram with a Trigger front bumper", "x": 0.5, "y": 0.5}
-    ],
-    [
-        {"src": "tint-can-am-defender-camo", "name": "SxS tint", "sub": "Camo Can-Am Defender", "alt": "Camo Can-Am Defender with tinted windows in the shop", "x": 0.45, "y": 0.5},
-        {"src": "tint-ford-f150-white-outside-shop", "name": "Window tint", "sub": "White Ford F-150", "alt": "White Ford F-150 with tinted windows outside THE LAB", "x": 0.7, "y": 0.3},
-        {"src": "tint-ford-f350-front-windows", "name": "Front windows", "sub": "Tint on a Ford F-350", "alt": "Red Ford F-350 with tinted front windows", "x": 0.6, "y": 0.5}
-    ],
-    [
-        {"src": "mudflap-ford-white-trigger", "name": "White mud flaps", "sub": "Trigger flaps on a white Ford", "alt": "White Ford truck with white Trigger mud flaps", "x": 0.4, "y": 0.7},
-        {"src": "mudflap-gmc-at4-black-trigger", "name": "Black mud flaps", "sub": "Trigger flaps on a GMC AT4", "alt": "Black GMC AT4 with black Trigger mud flaps", "x": 0.4, "y": 0.5}
-    ],
-    [
-        {"src": "detailing-corvette-red-interior", "name": "Red interior", "sub": "Corvette detail", "alt": "Detailed red leather Corvette interior", "x": 0.45, "y": 0.5},
-        {"src": "detailing-ford-wheel-iron-remover", "name": "Iron remover", "sub": "Ford wheel, mid-clean", "alt": "Ford wheel with iron remover turning purple during a detail", "x": 0.5, "y": 0.5},
-        {"src": "detailing-ford-f150-foam-wash", "name": "Washed clean", "sub": "Ford F-150", "alt": "Clean black Ford F-150 in the wash bay", "x": 0.7, "y": 0.5}
-    ]
+    {"set": "day", "car": "ram-hd", "src": "/assets/gallery/shop-front-ram-black-golden-hour", "line": "Winch ready", "job": "Gridiron winch bumper, lifted Ram", "alt": "Lifted black Ram with a front bumper and winch outside THE LAB in Fort St. John"},
+    {"set": "day", "car": "ford-blue", "src": "/assets/gallery/shop-front-ford-blue-silver-gridiron", "line": "Moose country", "job": "Gridiron full tube bumper, Ford Super Duty", "alt": "Blue and silver Ford Super Duty with a silver Gridiron full tube bumper outside THE LAB"},
+    {"set": "day", "car": "cfmoto", "src": "/assets/gallery/shop-front-cfmoto-side-by-side", "line": "Trail shade", "job": "Window tint, CFMOTO UFORCE", "alt": "Black four-door CFMOTO side-by-side outside THE LAB at sunset"},
+    {"set": "night", "car": "ford-orange", "src": "/assets/gallery/shop-front-ford-black-orange-night-lights", "line": "Hard to miss", "job": "Black and orange Gridiron bumper, Ford Super Duty", "alt": "Lifted black Ford Super Duty with orange accents and a Gridiron bumper outside THE LAB at night, lights on"},
+    {"set": "night", "car": "ram-1500", "src": "/assets/gallery/shop-front-ram-1500-white-underglow-night", "line": "Glows after dark", "job": "Wheel lights and underglow, Ram 1500", "alt": "White Ram 1500 outside THE LAB at night with lit wheel wells and white underglow"},
+    {"set": "lighting", "car": "cfmoto", "src": "/assets/reel/lighting-cfmoto-gridiron-amber-lights", "line": "See the trail", "job": "Amber lights, CFMOTO side-by-side", "alt": "CFMOTO side-by-side with a Gridiron bumper and amber lights on", "x": 0.55, "y": 0.4},
+    {"set": "lighting", "car": "denali", "src": "/assets/reel/lighting-gmc-denali-wheel-lights", "line": "Night shift", "job": "Wheel lights, GMC Denali", "alt": "White GMC Denali with lit wheel wells in the shop", "x": 0.45, "y": 0.7},
+    {"set": "lighting", "car": "ram-1500", "src": "/assets/reel/lighting-ram-mint-wheel-close-up", "line": "Mint condition", "job": "Wheel lights, Ram 1500", "alt": "Mint green Ram 1500 wheel lit from behind", "x": 0.75, "y": 0.5},
+    {"set": "bumpers", "car": "ford-blue", "src": "/assets/reel/shop-bumper-removal-impact-gun", "line": "Out with the old", "job": "Factory bumper coming off a Ford Super Duty", "alt": "Two hands using an impact gun to take the factory bumper off a blue Ford", "x": 0.35, "y": 0.4},
+    {"set": "bumpers", "car": "ford-dark", "src": "/assets/reel/bumper-ford-dark-blue-full-tube", "line": "New face", "job": "Gridiron full tube bumper, Ford Super Duty", "alt": "Dark blue Ford Super Duty with a black full tube front bumper", "x": 0.45, "y": 0.3},
+    {"set": "bumpers", "car": "ford-white", "src": "/assets/reel/bumper-ford-white-black-bumper-angle", "line": "Black on white", "job": "Front bumper, Ford Super Duty", "alt": "White Ford Super Duty with a black front bumper", "x": 0.35, "y": 0.5},
+    {"set": "bumpers", "car": "ram-grey", "src": "/assets/reel/bumper-ram-grey-trigger-front", "line": "Squared up", "job": "Trigger front bumper, Ram", "alt": "Grey Ram with a Trigger front bumper", "x": 0.5, "y": 0.5},
+    {"set": "tint", "car": "can-am", "src": "/assets/reel/tint-can-am-defender-camo", "line": "In plain sight", "job": "Window tint, Can-Am Defender", "alt": "Camo Can-Am Defender with tinted windows in the shop", "x": 0.45, "y": 0.5},
+    {"set": "tint", "car": "f150-white", "src": "/assets/reel/tint-ford-f150-white-outside-shop", "line": "Easy on the eyes", "job": "Window tint, Ford F-150", "alt": "White Ford F-150 with tinted windows outside THE LAB", "x": 0.7, "y": 0.3},
+    {"set": "flaps", "car": "ford-flap", "src": "/assets/reel/mudflap-ford-white-trigger", "line": "Gravel stops here", "job": "Trigger mud flaps, Ford Super Duty", "alt": "White Ford Super Duty with Trigger mud flaps", "x": 0.4, "y": 0.7},
+    {"set": "flaps", "car": "at4", "src": "/assets/reel/mudflap-gmc-at4-black-trigger", "line": "Mud stays down", "job": "Trigger mud flaps, GMC AT4", "alt": "Black GMC AT4 with black Trigger mud flaps", "x": 0.4, "y": 0.5},
+    {"set": "detailing", "car": "corvette", "src": "/assets/reel/detailing-corvette-red-interior", "line": "Red room", "job": "Interior detail, Corvette", "alt": "Detailed red leather Corvette interior", "x": 0.45, "y": 0.5},
+    {"set": "detailing", "car": "ford-wheel", "src": "/assets/reel/detailing-ford-wheel-iron-remover", "line": "Turns purple", "job": "Iron remover on a Ford wheel, mid-detail", "alt": "Ford wheel with iron remover turning purple during a detail", "x": 0.5, "y": 0.5},
+    {"set": "detailing", "car": "f150-black", "src": "/assets/reel/detailing-ford-f150-foam-wash", "line": "Clean slate", "job": "Foam wash, Ford F-150", "alt": "Clean black Ford F-150 in the wash bay", "x": 0.7, "y": 0.5}
 ];

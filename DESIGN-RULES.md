@@ -28,7 +28,7 @@ The tokens live at the top of the "Foundation" block in `src/assets/css/lab.css`
 - Scroll reveals come from `src/assets/js/reveal.js`, which tags elements below the first screen. Never add `data-reveal` by hand.
 - Steps animate with `.step-in` (`window.labStepIn`). A step change must land below the sticky header: `html { scroll-padding-top: calc(var(--header-h) + 16px) }`, and `chrome.js` keeps `--header-h` equal to the real header height.
 - Native scrolling only. No scroll-jacking libraries.
-- "Outside the shop" (`.sf`, `gallery.js`): full-width stage that pins under the header; the scroll position wipes from one vehicle to the next. Photos are one parking spot in order from sunrise to night, same angle. Its last screen on the home page (after the six photos) holds the only social links in the page body. Each photo also has a `-2200.jpg` for large screens. Six more photos follow from `src/assets/js/shop-reel.js`; each spot moves to its next photo every Monday, and new approved photos are added to those lists. On the home page "Ready to build?" is the last screen, fading to the footer's black.
+- "Outside the shop" (`.sf`, `gallery.js`): full-width stage that pins under the header; the scroll position wipes from photo to photo. Four photos per visit, picked at random from `src/assets/js/shop-reel.js`: one shop front by day, one by night (same spot and angle), two jobs from different services. Each has a short line and the job we did, facts only. About three screens of scrolling, no longer. On the home page it ends with the only social links in the page body, then "Bring us yours.", fading to the footer's black.
 
 ### Motion rules (every THE LAB UI: website and CRM)
 - Entrances start from `scale(.97)` with opacity 0. Never from `scale(0)`.
