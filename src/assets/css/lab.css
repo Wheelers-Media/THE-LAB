@@ -75,8 +75,6 @@ html body .font-body { font-family:'Barlow',system-ui,sans-serif; }
 /* Shop photo, social, close */
 .shop { margin-top:0; }
 .shop img { width:100%; height:260px; object-fit:cover; object-position:50% 55%; display:block; }
-.social { padding-top:64px; padding-bottom:16px; }
-.social .bay-title { margin-bottom:24px; }
 .rail-row--social { --bay:#fff; }
 .close { padding-top:72px; padding-bottom:88px; }
 .close-title { font-size:clamp(2.6rem,10vw,5rem); margin:0 0 16px; }

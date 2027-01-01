@@ -28,7 +28,7 @@ The tokens live at the top of the "Foundation" block in `src/assets/css/lab.css`
 - Scroll reveals come from `src/assets/js/reveal.js`, which tags elements below the first screen. Never add `data-reveal` by hand.
 - Steps animate with `.step-in` (`window.labStepIn`). A step change must land below the sticky header: `html { scroll-padding-top: calc(var(--header-h) + 16px) }`, and `chrome.js` keeps `--header-h` equal to the real header height.
 - Native scrolling only. No scroll-jacking libraries.
-- "Outside the shop" (`gallery.js`): the block pins under the header and the scroll position picks the photo. No timer. Reduced motion and short screens use the arrows only.
+- "Outside the shop" (`.sf`, `gallery.js`): full-width stage that pins under the header; the scroll position wipes from one vehicle to the next. Photos are one parking spot in order from sunrise to night, same angle. Its last screen on the home page holds the only social links in the page body. Each photo also has a `-2200.jpg` for large screens.
 
 ### Motion rules (every THE LAB UI: website and CRM)
 - Entrances start from `scale(.97)` with opacity 0. Never from `scale(0)`.

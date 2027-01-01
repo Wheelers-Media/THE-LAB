@@ -3,37 +3,70 @@
 .gal-note { font-size:13.5px; margin:var(--sp-4) 0 0; }
 .gal-sec > .lede { margin-bottom:var(--sp-5); }
 
-/* Shop front photos: slides share one grid cell, gallery.js sets their opacity from the scroll position */
-.gal-show { position:relative; }
-.gal-track.is-pinned .gal-pin { position:sticky; }
-.gal-run { display:none; }
-/* how far the page scrolls for each photo */
-.gal-track.is-pinned .gal-run { display:block; height:calc(var(--steps) * 32vh); height:calc(var(--steps) * 32svh); }
-.gal-slides { touch-action:pan-y pinch-zoom; display:grid; border-radius:var(--r-card); overflow:hidden; background:var(--panel); }
-.gal-slide { grid-area:1/1; position:relative; opacity:0; visibility:hidden; }
-.gal-slide.is-on { opacity:1; visibility:visible; }
-.gal-slide img { -webkit-user-drag:none; display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
-@media (max-width:767px) { .gal-track.is-pinned .gal-slide img { aspect-ratio:4/3; } }
-/* heading, whole photo and caption bar fit under the header while pinned: a short window gets a narrower photo, never a cropped one */
+/* Shop front, full width (gallery.js). The base is a plain photo with the name and arrows under it; .is-pinned turns it into the scroll stage. */
+.sf { margin-top:var(--section-y); }
+.sf + .gal-note { margin-top:var(--sp-4); }
+.sf-stage { position:relative; overflow:hidden; background:var(--ink); touch-action:pan-y pinch-zoom; }
+.sf-title { margin:0; padding:0 var(--sp-4) var(--sp-4); font-size:clamp(3rem,13.2vw,14.5rem); line-height:.82; }
+.lab-page .sf-title, .lab-page .sf-name b { text-wrap:nowrap; }
+.sf-view { position:relative; overflow:hidden; aspect-ratio:16/9; max-height:calc(100vh - var(--header-h)); width:100%; }
+.sf-cam { position:absolute; inset:0; transform-origin:50% 60%; }
+.sf-slide { position:absolute; inset:0; visibility:hidden; }
+.sf-slide.is-on { visibility:visible; }
+.sf-slide img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 25%; }
+.sf-edge { position:absolute; inset:0; visibility:hidden; background:#fff; }
+.sf-shade { display:none; }
+.sf-info { display:flex; align-items:flex-end; justify-content:space-between; gap:var(--sp-5); padding:var(--sp-4); }
+.sf-names { position:relative; display:grid; flex:1; min-width:0; overflow:hidden; }
+.sf-name { grid-area:1/1; margin:0; visibility:hidden; }
+.sf-name.is-on { visibility:visible; }
+.sf-name b { display:block; font-size:clamp(3rem,8.4vw,9.5rem); line-height:.86; }
+.sf-name span { display:block; margin-top:var(--sp-2); color:var(--text); font-size:clamp(16px,1.25vw,20px); font-weight:600; }
+.sf-ctrl { display:flex; gap:var(--sp-2); }
+.sf-ctrl[hidden] { display:none; }
+.sf-ctrl button { width:52px; height:52px; padding:0; border:1px solid rgba(255,255,255,.4); border-radius:50%; background:rgba(10,10,11,.45); color:#fff; font:600 18px 'Barlow',sans-serif; cursor:pointer; }
+.sf-ctrl button:hover { border-color:#fff; }
+.sf-ctrl button:disabled { opacity:.35; cursor:default; }
+.sf-ctrl button:focus-visible, .gal-filters button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+
+/* The ending: one set of social links, on the last photo */
+.sf-end { padding:var(--sp-7) var(--sp-4) var(--sp-5); }
+.sf-end-h { margin:0 0 var(--sp-5); font-size:clamp(2.75rem,7.2vw,7.5rem); line-height:.88; text-wrap:balance; }
+.sf-links { list-style:none; margin:0 0 var(--sp-5); padding:0; display:grid; }
+.sf-links a { position:relative; display:grid; grid-template-columns:1fr auto; align-items:center; min-height:72px; padding:var(--sp-3) 0; border-top:1px solid rgba(255,255,255,.28); color:var(--text); text-decoration:none; }
+.sf-links .display { font-size:clamp(1.75rem,2.6vw,2.75rem); }
+.sf-at { grid-column:1; color:var(--text); font-size:16px; }
+.sf-go { grid-column:2; grid-row:1 / span 2; font-size:24px; transition:transform .3s var(--ease-out); }
+.sf-links a:hover .sf-go { transform:translateX(6px); }
+.sf-links a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
 @media (min-width:768px) {
-    .gal-track.is-pinned { --gal-rest:170px; }
-    .gal-track.is-pinned:has(.gal-more--social) { --gal-rest:222px; }
-    .gal-track.is-pinned .gal-show, .gal-track.is-pinned .gal-more--social { max-width:calc((100vh - var(--header-h) - var(--gal-rest)) * 16 / 9); max-width:calc((100svh - var(--header-h) - var(--gal-rest)) * 16 / 9); }
+    .sf-title, .sf-info, .sf-end { padding-left:max(var(--sp-6), calc(50vw - 800px)); padding-right:max(var(--sp-6), calc(50vw - 800px)); }
+    .sf-links { grid-template-columns:repeat(3,1fr); gap:var(--sp-6); }
 }
-.lab-page .gal-slide figcaption { margin:0; padding:var(--sp-3) var(--sp-4); color:var(--text); font-size:15px; font-weight:600; background:var(--panel); }
-.gal-ctrl { display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-3); }
-.gal-ctrl[hidden] { display:none; }
-/* wide screens: arrows and count sit in the caption bar */
-@media (min-width:768px) {
-    .lab-page .gal-slide figcaption { box-sizing:border-box; min-height:60px; padding-right:220px; display:flex; align-items:center; }
-    .gal-show .gal-ctrl { position:absolute; right:var(--sp-3); bottom:8px; margin:0; }
-    .gal-show .gal-count { order:-1; margin:0 var(--sp-3) 0 0; }
+
+.sf.is-pinned .sf-stage { position:sticky; top:0; height:100vh; height:100svh; }
+.sf.is-pinned .sf-view { position:absolute; inset:0; aspect-ratio:auto; max-height:none; }
+.sf.is-pinned .sf-shade { display:block; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(to top, rgba(10,10,11,.88) 0, rgba(10,10,11,.5) 22%, rgba(10,10,11,0) 48%); }
+.sf.is-pinned .sf-title, .sf.is-pinned .sf-info { position:absolute; left:0; right:0; bottom:0; z-index:2; padding-bottom:var(--sp-6); }
+.sf.is-pinned .sf-info { visibility:hidden; }
+.sf.is-pinned .sf-end { position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding-bottom:var(--sp-6); background:rgba(10,10,11,.8); opacity:0; }
+.sf.is-pinned .sf-links { align-self:stretch; }
+@media (min-width:768px) { .sf.is-pinned .sf-stage { top:var(--header-h); height:calc(100vh - var(--header-h)); height:calc(100svh - var(--header-h)); } }
+/* clear of the chat button */
+@media (min-width:768px) { .sf.is-pinned .sf-info { padding-right:max(104px, calc(50vw - 800px)); } }
+
+/* Tall screens: the photo keeps its height and the camera moves along it, with the name below */
+@media (max-aspect-ratio:1/1) {
+    .sf-title span { display:block; }
+    .sf-title { font-size:24vw; }
+    .sf-name b { font-size:clamp(2.25rem,12.6vw,7rem); }
+    .sf.is-pinned .sf-view { inset:0 0 auto; height:64%; }
+    .sf.is-pinned .sf-cam { right:auto; aspect-ratio:16/9; height:100%; }
+    .sf.is-pinned .sf-shade { background:linear-gradient(to top, var(--ink) 36%, rgba(10,10,11,.55) 46%, rgba(10,10,11,0) 62%); }
+    .sf.is-pinned .sf-info { flex-direction:column; align-items:stretch; gap:var(--sp-5); bottom:0; padding-bottom:var(--sp-5); }
+    .sf.is-pinned .sf-end { justify-content:flex-end; padding-bottom:calc(var(--sp-8) + var(--sp-5)); }
+    .sf.is-pinned .sf-title { padding-bottom:calc(var(--sp-8) + var(--sp-5)); }
 }
-.gal-ctrl button { min-width:44px; min-height:44px; padding:0; border:1px solid var(--line); border-radius:var(--r-btn); background:transparent; color:var(--text); font:600 14px 'Barlow',sans-serif; cursor:pointer; }
-.gal-ctrl button:hover { border-color:var(--text); }
-.gal-ctrl button:focus-visible, .gal-filters button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
-.gal-ctrl button:disabled { opacity:.35; cursor:default; border-color:var(--line); }
-.gal-count { margin:0 0 0 auto; font-size:14px; font-variant-numeric:tabular-nums; }
 
 /* Before and after */
 .gal-filters { display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-bottom:var(--sp-5); }
@@ -75,15 +108,6 @@
 @media (max-width:767px) { .gal-builds { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-4) var(--sp-3); } }
 .gal-builds figure { margin:0; }
 .gal-more { margin:var(--sp-5) 0 0; }
-/* full gallery link and socials, bottom right under the photos */
-.gal-more--social { display:flex; align-items:center; justify-content:flex-end; margin-top:var(--sp-2); }
-.gal-more--social .textlink { margin-right:var(--sp-3); }
-.gal-soc { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; color:var(--mute); transition:color 150ms ease-out; }
-.gal-soc:last-child { margin-right:-11px; }
-@media (max-width:767px) { .gal-more--social { justify-content:flex-start; } } /* clear of the chat button on short phones */
-.gal-soc:hover { color:var(--text); }
-.gal-soc:focus-visible { outline:2px solid #fff; outline-offset:-2px; border-radius:var(--r-btn); }
-.gal-soc svg { width:22px; height:22px; }
 @media (min-width:1024px) { .gal-solo { grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--sp-7); align-items:center; } }
 
 /* One tall photo beside two stacked ones */

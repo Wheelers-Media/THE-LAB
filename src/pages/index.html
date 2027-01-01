@@ -26,8 +26,8 @@
         body { -webkit-overflow-scrolling: touch; background-color: #000000; font-family: 'Inter', sans-serif; }
         ::selection { background: #2A64F5; color: #fff; }
     </style>
-    <link rel="stylesheet" href="/assets/css/lab.css?v=3937a1e4">
-    <link rel="stylesheet" href="/assets/css/gallery.css?v=3a6d891a">
+    <link rel="stylesheet" href="/assets/css/lab.css?v=a14ff9ad">
+    <link rel="stylesheet" href="/assets/css/gallery.css?v=38dcdca1">
     <link rel="stylesheet" href="/assets/css/tailwind.css?v=a495163a">
     <link rel="stylesheet" href="/assets/css/promo-slides.css?v=8cf49ce3">
     <script src="/assets/js/chrome.js?v=1cb0cdbc"></script>
@@ -71,9 +71,9 @@
     "https://www.tiktok.com/@wheeler7eric"
   ]
 }</script>
-    <script src="/assets/js/reveal.js?v=912fb70a" defer></script>
+    <script src="/assets/js/reveal.js?v=a21d2f06" defer></script>
     <script src="/assets/js/hero-fade.js?v=d3cb32b3" defer></script>
-    <script src="/assets/js/gallery.js?v=10bc48f1" defer></script>
+    <script src="/assets/js/gallery.js?v=99aba065" defer></script>
     <script src="/assets/js/reviews.js?v=844ec4a8" defer></script>
     <script src="/assets/js/promo-slides.js?v=47b9ecaf" defer></script>
 </head>
@@ -276,64 +276,47 @@
     </section>
 
     <!-- The shop -->
-    <section class="wrap gal-sec" aria-labelledby="shop-h">
-        <h2 id="shop-h" class="display bay-title">Outside the shop</h2>
-            <div class="gal-show" role="group" aria-roledescription="slideshow" aria-label="Vehicles outside the shop">
-                <div class="gal-slides">
-                    <figure class="gal-slide is-on">
-                        <img src="/assets/gallery/shop-front-ram-black-golden-hour.jpg" alt="Lifted black Ram heavy duty truck parked outside THE LAB in Fort St. John" width="1600" height="900" loading="lazy">
-                        <figcaption>Lifted Ram with a front bumper and winch</figcaption>
-                    </figure>
-                    <figure class="gal-slide" aria-hidden="true">
-                        <img data-src="/assets/gallery/shop-front-ford-blue-silver-gridiron.jpg" alt="Blue and silver Ford Super Duty with a silver Gridiron full tube bumper parked outside THE LAB" width="1600" height="900">
-                        <figcaption>Ford Super Duty with a silver Gridiron full tube bumper</figcaption>
-                    </figure>
-                    <figure class="gal-slide" aria-hidden="true">
-                        <img data-src="/assets/gallery/shop-front-ram-1500-white-underglow-night.jpg" alt="White Ram 1500 outside THE LAB at night with lit wheel wells and white underglow" width="1600" height="900">
-                        <figcaption>Ram 1500 with wheel lights and underglow</figcaption>
-                    </figure>
-                    <figure class="gal-slide" aria-hidden="true">
-                        <img data-src="/assets/gallery/shop-front-chevy-high-country-storm.jpg" alt="Dark Chevrolet Silverado HD High Country parked outside THE LAB" width="1600" height="900">
-                        <figcaption>Chevrolet Silverado HD High Country</figcaption>
-                    </figure>
-                    <figure class="gal-slide" aria-hidden="true">
-                        <img data-src="/assets/gallery/shop-front-ford-black-orange-night-lights.jpg" alt="Lifted black Ford Super Duty with orange accents and a Gridiron bumper outside THE LAB at night, lights on" width="1600" height="900">
-                        <figcaption>Lifted Ford Super Duty with a black and orange Gridiron bumper</figcaption>
-                    </figure>
-                    <figure class="gal-slide" aria-hidden="true">
-                        <img data-src="/assets/gallery/shop-front-ford-dually-sunrise.jpg" alt="Dark blue Ford Super Duty dually parked outside THE LAB" width="1600" height="900">
-                        <figcaption>Ford Super Duty dually</figcaption>
-                    </figure>
-                    <figure class="gal-slide" aria-hidden="true">
-                        <img data-src="/assets/gallery/shop-front-cfmoto-side-by-side.jpg" alt="Black four-door CFMOTO side-by-side parked outside THE LAB" width="1600" height="900">
-                        <figcaption>CFMOTO UFORCE side-by-side</figcaption>
-                    </figure>
+    <section class="sf" aria-labelledby="shop-h">
+        <div class="sf-stage">
+            <h2 id="shop-h" class="sf-title display"><span>Outside</span> <span>the shop</span></h2>
+            <div class="sf-view"><div class="sf-cam">
+                <div class="sf-slide is-on"><img src="/assets/gallery/shop-front-ford-dually-sunrise.jpg" srcset="/assets/gallery/shop-front-ford-dually-sunrise.jpg 1600w, /assets/gallery/shop-front-ford-dually-sunrise-2200.jpg 2200w" sizes="(max-aspect-ratio: 1/1) 110vw, 100vw" loading="lazy" alt="Dark blue Ford Super Duty dually parked outside THE LAB at sunrise" width="1600" height="900"></div>
+                <div class="sf-slide" aria-hidden="true"><img data-src="/assets/gallery/shop-front-ram-black-golden-hour.jpg" data-srcset="/assets/gallery/shop-front-ram-black-golden-hour.jpg 1600w, /assets/gallery/shop-front-ram-black-golden-hour-2200.jpg 2200w" sizes="(max-aspect-ratio: 1/1) 110vw, 100vw" alt="Lifted black Ram heavy duty truck parked outside THE LAB in Fort St. John" width="1600" height="900"></div>
+                <div class="sf-slide" aria-hidden="true"><img data-src="/assets/gallery/shop-front-chevy-high-country-storm.jpg" data-srcset="/assets/gallery/shop-front-chevy-high-country-storm.jpg 1600w, /assets/gallery/shop-front-chevy-high-country-storm-2200.jpg 2200w" sizes="(max-aspect-ratio: 1/1) 110vw, 100vw" alt="Dark Chevrolet Silverado HD High Country parked outside THE LAB under storm clouds" width="1600" height="900"></div>
+                <div class="sf-slide" aria-hidden="true"><img data-src="/assets/gallery/shop-front-ford-blue-silver-gridiron.jpg" data-srcset="/assets/gallery/shop-front-ford-blue-silver-gridiron.jpg 1600w, /assets/gallery/shop-front-ford-blue-silver-gridiron-2200.jpg 2200w" sizes="(max-aspect-ratio: 1/1) 110vw, 100vw" alt="Blue and silver Ford Super Duty with a silver Gridiron full tube bumper parked outside THE LAB" width="1600" height="900"></div>
+                <div class="sf-slide" aria-hidden="true"><img data-src="/assets/gallery/shop-front-cfmoto-side-by-side.jpg" data-srcset="/assets/gallery/shop-front-cfmoto-side-by-side.jpg 1600w, /assets/gallery/shop-front-cfmoto-side-by-side-2200.jpg 2200w" sizes="(max-aspect-ratio: 1/1) 110vw, 100vw" alt="Black four-door CFMOTO side-by-side parked outside THE LAB at sunset" width="1600" height="900"></div>
+                <div class="sf-slide" aria-hidden="true"><img data-src="/assets/gallery/shop-front-ford-black-orange-night-lights.jpg" data-srcset="/assets/gallery/shop-front-ford-black-orange-night-lights.jpg 1600w, /assets/gallery/shop-front-ford-black-orange-night-lights-2200.jpg 2200w" sizes="(max-aspect-ratio: 1/1) 110vw, 100vw" alt="Lifted black Ford Super Duty with orange accents and a Gridiron bumper outside THE LAB at night, lights on" width="1600" height="900"></div>
+                <div class="sf-slide" aria-hidden="true"><img data-src="/assets/gallery/shop-front-ram-1500-white-underglow-night.jpg" data-srcset="/assets/gallery/shop-front-ram-1500-white-underglow-night.jpg 1600w, /assets/gallery/shop-front-ram-1500-white-underglow-night-2200.jpg 2200w" sizes="(max-aspect-ratio: 1/1) 110vw, 100vw" alt="White Ram 1500 outside THE LAB at night with lit wheel wells and white underglow" width="1600" height="900"></div>
+                <span class="sf-edge" aria-hidden="true"></span>
+            </div></div>
+            <div class="sf-shade" aria-hidden="true"></div>
+            <div class="sf-info">
+                <div class="sf-names" aria-hidden="true">
+                    <p class="sf-name is-on"><b class="display">Ford dually</b><span>Super Duty</span></p>
+                    <p class="sf-name"><b class="display">Lifted Ram</b><span>Front bumper and winch</span></p>
+                    <p class="sf-name"><b class="display">High Country</b><span>Chevrolet Silverado HD</span></p>
+                    <p class="sf-name"><b class="display">Silver Gridiron</b><span>Full tube bumper on a Ford Super Duty</span></p>
+                    <p class="sf-name"><b class="display">CFMOTO UFORCE</b><span>Side-by-side</span></p>
+                    <p class="sf-name"><b class="display">Black and orange</b><span>Gridiron bumper on a lifted Ford Super Duty</span></p>
+                    <p class="sf-name"><b class="display">Ram 1500</b><span>Wheel lights and underglow</span></p>
                 </div>
-                <div class="gal-ctrl" hidden>
-                    <button type="button" class="gal-prev" aria-label="Previous photo">&larr;</button>
-                    <button type="button" class="gal-next" aria-label="Next photo">&rarr;</button>
-                    <p class="gal-count"></p>
+                <div class="sf-ctrl" hidden>
+                    <button type="button" class="sf-prev" aria-label="Previous vehicle">&larr;</button>
+                    <button type="button" class="sf-next" aria-label="Next vehicle">&rarr;</button>
                 </div>
             </div>
-            <div class="gal-more gal-more--social">
-                <a class="textlink" href="/gallery/">See the full gallery</a>
-                <a class="gal-soc" href="https://www.facebook.com/TheLABfsj" target="_blank" rel="noopener noreferrer" aria-label="THE LAB on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-                <a class="gal-soc" href="https://www.instagram.com/thelabfsj/" target="_blank" rel="noopener noreferrer" aria-label="THE LAB on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-                <a class="gal-soc" href="https://www.tiktok.com/@wheeler7eric" target="_blank" rel="noopener noreferrer" aria-label="THE LAB on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></a>
+            <div class="sf-end">
+                <h2 class="display sf-end-h">See the work. Follow along.</h2>
+                <ul class="sf-links">
+                    <li><a href="https://www.instagram.com/thelabfsj/" target="_blank" rel="noopener noreferrer"><span class="display">Instagram</span><span class="sf-at">@thelabfsj</span><span class="sf-go" aria-hidden="true">&rarr;</span></a></li>
+                    <li><a href="https://www.facebook.com/TheLABfsj" target="_blank" rel="noopener noreferrer"><span class="display">Facebook</span><span class="sf-at">facebook.com/TheLABfsj</span><span class="sf-go" aria-hidden="true">&rarr;</span></a></li>
+                    <li><a href="https://www.tiktok.com/@wheeler7eric" target="_blank" rel="noopener noreferrer"><span class="display">TikTok</span><span class="sf-at">@wheeler7eric</span><span class="sf-go" aria-hidden="true">&rarr;</span></a></li>
+                </ul>
+                <a class="btn btn-primary" href="/gallery/">See the full gallery</a>
             </div>
-            <p class="gal-note">Real vehicles from our shop. Skies, lighting and parking angle are edited.</p>
+        </div>
     </section>
-
-
-    <!-- Social -->
-    <section class="social wrap" aria-labelledby="social-h">
-        <h2 id="social-h" class="display bay-title">See the work. Follow along.</h2>
-        <ul class="rail">
-            <li><a class="rail-row rail-row--social" href="https://www.instagram.com/thelabfsj/" target="_blank" rel="noopener noreferrer"><span class="rail-name display">Instagram</span><span class="rail-desc">@thelabfsj</span><span class="rail-go" aria-hidden="true">→</span></a></li>
-            <li><a class="rail-row rail-row--social" href="https://www.facebook.com/TheLABfsj" target="_blank" rel="noopener noreferrer"><span class="rail-name display">Facebook</span><span class="rail-desc">facebook.com/TheLABfsj</span><span class="rail-go" aria-hidden="true">→</span></a></li>
-            <li><a class="rail-row rail-row--social" href="https://www.tiktok.com/@wheeler7eric" target="_blank" rel="noopener noreferrer"><span class="rail-name display">TikTok</span><span class="rail-desc">@wheeler7eric</span><span class="rail-go" aria-hidden="true">→</span></a></li>
-        </ul>
-    </section>
+    <p class="wrap gal-note">Real vehicles from our shop. Skies, lighting and parking angle are edited.</p>
 
     <!-- Close -->
     <section class="close wrap" aria-labelledby="close-h">
