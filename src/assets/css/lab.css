@@ -1633,3 +1633,49 @@ body.steps-on .te-fab { opacity:0; translate:0 12px; pointer-events:none; }
 .hero-pause { position:absolute; top:12px; right:12px; z-index:3; width:44px; height:44px; padding:0; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(10,10,11,.5); color:#fff; cursor:pointer; }
 .hero-pause svg { width:18px; height:18px; }
 .hero-pause:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+
+/* The LAB diamond: .gem is the logo's half stone drawn whole, .gem-list uses it as a marker, .facet cuts a photo into the same facets */
+.gem { display:block; fill:none; stroke:#fff; stroke-width:17; stroke-linejoin:miter; }
+.gem-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.gem-list li { display:grid; grid-template-columns:36px 1fr; gap:var(--sp-4); align-items:center; padding:var(--sp-4) 0; border-bottom:1px solid var(--line); }
+.gem-list .gem { stroke-width:26; }
+.gem-list p { margin:0; font-size:16px; line-height:1.45; }
+.gem-list b { display:block; color:var(--text); font:800 1.5rem/1.1 'Barlow Condensed',sans-serif; text-transform:uppercase; }
+.facet { position:relative; width:100%; max-width:640px; margin:0 auto; aspect-ratio:698/582; }
+.facet div { position:absolute; inset:0; clip-path:polygon(38.25% 0,61.75% 0,81.09% 6.36%,100% 25.95%,50% 100%,0 25.95%,18.91% 6.36%); }
+.facet img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 78%; }
+.facet svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; }
+.facet-cut { stroke:var(--panel); stroke-width:3.5; }
+.facet polygon { stroke:#fff; stroke-width:5; }
+.gem-list h3 { margin:0 0 var(--sp-1); font-size:var(--fs-h3); line-height:1.05; }
+
+/* Performance Shop: brand wall and the LAB advantage panel */
+.brand-wall { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:var(--sp-2); }
+.brand-wall li { grid-column:span 2; }
+.brand-wall .is-dealer { grid-column:span 3; }
+.brand-wall a { box-sizing:border-box; height:100%; display:grid; grid-template-rows:1fr auto; gap:var(--sp-4); justify-items:center; padding:var(--sp-5) var(--sp-2) var(--sp-4); background:var(--panel); border:1px solid var(--line); border-radius:var(--r-card); color:var(--mute); text-align:center; text-decoration:none; font-size:14px; font-weight:600; line-height:1.3; transition:border-color .2s; }
+.brand-wall img { align-self:center; display:block; width:auto; height:auto; max-width:84%; max-height:56px; object-fit:contain; filter:brightness(0) invert(1); opacity:.85; transition:filter .25s, opacity .25s; }
+.brand-wall .is-dealer img { max-height:84px; }
+/* these two files carry empty space around the logo, so trim it to match the others */
+.brand-wall .is-amdp { width:84%; aspect-ratio:6/1; object-fit:cover; }
+.brand-wall .is-ez { width:68%; aspect-ratio:1.85/1; object-fit:cover; }
+.brand-wall span b { display:block; color:var(--text); font-weight:700; }
+.brand-wall a:hover { border-color:var(--amber); }
+.brand-wall a:hover img { opacity:1; }
+.brand-wall a:hover img:not(.is-mono) { filter:none; }
+.brand-wall a:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+@media (min-width:768px) {
+    .brand-wall { gap:var(--sp-4); }
+    .brand-wall a { min-height:190px; padding:var(--sp-6) var(--sp-4) var(--sp-5); font-size:16px; }
+    .brand-wall img { max-height:72px; max-width:min(70%,220px); }
+    .brand-wall .is-amdp { width:220px; }
+    .brand-wall .is-ez { width:134px; }
+    .brand-wall .is-dealer a { min-height:250px; }
+    .brand-wall .is-dealer img { max-height:132px; max-width:min(74%,340px); }
+}
+.adv { margin-top:var(--section-y); padding:var(--section-y) 0; background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; overflow:clip; }
+.adv-grid { display:grid; gap:var(--sp-6); }
+.adv .facet img { object-position:50% 40%; }
+.adv .gem-list li { grid-template-columns:44px 1fr; align-items:start; padding:var(--sp-5) 0; }
+.adv .gem-list .gem { margin-top:2px; }
+@media (min-width:1024px) { .adv-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--sp-8); align-items:center; } .adv .facet { order:2; } }
