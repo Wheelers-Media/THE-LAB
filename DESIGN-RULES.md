@@ -23,9 +23,6 @@ The tokens live at the top of the "Foundation" block in `src/assets/css/lab.css`
 - Alt text says what is in the photo (truck, bumper, place). Captions are 13.5px, muted. Credit photos that are not ours.
 - Real shop photos first. Nothing with another company's branding visible.
 
-## The LAB diamond
-- `.gem` is the half stone from the logo drawn whole, in pure white line. `.gem-list` uses it as a list marker. `.facet` cuts a photo into the same facets. Use one `.facet` per page at most, and never colour the stone.
-
 ## Motion
 - 200 to 600ms, `--ease-out`, opacity and transform only, once per element. Respect reduced motion (CSS and `reveal.js` both check it).
 - Scroll reveals come from `src/assets/js/reveal.js`, which tags elements below the first screen. Never add `data-reveal` by hand.
