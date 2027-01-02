@@ -1633,3 +1633,28 @@ body.steps-on .te-fab { opacity:0; translate:0 12px; pointer-events:none; }
 .hero-pause { position:absolute; top:12px; right:12px; z-index:3; width:44px; height:44px; padding:0; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(10,10,11,.5); color:#fff; cursor:pointer; }
 .hero-pause svg { width:18px; height:18px; }
 .hero-pause:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+
+/* ── Performance Shop: brand row and LAB advantage ── */
+/* Logos are sized by eye to equal weight. EZ LYNK and AMDP carry empty space in the file, so cover crops it. */
+.brand-row { list-style:none; margin:var(--sp-5) 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:32px 0; }
+.brand-row li { flex:0 0 33.33%; display:flex; justify-content:center; align-items:center; height:72px; }
+.brand-row li:nth-child(n+4) { flex-basis:50%; }
+.brand-row img { display:block; height:auto; max-width:none; background:none; filter:brightness(0) invert(1); opacity:.85; }
+.brand-row .b-polar { width:72px; }
+.brand-row .b-ez { width:84px; aspect-ratio:1.9/1; object-fit:cover; }
+.brand-row .b-hp { width:96px; }
+.brand-row .b-amdp { width:112px; aspect-ratio:6.6/1; object-fit:cover; }
+.brand-row .b-grid { width:124px; }
+.adv-head { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:var(--sp-5); }
+.adv-head .bay-title { margin:0; }
+.adv-head img { display:block; width:38%; max-width:140px; height:auto; }
+@media (min-width:768px) {
+    .brand-row { flex-wrap:nowrap; justify-content:space-between; gap:24px; }
+    .brand-row li:nth-child(n) { flex:0 0 auto; height:104px; }
+    .brand-row .b-polar { width:clamp(84px,9vw,104px); }
+    .brand-row .b-ez { width:clamp(90px,10vw,124px); }
+    .brand-row .b-hp { width:clamp(108px,12.5vw,156px); }
+    .brand-row .b-amdp { width:clamp(124px,14.5vw,184px); }
+    .brand-row .b-grid { width:clamp(140px,16.5vw,212px); }
+    .adv-head img { width:auto; max-width:none; height:clamp(112px,12.5vw,152px); }
+}
