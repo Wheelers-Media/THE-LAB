@@ -29,6 +29,7 @@ The tokens live at the top of the "Foundation" block in `src/assets/css/lab.css`
 - Steps animate with `.step-in` (`window.labStepIn`). A step change must land below the sticky header: `html { scroll-padding-top: calc(var(--header-h) + 16px) }`, and `chrome.js` keeps `--header-h` equal to the real header height.
 - Native scrolling only. No scroll-jacking libraries.
 - "Outside the shop" (`.sf`, `gallery.js`): full-width stage that pins under the header; the scroll position wipes from photo to photo. Four photos per visit, picked at random from `src/assets/js/shop-reel.js`: one shop front by day, one by night (same spot and angle), two jobs from different services. Each has a short line and the job we did, facts only. About three screens of scrolling, no longer. On the home page it ends with the only social links in the page body, then "Bring us yours.", fading to the footer's black.
+- Gridiron before and after (`gridiron-swap.js`): the block pins under the header and the scroll swipes the photos and changes the value points. Reduced motion and screens too short to fit it get the drag sliders and a plain list.
 
 ### Motion rules (every THE LAB UI: website and CRM)
 - Entrances start from `scale(.97)` with opacity 0. Never from `scale(0)`.
