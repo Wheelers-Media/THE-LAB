@@ -13,6 +13,10 @@
 .gx-proof span { display:block; margin-top:var(--sp-2); font-size:14px; color:var(--mute); }
 
 /* Story */
+.gx-story { display:grid; gap:var(--sp-6); }
+.gx-story p { margin:0 0 var(--sp-3); max-width:var(--measure); text-wrap:pretty; }
+.gx-photo { margin:0; border-top:3px solid var(--amber); }
+.gx-photo img { width:100%; height:auto; display:block; }
 
 /* Range cards */
 .gx-cards { display:grid; gap:var(--sp-4); margin-top:var(--sp-5); }
@@ -98,6 +102,12 @@
 .gx-strip figcaption { margin-top:var(--sp-1); font-size:13.5px; color:var(--muted); }
 
 
+.gx-lockup { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:var(--sp-4) var(--sp-4); padding-top:var(--sp-7); padding-bottom:var(--sp-7); border-bottom:1px solid var(--line); }
+.gx-lockup img { display:block; width:auto; }
+.gx-lockup-gi { height:36px; }
+.gx-lockup-lab { height:44px; }
+.gx-lockup-x { color:var(--amber); font:300 26px/1 'Barlow',sans-serif; }
+.gx-lockup-cap { flex:0 0 100%; margin:0; text-align:center; color:var(--mute); font:700 12px/1.3 'Barlow',sans-serif; letter-spacing:.16em; text-transform:uppercase; }
 
 .gx-bf { margin:0; padding:var(--sp-7) 0; background:var(--panel); border-top:3px solid var(--amber); border-bottom:1px solid var(--line); }
 .gx-bf[hidden] { display:none; }
@@ -126,12 +136,17 @@
     .gx-bf-deals { grid-template-columns:repeat(2,1fr); gap:var(--sp-3); }
     .gx-bf-logos img { height:56px; }
     .gx-bf-logos .gx-bf-sd { height:64px; }
+    .gx-lockup { gap:var(--sp-5) var(--sp-7); padding-top:var(--sp-8); padding-bottom:var(--sp-8); }
+    .gx-lockup-gi { height:72px; }
+    .gx-lockup-lab { height:84px; }
+    .gx-lockup-x { font-size:44px; }
             .gx-install-grid { grid-template-columns:1fr 340px; gap:var(--sp-8); align-items:start; }
     .gx-strip { gap:var(--sp-4); }
     .gx-proof { grid-template-columns:repeat(4,1fr); }
     .gx-proof li { border-top:0; border-right:1px solid var(--line); }
     .gx-proof li:nth-child(2n) { border-right:1px solid var(--line); }
     .gx-proof li:last-child { border-right:0; }
+    .gx-story { grid-template-columns:1.15fr .85fr; align-items:center; gap:var(--sp-8); }
     .gx-cards { grid-template-columns:repeat(3,1fr); }
     .gx-ss { grid-template-columns:.9fr 1.1fr; gap:var(--sp-7); align-items:start; }
     .gx-finish { grid-template-columns:repeat(2,1fr); }
@@ -204,22 +219,4 @@
     .is-pinned .gx-swap-pin { padding:var(--sp-2) 0; gap:var(--sp-2); }
     .is-pinned .gal-pair p { display:none; }
     .is-pinned .gal-pair h3 { margin-bottom:0; }
-}
-
-/* Two local shops: a full-width panel. The photo is cut into the facets of the LAB diamond, and the same stone joins the two shops */
-.gx-duo { margin-top:var(--section-y); padding:var(--section-y) 0; background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; overflow:clip; }
-.gx-duo-top { display:grid; gap:var(--sp-7); }
-.gx-duo .lede { margin-bottom:var(--sp-6); }
-.gx-duo-pair { display:grid; gap:var(--sp-5); padding-top:var(--sp-7); }
-.gx-duo-pair article { display:flex; flex-direction:column; align-items:flex-start; padding:var(--sp-5); background:var(--ink); border:1px solid var(--line); border-radius:var(--r-card); }
-.gx-duo-pair img { display:block; width:auto; height:56px; margin-bottom:var(--sp-5); }
-.gx-duo-pair h3 { margin:0 0 var(--sp-3); font-size:var(--fs-h3); }
-.gx-duo-pair article p { margin:0 0 var(--sp-5); max-width:52ch; text-wrap:pretty; }
-.gx-duo-pair article .btn { margin-top:auto; }
-.gx-duo-pair > .gem { width:72px; margin:0 auto; }
-@media (min-width:1024px) {
-    .gx-duo-top { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--sp-8); align-items:center; }
-    .gx-duo-pair { grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr); align-items:center; gap:var(--sp-6); padding-top:var(--sp-8); }
-    .gx-duo-pair article { height:100%; box-sizing:border-box; padding:var(--sp-6); }
-    .gx-duo-pair > .gem { width:112px; }
 }
